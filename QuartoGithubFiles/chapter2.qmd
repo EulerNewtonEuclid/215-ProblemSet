@@ -1,0 +1,799 @@
+---
+title: Curved Motion
+---
+
+This unit covers the following learning objectives.
+
+1.  Be able to graph and give equations of parabolas, ellipses, and hyperbolas.
+
+2.  Use a change-of-coordinates involving translation and stretching to give an equation of and graph a curve.
+
+3.  Model motion in the plane using parametric equations.
+
+4.  Find derivatives and tangent lines for parametric equations. Explain how to find velocity, speed, and acceleration from a parametrization.
+
+5.  Use integrals to find the length of a parametric curve, the work done by a non constant force along a curve, and related quantities.
+
+These are the objectives you will be tested on in mastery-based quizzes.
+
+In the previous chapter, our rover always moved in a straight path. Any satellite orbiting Mars will clearly not move in straight path. We need the ability to move in paths that are not straight. In addition, we may need to change our coordinate system to use a different origin, or adjust the scale we use to measure things. In this chapter, we'll add the abilities to move in nonlinear paths, as well as change one coordinate system into another. Let's get started.
+
+## A New View - Changing Coordinates
+
+In this first section, we'll tackle changing the coordinate system. Given a graph of a function $y=f(x)$, how do we modify the equation $y=f(x)$ to obtain a new function that has been shifted? You might recall several rules that allow you to translate functions left and right, up and down, or even rescale (stretch) the functions vertically and horizontally. For example, if we start with the parabola $y=x^2$, then the equation $y=(x-2)^2+3$, or equivalently $y-3=(x-2)^2$, is the same parabola except we have shifted it right 2 and up 3.
+
+In this section, we'll revisit the concepts of translating and stretching functions. All of these ideas are part of a bigger picture which we'll refer to as changing coordinates. In the example above we had two curves, namely $y=x^2$ and the translated $y-3=(x-2)^2$. To simplify our work, let's use the variables $u$ and $v$ for the starting equation and $x$ and $y$ for the translated equation. Notice then that we have $v=u^2$ and $y-3 = (x-2)^2$. If we just let $v=y-3$ and $u=x-2$, or equivalently $x=u+2$ and $y=v+3$, then we have equations that allow us to change between $uv$ and $xy$ coordinates. We call each pair of equations a change-of-coordinates. We'll often write our changes of coordinates by solving for $x$ and $y$, as the equations $x=u+2$ and $y=v+3$ clearly show us that the $x$-values should be the old $u$-values shifted 2 units right and the $y$-values should be the old $v$-values shifted 3 units up.
+
+::: {.column-margin}
+
+In practice, we generally don't use new variables but might instead write the change-of-coordinates as $x_{n} = x_{o} + 2$ and $y_{n} = y_{o} + 3$ where $n$ stands for "new" and $o$ stands for "old". After making the change, we just drow subscripts.
+
+:::
+
+
+---
+
+
+::: {#exr-}
+Consider the circle $u^2+v^2=1$ and the change-of-coordinates given by $x=2u+1$ and $y=3v+4$. If you didn't read the paragraphs above this problem, please do so before you start working on this problem.
+
+1.  Draw the curve $u^2+v^2=1$ in the $uv$ plane.
+
+2.  The change of coordinates given above allows us to construct a graph of this curve in the $xy$ plane. Once simple way to do this is make a $u,v,x,y$ table. We know the circle above passes through the points $(\pm 1,0)$ and $(0,\pm1)$, so we can use the change-of-coordinates equations $x=2u+1$ and $y=3v+4$ to find the corresponding points in the $xy$ plane, as seen on the right. Use this table to construct a graph of the curve in the $xy$ plane.
+
+
+::: {.column-margin}
+
+$$
+\begin{array}{c|c}
+(u,v) & (x,y) \\
+\hline
+(1,0) & (3,4) \\
+(-1,0) & (-1,4) \\
+(0,1) & ( \text{?}, \text{?}) \\
+(0,-1) & ( \text{?}, \text{?}) \\
+\end{array}
+$$
+
+:::
+
+
+3.  Solve the change-of-coordinate equations for $u$ and $v$ and use substitution to give an equation of the curve using $x$ and $y$ coordinates.
+
+4.  Use the same change-of-coordinates with the curve $v=u^2$ to graph the curve in both the $uv$ and $xy$ plane. Then state an equation of the curve in the $x$ and $y$ coordinates. You may find the table to the right helpful.
+
+
+::: {.column-margin}
+
+$$
+\begin{array}{c|c}
+(u,v) & (x,y) \\
+\hline
+(-2,4) & (-3,16) \\
+(-1,1) & ( \text{?}, \text{?}) \\
+(0,0) & ( \text{?}, \text{?}) \\
+(1,1) & ( 3, 7) \\
+(2,4) & ( \text{?}, \text{?}) \\
+\end{array}
+$$
+
+:::
+
+
+5.  How would you describe the connection between the graphs you made in the $uv$ plane and their corresponding graph in the $xy$ plane?
+:::
+
+
+---
+
+
+In the previous problem you were given a curve using $uv$ coordinates, and then asked to use a change-of-coordinates to construct a graph in the $xy$ plane. The next problem has you do this in reverse, namely gives you curve in the $xy$ plane and asks you to state the change of coordinates that would reduce the curve to a simple object in the $uv$ plane.
+
+
+---
+
+
+::: {#exr-}
+
+Start by graphing the parabola $y=3(x-1)^2+2$.
+
+1.  Give a change-of-coordinates of the form $x=?u+?$, $y=?v+?$ that will transform the curve $v=u^2$ in the $uv$ plane to the parabola $y=3(x-1)^2+2$.
+
+2.  Which of $y=3(x-1)^2+2$ or $\dfrac{y-2}{3} = (x-1)^2$ makes it easier to see the change of coordinates?
+
+3.  Construct a graph of the parabola $\dfrac{y+1}{2} = \left(\dfrac{x-3}{4}\right)^2$. Optionally, state the change-of-coordinates you used.
+:::
+
+
+---
+
+
+::: {#exr-}
+Consider the curve $x^2-y^2=1$, which we call a hyperbola.
+
+1.  Show that $y=\pm x\sqrt{1-\dfrac{1}{x^2}}$, and then use this fact to explain why $y$ approaches the lines $y=\pm x$ as $x$ gets large. We call these two lines the asymptotes of the hyperbola, and any good graph of a hyperbola should include them.
+
+2.  We'll now construct a graph of the hyperbola. One simple way to draw the asymptotes is to start by constructing a rectangular box with corners at $(1,\pm 1)$ and $(-1,\pm 1)$. Connecting opposing corners of this box gives the asymptotes $y=\pm x$. The circle $x^2+y^2=1$ should fit nicely inside your box (see the picture on the right). Now use software to view a graph of the hyperbola $x^2-y^2=1$ and add it to your picture, making sure the hyperbola follows the asymptotes as $|x|$ gets large. When you construct your graph on your paper, make sure your sketch includes the box, lines, and circle, as well as the hyperbola.
+
+
+::: {.column-margin}
+
+![Conics Graph](support/section_two_conics.png)
+
+:::
+
+
+3. Now construct a graph of
+    $\frac{(x-1)^2}{4} - \frac{(y-4)^2}{9} = 1$ 
+    , including an appropriate box and asymptotes. If you want to find the box easily, start by drawing the ellipse 
+    $\frac{(x-1)^2}{4}+\frac{(y-4)^2}{9}=1$
+    , and then add the box, the asymptotes, and finally the hyperbola.
+:::
+
+
+---
+
+
+::: {#exr-}
+Consider the parabola $v=u^2$ and the hyperbola $u^2-v^2=1$. With each problem below, please make a $u,v,x,y$ table before constructing your graph.
+
+1.  Using the change of coordinates $x=v$, $y=u$, draw the corresponding parabola and hyperbola in the $xy$-plane.
+
+2.  Using the change of coordinates $x=2v+1$, $y=3u+4$, draw the corresponding parabola in the $xy$-plane.
+
+3.  Draw both the ellipse 
+    $\frac{(y-4)^2}{9}+\frac{(x-1)^2}{4}=1$
+    and hyperbola 
+    $\frac{(y-4)^2}{9}-\frac{(x-1)^2}{4}=1$
+    in the $xy$-plane.
+:::
+
+
+---
+
+
+
+::: {#exr-}
+Consider the change of coordinates $x=au+h$, $y=bv+k$.
+
+1.  Use this change of coordinates to rewrite the parabola $v=u^2$, the ellipse $u^2+v^2=1$, and the hyperbola $u^2-v^2=1$ using $xy$ coordinates.
+
+2.  In your own words, how do each of the values of $a$, $b$, $h$, and $k$, change the graph of the curve in the $uv$ plane when you draw the graph in the $xy$ plane. Include pictures to accompany your words.
+:::
+
+
+---
+
+
+::: {#exr-}
+Graph each of the ellipses below by hand. Be prepared to explain how you obtained the graph.
+
+1.  $\frac{x^2}{25}+\frac{y^2}{9}=1$ 
+
+2.  $16x^2+25y^2=400$  \[Hint: divide by 400.\]
+
+3.  $\frac{(x-1)^2}{5}+\frac{(y-2)^2}{9}=1$ .
+:::
+
+
+---
+
+
+::: {#exr-}
+Graph each of the hyperbolas below by hand. Make sure your graph shows the hyperbola's asymptotes.
+
+1. $\frac{x^2}{25}-\frac{y^2}{9}=1$
+    and
+    $\frac{y^2}{9}-\frac{x^2}{25}=1$ 
+
+2. $25y^2-16x^2=400$  
+    \[Hint: divide by 400.\]
+
+3.  $\frac{(x-1)^2}{5}-\frac{(y-2)^2}{9}=1$ 
+    .
+:::
+
+
+---
+
+
+::: {#exr-}
+Consider the hyperbola
+$\displaystyle \frac{(x-1)^2}{5}-\frac{(y-2)^2}{9}=1$
+from the previous problem. Use Mathematica and the ContourPlot\[\] command to produce a nice plot with reasonable bounds. Then add to your plot the asymptotes, using a different color. Your final plot should include both the hyperbola and the asymptotes in the same plot.
+
+If you are struggling with getting the graphs to show up in the same plot, try using the Show\[\] command to combine several plots. Look up Show\[\] in the help menu, and you'll see several examples of how to combine several plots into one. Then you can make one plot for each curve, pick the color you want for that plot, and finish by combining all the plots with Show\[\].
+
+If you need help changing the color, open the help menu for ContourPlot\[\]. Scroll to the bottom of the examples and expand the "Options" section. There are several options that have Color in the name, and Contour in the name. You want to change the style of the Contour, so expand the "ContourStyle" option. From there, look for an example that you like.
+:::
+
+
+---
+
+
+## Parametric Equations
+
+In the previous chapter, we learned how to describe the position $(x,y)$ of a rover with respect to a parameter $t$. All of the equations we used in the previous chapter were lines. We now extend this work to study curved path, allowing our rover to follow any path at all.
+
+In middle school, we learned to write an equation of a line as $y=mx+b$. In vector notation, we can now write this as the vector equation $(x,y)=(1,m)t+(0,b)$. Equivalently we can write the two equations 
+$$
+x=1t+0,y=mt+b,
+$$
+which we call parametric equations for the line. We were able to quickly develop equations of lines in space, by just adding a third equation for $z$. Parametric equations provide us with a way of specifying the location $(x,y,z)$ of an object by giving an equation for each coordinate.
+
+::: {#def-}
+If each of $f$ and $g$ are continuous functions, then the curve in the plane defined by $x=f(t),y=g(t)$ is called a parametric curve, and the equations $x=f(t),y=g(t)$ are called parametric equations for the curve. You can generalize this definition to 3D and beyond by just adding more variables.
+:::
+
+
+---
+
+
+::: {#exr-}
+By plotting points, construct graphs of the three parametric curves given below (just make a $t,x,y$ table, and then plot the $(x,y)$ coordinates). Place an arrow on your graph to show the direction of motion.
+
+1.  $x=\cos t, y=\sin t$, for $0\leq t\leq 2\pi$.
+
+2.  $x=\sin t, y=\cos t$, for $0\leq t\leq 2\pi$.
+
+3.  $x=\cos t, y=\sin t, z=t$, for $0\leq t\leq 4\pi$. You'll need an $x,y,z,t$ table. Plot your points $(x,y,z)$ in 3D.
+
+4.  Now use Mathematica to plot these curves. Use the ParametricPlot\[\] command for the first two, and ParametricPlot3D\[\] for the last.
+:::
+
+
+---
+
+
+::: {#exr-}
+Plot the path traced out by the parametric curve $x=1+2\cos t, y=3+5\sin t$. Then use the trig identity $\cos^2t+\sin^2t=1$ to give a Cartesian equation of the curve (an equation that only involves $x$ and $y$). What kind of motion would you model with this kind of parametrization?
+:::
+
+
+---
+
+
+::: {#exr-lineEquationToReferTo}
+Find parametric equations for a line that passes through the points $(0,1,2)$ and $(3,-2,4)$. What kind of motion would you model with this kind of parametrization?
+
+
+::: {.column-margin}
+What we did in the previous chapter should help here.
+:::
+
+
+:::
+
+
+
+---
+
+
+::: {#exr-}
+Plot the path traced out by the parametric curve $\vec r(t)= (t^2+1, 2t-3).$ Give a Cartesian equation of the curve (eliminate the parameter $t$). What kind of motion would you model with this kind of parametrization?
+:::
+
+
+---
+
+
+::: {#exr-}
+Consider the parametric curve given by $x=\tan t, y=\sec t$. Plot the curve for $-\pi/2<t<\pi/2$. Give a Cartesian equation of the curve. (A trig identity will help - what identity involves both tangent and secant?) \[Hint: this problem will probably be easier to draw if you first find the Cartesian equation, and then plot the curve.\] What kind of motion would you model with this kind of parametrization?
+:::
+
+
+---
+
+
+### Derivatives and Tangent lines
+
+We now tackle calculus on parametric curves. The derivative of a vector valued function is defined using the same definition as first semester calculus.
+
+::: {#def-}
+If $\vec r(t)$ is a vector equation of a curve (or in parametric form just $x=f(t), y=g(t)$), then we define the derivative to be 
+$$
+\frac{d\vec r}{dt}=\lim_{h\to 0}\frac{\vec r(t+h)-\vec r(t)}{h}.
+$$
+Because vector addition is done component-wise, this is the same as just taking the derivative of each component separately, so $\dfrac{d\vec r}{dt} = \left(\dfrac{dx}{dt},\dfrac{dy}{dt}\right)$.
+:::
+
+In first semester calculus, we used derivatives to find velocity and acceleration. Let's verify that this is true for parametric curves as well.
+
+
+---
+
+
+::: {#exr-}
+Suppose the Curiosity rover travels in a circular path given by the parametric curve $\vec r(t)=( 3\cos t, 3\sin t )$.
+
+1.  Graph the curve $\vec r$, and compute $\frac{d\vec r}{dt}$ and $\frac{d^2\vec r}{dt^2}$.
+
+2.  On your graph, draw the vectors $\frac{d\vec r}{dt}\left(\frac{\pi}{4}\right)$ and $\frac{d^2\vec r}{dt^2}\left(\frac{\pi}{4}\right)$ with their tail placed on the curve at $\vec r\left(\frac{\pi}{4}\right)$. Are these vectors the velocity and acceleration?
+
+3.  Give a vector equation of the tangent line to this curve at $t=\frac{\pi}{4}$. (You know a point and a direction vector.)
+:::
+
+
+---
+
+
+::: {#def-velocityAcceleration}
+If an object moves along a path $\vec r(t)$, we can find the velocity and acceleration by just computing the first and second derivatives. The velocity is $\frac{d\vec r}{dt}$, and the acceleration is $\frac{d^2\vec r}{dt^2}$. Speed is a scalar, not a vector. The speed of an object is just the length of the velocity vector.
+:::
+
+
+---
+
+
+::: {#exr-}
+Consider the curve $\vec r(t) = (2t+3, 4(2t-1)^2)$.
+
+1.  Construct a graph of $\vec r$ for $0\leq t\leq 2$.
+
+2.  If this curve represents the path of a rover (meters for distance, minutes for time), find the velocity of the rover at any time $t$, and then specifically at $t=1$. What is the rover's speed at $t=1$?
+
+3.  Give a vector equation of the tangent line to $\vec r$ at $t=1$. Include this on your graph.
+
+4.  Explain how to obtain the slope of the tangent line, and then write an equation of the tangent line using point-slope form. \[Hint: How can you turn the direction vector, which involves $(dx/dt)$ and $(dy/dt)$, into the number given by the slope $(dy/dx)$?\]
+:::
+
+
+---
+
+
+The next problem has you decompose an acceleration vector into the components that are parallel and orthogonal to the velocity vector. It's a partial review of what we did in the previous chapter. For those of you taking dynamics in the future, this decomposition is central to that course.
+
+
+---
+
+
+::: {#exr-}
+Suppose an object travels along the path given by $\vec r(t) = (3t,-2t^2)$. The velocity is $\vec v(t) = (3,-4t)$ and the acceleration is $\vec a(t)=(0,-4)$. At time $t=1$, these vectors are $\vec v(1)=(3,-4)$ and $\vec a(1) = (0,-4)$.
+
+1.  Why do we know that the acceleration and velocity vectors are not in the same direction?
+
+2.  What is the vector component of the acceleration vector that is parallel to the velocity vector? In other words, what is $\text{proj}_{\vec v}\vec a$. We'll call this vector $\vec a_{\parallel \vec v}$.
+
+3.  What is the vector component of the acceleration vector that is orthogonal to the velocity vector? We'll call this vector $\vec a_{\perp \vec v}$.
+
+4.  Draw a picture that shows the relationship among $\vec v$, $\vec a$, $\vec a_{\parallel \vec v}$, and $\vec a_{\perp \vec v}$.
+:::
+
+
+---
+
+
+### Integration, Arc Length, Work, and More
+
+We've been focusing on describing non linear motion by using parametric curves. In the previous section, we used derivatives to obtain the velocity and acceleration vectors. We'll finish this chapter by analyzing how to obtain the work done by a non constant force, along an arbitrary path.
+
+Let's think about the Curiosity rover again. In the first chapter, we saw that the work done by surface friction through a displacement $(5,2)$ is the same as through a displacement $(5,0)$. A rise or fall in height does not affect the work done by surface friction. The only thing that mattered was the distance we traveled horizontally on the surface. If we moved right 5 meters, and then back 5 meters, the total distance traveled is 10 meters (though the displacement is 0 meters). The 10 meters traveled is the part we need to determine work done by surface friction.
+
+Imagine now that the rover starts moving along the surface of mars following the path parametrized by $\vec r(t) = (x(t),y(t),z(t))$. The third coordinate, $z(t)$, won't affect the work done by surface friction. The thing we need to determine is the distance traveled by the rover through the path $\vec r(t) = (x(t),y(t))$. If the path is a straight line, then we just use the Pythagorean theorem. If the path is not a straight line, then we have a tougher problem. The key is to break this tough problem up into lots of smaller problems, each simple, and then use integration to find the total distance. The following exercise, whose solution is provided in the footnotes, reminds us how to find the area of a region by breaking the region up into lots of little regions. Try doing this exercise before moving on.
+
+
+---
+
+
+::: exercise*
+
+**Exercise**
+
+Consider a function $y=f(x)$ for $a\leq x\leq b$ and assume that $f(x)\geq 0$. Imagine cutting the $x$-axis up into many little bits, where we use $dx$ to represent the length of each little bit. See [^1] for a solution.
+
+1.  If we pick one of the tiny bits of length $dx$ whose left endpoint is located at $x$, what does the quantity $dA=f(x)dx$ give us? Construct a picture to illustrate this.
+
+2.  Why is the total area given by $A = \int_a^b f(x)dx$.
+:::
+
+[^1]: The quantity $dA=f(x)dx$ is the area of a rectangle whose base is $dx$ wide and whose height is $f(x)$. If $dx$ is really small, then the function $f$ is almost constant, so $f(x)$ and $f(x+dx)$ are really close. The little bit of area $dA$ is extremely close the actual area under $f$ that lies above the $x$ axis between $x$ and $x+dx$, off by the small amount of the rectangle that lies above the curve as shown below. This extra area becomes negligible as $dx\to 0$.
+![Diagram](support/section_two_arc_length.png)
+
+
+
+---
+
+
+To find the total area under the curve, all we have to do is add up the little bits of area. In terms of Riemann sums, we would write $\sum dA$. The integral symbol just means that we're letting $dx\to 0$, and so the total area is found using $A = \int dA$. To obtain the total area, we just add up the little bits of area. When we replace $dA$ with $f(x) dx$, we put the bounds $x=a$ to $x=b$ on the integral to obtain $A = \int dA = \int_a^b f(x) dx$.
+
+We are ready to tackle the problem of finding the length of a path. This length we call arc length. If our rover moves at a constant speed, then the distance traveled is simply 
+$$
+\text{distance} = \text{speed}\times\text{time}.
+$$
+This requires that the speed be constant. What if the speed is not constant? Over a really small time interval $dt$, the speed is almost constant, so we can still use the idea above.
+
+
+---
+
+
+::: {#exr-}
+Suppose a rover (or other object) moves along the path given by $\vec r(t)=(x(t),y(t))$ for $a\leq t\leq b$. We know that the velocity is $\dfrac{d\vec r}{dt}$, and so the speed is just the magnitude of this vector.
+
+1. Show that we can write the rover's speed at any time $t$ as 
+    $\sqrt{\left(\dfrac{dx}{dt}\right)^2+\left(\dfrac{dy}{dt}\right)^2}$
+    .
+
+2.  If the rover moves at speed $\sqrt{\left(\dfrac{dx}{dt}\right)^2+\left(\dfrac{dy}{dt}\right)^2}$ for a little time length $dt$, what's the little distance $ds$ that the rover traveled?
+
+3.  Explain why the length of the path given by $\vec r(t)$ for $a\leq t\leq b$ is 
+    $$
+    s=\int ds=\int_a^b \left|\frac{d\vec r}{dt}\right| dt=\int_a^b \sqrt{\left(\frac{dx}{dt}\right)^2+\left(\frac{dy}{dt}\right)^2}dt.
+    $$
+
+
+::: {.column-margin}
+
+This is the arc length formula. Ask me in class for an alternate way to derive this formula.
+
+:::
+
+
+:::
+
+
+---
+
+
+::: problem*
+
+**Problem**
+
+**Alternate derivation of arc length formula:**
+Suppose an object moves along the path given by $\vec r(t)=(x(t),y(t))$ for $a\leq t\leq b$. Imagine slicing the path up into hundreds of tiny slices. Let $ds$ represent the length of each tiny slice.
+
+1.  Draw an appropriate diagram showing an arbitrary curve, a tiny chunk of the curve of length $ds$, and a triangle so that the Pythagorean theorem gives the approximation $ds = \sqrt{\left(dx\right)^2+\left(dy\right)^2}$.
+
+2.  Use algebra to show that $\sqrt{(dx)^2+(dy)^2} = \sqrt{\left(\dfrac{dx}{dt}\right)^2+\left(\dfrac{dy}{dt}\right)^2}dt$.
+
+3.  Explain why the length of the path given by $\vec r(t)$ for $a\leq t\leq b$ is 
+    $$
+    s=\int ds=\int_a^b \left|\frac{d\vec r}{dt}\right| dt=\int_a^b \sqrt{\left(\frac{dx}{dt}\right)^2+\left(\frac{dy}{dt}\right)^2}dt.
+    $$
+:::
+
+
+---
+
+
+Now that we have a formula for computing arc length, let's practice using it. First, we'll actually evaluate an integral. Next, we'll walk through setting up a block of code to do the same thing in Mathematica. Then, we'll set up several more integrals to find the arc length of several curves. You'll find that arc length problems can become quite messy and sometimes impossible to compute exactly because of the square root term in the integrand.
+
+
+---
+
+
+::: {#exr-}
+Compute each integral below. Be prepared to show how you use substitution to complete the integral.
+
+1.  $\int e^{4x}dx$
+
+2.  $\int \sin x e^{\cos x}dx$
+
+3.  $\int \frac{x^2}{\sqrt{x^3+1}} dx$
+:::
+
+
+---
+
+
+::: {#exr-}
+Find the length of the curve 
+$\vec r(t) = \left(t^3,\frac{3t^2}{2}\right)$  for $t\in[1,3]$
+. The notation $t\in[1,3]$ means $1\leq t\leq 3$. Be prepared to show us your integration steps in class (you'll need a substitution).
+:::
+
+
+---
+
+
+::: {#exr-}
+Now let's use the parameterization from the previous problem to write a block of code in Mathematica to compute the arc length of a parameterized curve. We'll use the previous problem as a test problem.
+
+1.  First, define a vector function in Mathematica to represent the parameterized curve 
+    $\vec r(t) = \left(t^3,\frac{3t^2}{2} \right)$ 
+    . In addition, define some variables to hold the upper and lower limits for the parameter $t$ (i.e., $a=1$ and $b=3$).
+
+2.  Add a line to your block of code that uses ParametricPlot\[\] to create a graph of the function. This verifies that the function is defined correctly.
+
+3.  Using the vector function and limits you defined, add another line to your block of code to set up and evaluate an integral that will compute the path length of the curve. Use the derivative function in the integrand where necessary. *Hint: you may have to use a square root and a dot product to find the magnitude of a vector function.*
+
+4.  Copy the block of code that you created, then change the interval of integration to $2\leq t\leq 5$.
+
+5.  Finally, copy your block of code one more time and use it to compute the length of the curve given by $x = \cos t + t \sin t, y = \sin t - t \cos t$, for $0\leq t\leq 4 \pi$. This curve, called the *involute* of the circle, is the path you would trace if you were skating around a barrel of radius 1 while holding taut a string that was initially wound around the barrel.
+
+
+::: {.column-margin}
+
+For more, visit [http://mathworld.wolfram.com/Involute.html](http://mathworld.wolfram.com/Involute.html) to see an animation of an involute of a circle, as well as more details.
+
+:::
+
+
+:::
+
+
+---
+
+
+::: {#exr-}
+For each curve below, set up an integral formula which would give the length, and sketch the curve. Do not worry about integrating them.
+
+1.  The parabola 
+    $\vec r(t) = (t,t^2)$ for $t\in[0,3]$.
+
+2.  The ellipse 
+    $\vec r(t) = (4\cos t,5\sin t)$ for $t\in[0,2\pi]$.
+
+3.  The hyperbola $\vec r(t) = (\tan t,\sec t)$ for $t\in[-\pi/ 4,\pi/4]$.
+
+
+::: {.column-margin}
+
+The reason I don’t want you to actually compute the integrals is that they will get ugly really fast. Try doing one in Wolfram Alpha and see what the computer gives. To actually compute the integrals above and find the lengths, we would use a numerical technique to approximate the integral (something akin to adding up the areas of lots and lots of rectangles).
+
+:::
+
+
+:::
+
+
+---
+
+
+We now have the ability to compute the work done by friction along any path $\vec r(t) = (x(t),y(t))$ our rover takes. Can we generalize what we've done to find the work done by any force, acting on any object, along any path? Recall that work is a transfer of energy. Consider the following examples:
+
+- A tornado picks up a couch and applies forces to the couch as it swirls around the center. Work is the transfer of the energy from the tornado to the couch, giving the couch its kinetic energy.
+
+- When an object falls, gravity does work on the object. The work done by gravity converts potential energy to kinetic energy.
+
+- If we consider the flow of water down a river, it is gravity that gives the water its kinetic energy. We can place a hydroelectric dam next to a river to capture a lot of this kinetic energy. Work transfers the kinetic energy of the river to rotational energy of the turbine, which eventually ends up as electrical energy available in our homes.
+
+When we study work, we are really studying how energy is transferred. This is one of the key components of modern life. Recall that the work done by a vector field $\vec F$ through a displacement $\vec d$ is the dot product $\vec F\cdot \vec d$.
+
+
+---
+
+
+::: {.review}
+**Review** 
+An object moves from $A=(6,0)$ to $B=(0,3)$. Along the way, it encounters the constant force $\vec F = (2,5)$. How much work is done by $\vec F$ as the object moves from $A$ to $B$? See [^2].
+:::
+
+[^2]: The displacement is $B-A=(-6,3)$. The work is $\vec F\cdot \vec d = (2,5)\cdot(-6,3) = -12+15=3$.
+
+
+---
+
+
+::: {#exr-}
+An object moves from $A=(6,0)$ to $B=(0,4)$. A parametrization of the object's path is $\vec r(t) = (-3,2)t+(6,0)$ for $0\leq t\leq 2$.
+
+1.  For $0\leq t\leq 1$, the force encountered is $\vec F = (2,5)$. For $1\leq t\leq 2$, the force encountered is $(2,7)$. How much work is done in the first second? How much work is done in the last second? How much total work is done?
+
+2.  If we encounter a constant force $\vec F$ over a little displacement $d\vec r$, explain why the little work done is 
+    $dW = \vec F\cdot d\vec r =\vec F\cdot \frac{d\vec r}{dt}dt$
+    .
+
+3.  Suppose that the force constantly changes as we move along the curve. At $t$, we'll assume we encountered the force $\vec F(t) = (2,5+2t)$, which we could think of as the wind blowing stronger and stronger to the north. Explain why the total work done by this force along the path is 
+    $$
+    W=\int \vec F\cdot d\vec r = \int_0^2 (2,5+2t)\cdot (-3,2)dt.
+    $$
+    Then compute this integral and show you get 16.
+
+
+::: {.column-margin}
+
+You can visualize what’s happening in this problem as follows. Attach a clothesline between the points (maybe representing two trees in your backyard). Put a cub scout space derby ship on the clothesline. Then the wind starts to blow. As the ship moves along the clothesline, the wind changes direction.
+
+:::
+
+
+
+4.  (Optional) If you are familiar with the units of energy, complete the following. What are the units of $\vec F$, $d\vec r$, and $dW$.
+:::
+
+
+---
+
+
+If a force $F$ acts through a displacement $d$, then the most basic definition of work is $W=Fd$, the product of the force and the displacement. This basic definition has a few assumptions.
+
+- The force $F$ must act in the same direction as the displacement.
+
+- The force $F$ must be constant throughout the displacement.
+
+- The displacement must be in a straight line.
+
+The dot product let's us remove the first assumption as work is $W=\vec F\cdot \vec r,$ where $\vec F$ is a force acting through a displacement $\vec r$. The previous problem showed that we can remove the assumption that $\vec F$ is constant to obtain 
+$$
+W=\int \vec F \cdot d\vec r = \int_a^b F\cdot \frac{d\vec r}{dt}dt,
+$$
+provided we have a parametrization of $\vec r$ with $a\leq t\leq b$. The next problem gets rid of the assumption that $\vec r$ is a straight line.
+
+
+---
+
+
+::: {#exr-}
+Suppose that we move along the circle $C$ parametrized by $\vec r(t) = (3\cos t,3\sin t)$. As we move along $C$, we encounter a rotational force $\vec F(x,y) = (-2y,2x)$.
+
+
+::: {.column-margin}
+
+[Watch a YouTube video](http://www.youtube.com/watch?v=9TGZIIpEaHw&list=PL04DF68E73B7ECD54&index=2&feature=plpp_video) about work.
+
+:::
+
+
+
+1.  Draw $C$. Then at several points on the curve, draw the vector field $\vec F(x,y)$. For example, at the point $(3,0)$ you should have the vector $\vec F(3,0)=(-2(0),2(3))=(0,6)$, a vector sticking straight up 6 units. Are we moving with the vector field, or against the vector field?
+
+2.  Explain why we can state that a little bit of work done over a small displacement is $dW = \vec F\cdot d\vec r$. Why does it not matter that $\vec r$ does not move in a straight line?
+
+3.  Since a little work done by $\vec F$ along a small bit of $C$ is $dW = \vec F\cdot d\vec r$, we know that the total work done is $\int dW = \int \vec F\cdot d\vec r$. This gives us 
+    $$
+    W = \int_C\left(-2y,2x\right)\cdot d\vec r
+    = \int_0^{2\pi}\left(-2(3\sin t),2(3\cos t)\right)\cdot(-3\sin t, 3\cos t)dt.
+    $$
+    Complete the integral, showing that the work done by $\vec F$ along $C$ is $36\pi$.
+
+
+::: {.column-margin}
+
+We put the $C$ under the integral $\int_{C}$ to remind us that we are integrating along the curve $C$. This means we need to get a parametrization of the curve $C$, and give bounds before we can integrate with respect to $t$.
+
+:::
+
+
+:::
+
+
+---
+
+
+::: {#def-}
+The work done by a vector field $\vec F$, along a curve $C$ with parametrization $\vec r(t)$ for $a\leq t\leq b$, is 
+$$
+W = \int_C \vec F\cdot d\vec r= \int_a^b \vec F(\vec r(t))\cdot \frac{d\vec r}{dt}dt.
+$$
+If we let $\vec F = (M,N)$ and we let $\vec r(t)=(x,y)$, so that $d\vec r = (dx,dy)$, then we can write work in the differential form 
+$$
+W = \int_C \vec F\cdot d\vec r= \int_C (M,N)\cdot (dx,dy) = \int_C Mdx+Ndy.
+$$
+:::
+
+
+---
+
+
+::: {.given_example}
+**Example 2.5**
+Consider the curve $y=3x^2-5x$ for $-2\leq x\leq 1$. Give a parametrization of this curve. See [^3].
+:::
+
+[^3]: Whenever you have a function of the form $y=f(x)$, you can always use $x=t$ and $y=f(t)$ to parametrize the curve. So we can use $\vec r(t) = (t, 3t^2-5t)$ for $-2\leq t\leq 1$ as a parametrization.
+
+
+---
+
+
+::: {#exr-}
+Consider the parabolic curve $y=4-x^2$ for $-1\leq x\leq 2$, and the vector field $\vec F(x,y) = (2x+y,-x)$.
+
+
+::: {.column-margin}
+
+Please use this [Sage link](https://byuimath.com/bmw/all/215/index.php?n=Sage.WorkCalculator) to check your work.
+
+:::
+
+
+1.  Give a parametrization $\vec r(t)$ of the parabolic curve that starts at $(-1,3)$ and ends at $(2,0)$. See the example problem above if you need a hint.
+
+2.  Compute $d\vec r$ and state $dx$ and $dy$. What are $M$ and $N$ in terms of $t$?
+
+3.  Compute the work done by $\vec F$ on an object that moves along the parabola from $(-1,3)$ to $(2,0)$ (i.e. compute $\int _C Mdx+Ndy$).
+
+
+::: {.column-margin}
+
+Click the link to check your answer with [Sage](https://byuimath.com/bmw/all/215/index.php?n=Sage.WorkCalculator).
+
+:::
+
+
+4.  How much work is done by $\vec F$ to move an object along the parabola from $(2,0)$ to $(-1,3)$. In other words, if you traverse along a path backwards, how much work is done?
+:::
+
+
+---
+
+
+::: {#exr-}
+Again consider the vector field $\vec F(x,y) = (2x+y,-x)$. In the previous problem we considered how much work was done by $\vec F$ as an object moved along the the parabolic curve $y=4-x^2$ for $-1\leq x\leq 2$. We now want to know how much work is done to move an object along a straight line from $(-1,3)$ to $(2,0)$.
+
+1.  Give a parametrization $\vec r(t)$ of the straight line curve that starts at $(-1,3)$ and ends at $(2,0)$. Make sure you give bounds for $t$.
+
+2.  Compute $d\vec r$ and state $dx$ and $dy$. What are $M$ and $N$ in terms of $t$?
+
+3.  Compute the work done by $\vec F$ to move an object along the straight line path from $(-1,3)$ to $(2,0)$. Check your answer with [Sage](https://byuimath.com/bmw/all/215/index.php?n=Sage.WorkCalculator).
+
+
+::: {.column-margin}
+
+When you enter your curve in Sage, remember to type the times symbol in “(3*t-1, ...)”. Otherwise, you’ll get an error.
+
+:::
+
+
+4.  Optional (we'll discuss this in class if you don't have it). How much work does it take to go along the closed path that starts at $(2,0)$, follows the parabola $y=4-x^2$ to $(-1,3)$, and then returns to $(2,0)$ along a straight line. Show that this total work is $W=-9$.
+:::
+
+
+---
+
+
+Let's finish this chapter with some examples that use integration along a parametrization to give us more than just arc length and work. We'll first find the mass of a rod, whose density is not constant.
+
+Density is generally a mass per unit volume. However, when talking about a wire, it's simpler to let density be the mass per unit length. We can make objects out of composite material, and the density is different at different places in the object. For example, we might have a straight wire where one end is copper and the other end is gold. In the middle, the wire slowly transitions from being all copper to all gold. Such composite materials are engineered all the time (though probably not our example wire). The density at point $(x,y,z)$ is given by the quantity $\delta (x,y,z)$.
+
+
+---
+
+
+::: {#exr-massOfCurve}
+**Mass**
+Suppose a wire $C$ has the parameterization $\vec r(t)$ for $t\in[a,b]$. Suppose the wire's density (mass per unit length) at a point $(x,y,z)$ on the wire is given by the function $\delta(x,y,z)$. Since density is a mass per length, multiplying density by a small length $ds$ gives us the mass of a small portion of the curve. We represent this symbolically using $dm=\delta(\vec r(t_0)) ds$.
+
+
+::: {.column-margin}
+
+[Watch a YouTube video](http://www.youtube.com/watch?v=mz-Udq5TeS4&list=PL04DF68E73B7ECD54&index=6&feature=plpp_video)
+
+:::
+
+
+
+1.  Explain why the mass $m$ of the wire is given by the formulas below (explain why each equal sign is true): 
+    $$
+    m=\int_C dm = \int_C \delta ds = \int_a^b \delta(\vec r(t)) \left|\frac{d\vec r}{dt}\right|dt.
+    $$
+
+2.  Now suppose a wire lies along the straight segment from $(0,2,0)$ to $(1,1,3)$. A parametrization of this line is $\vec r(t) = (t,-t+2,3t)$ for $t\in[0,1]$. The wire's density (mass per unit length) at a point $(x,y,z)$ is $\delta(x,y,z)=x+y+z$.
+
+    1.  Is the wire heavier at $(0,2,0)$ or at $(1,1,3)$?
+
+    2.  What is the total mass of the wire? \[Replace $x$, $y$, $z$, and $ds$ with what they equal in terms of $t$ and then integrate.\]
+:::
+
+
+---
+
+
+This last problem comes from physics and asks you to find the total charge on a wire if you know the charge per length.
+
+
+---
+
+
+::: {#exr-}
+A wire lies along the curve $\vec r(t) = (7\cos t, 7\sin t)$ for $0\leq t\leq \pi$. The wire contains charged particles where the charge per unit length at location $(x,y)$ is given by $q(x,y)=y$. In this problem we'll compute the total charge on the wire.
+
+1.  Draw the curve. Then at several points on the curve write the value of $q(x,y)$ at that point. (Optional: Should the total charge be positive or negative?)
+
+
+::: {.column-margin}
+
+If the wire were a conductor, then the charged particles (electrons) would
+ not stay put, but rather flow freely along the wire until the repulsive forces are minimized. This wire is an insulator.
+
+:::
+
+
+2.  Why is the little charge $dQ$ over a little distance $ds$ approximately given by $dQ = q(x,y)ds$?
+
+3.  The total charge is the sum of the charges over all the little pieces on the rod. This gives us the total charge as 
+    $$
+    Q_{\text{total}}=\int_CdQ=\int_C q(x,y)ds = \int_a^b y \sqrt{\left(\frac{dx}{dt}\right)^2+\left(\frac{dy}{dt}\right)^2}dt.
+    $$
+    Replace $x$ and $y$ with what they are in terms of $t$ and then finish by computing the integral above.
+:::

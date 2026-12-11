@@ -1,0 +1,1398 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>6&nbsp; Boundaries – Multivariable Calculus</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./summary.html" rel="next">
+<link href="./chapter5.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-020c5a3e76129daa00f886f7581459e4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="custom.css">
+</head>
+
+<body class="nav-sidebar floating nav-fixed slimcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Multivariable Calculus</span>
+    </a>
+  </div>
+        <div class="quarto-navbar-tools tools-end">
+</div>
+          <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter6.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Boundaries</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introduction</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Vectors</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Curved Motion</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">New Coordinates</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./MarsRover.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mars Rover</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Optimization</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Integration</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter6.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Boundaries</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Summary</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+        
+    </div>
+<!-- main -->
+<main class="content page-columns page-full" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Boundaries</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>This unit covers the following learning objectives.</p>
+<ol type="1">
+<li><p>Determine whether a vector field has a potential. Use a potential of a vector field to compute the work done by the field along a curve.</p></li>
+<li><p>Use the del operator <span class="math inline">\(\vec \nabla\)</span> to compute divergence and curl of a vector field.</p></li>
+<li><p>Use Green’s theorem to compute the circulation of a vector field along a closed curve.</p></li>
+<li><p>Draw parametrized surfaces and set up surface integrals to compute their surface area, mass, and center-of-mass.</p></li>
+<li><p>Compute the flux of a vector field across an oriented surface.</p></li>
+<li><p>Verify Stokes’s theorem and the Divergence theorem.</p></li>
+</ol>
+<p>These are the objectives you will be tested on in mastery-based quizzes.</p>
+<section id="the-fundamental-theorem-of-line-integrals" class="level2 page-columns page-full" data-number="6.1">
+<h2 data-number="6.1" class="anchored" data-anchor-id="the-fundamental-theorem-of-line-integrals"><span class="header-section-number">6.1</span> The Fundamental Theorem of Line Integrals</h2>
+<p>Many vector fields are the derivative of a function. When this occurs, computing work along a curve is extremely easy. All we have to know are the endpoints of the curve (the boundary of the curve), and the function <span class="math inline">\(f\)</span> whose derivative is the vector field. This function we call a potential for the vector field.</p>
+<div id="def-" class="theorem definition page-columns page-full">
+<p><span class="theorem-title"><strong>Definition 6.1</strong></span> <strong>Gradients and Potentials</strong></p>
+<p>A potential for the vector field <span class="math inline">\(\vec F\)</span> is a function <span class="math inline">\(f\)</span> whose gradient equals <span class="math inline">\(\vec F\)</span>, so <span class="math inline">\(\vec \nabla f=\vec F\)</span>.</p>
+
+<div class="no-row-height column-margin column-container"><div class="">
+<p><a href="http://www.youtube.com/watch?v=8Tk2pEIOnwg&amp;list=PL04DF68E73B7ECD54&amp;index=9&amp;feature=plpp_video">Watch a YouTube Video</a></p>
+</div></div></div>
+<hr>
+<div id="exr-" class="theorem exercise page-columns page-full">
+<p><span class="theorem-title"><strong>Problem 6.1</strong></span> Let’s practice finding gradients and potentials.</p>
+
+<div class="no-row-height column-margin column-container"><div class="">
+<p><a href="http://www.youtube.com/watch?v=8Tk2pEIOnwg&amp;list=PL04DF68E73B7ECD54&amp;index=9&amp;feature=plpp_video">Watch a YouTube Video</a></p>
+</div></div><ol type="1">
+<li><p>Let <span class="math inline">\(f(x,y) = x^2+3xy+2y^2\)</span>. Find <span class="math inline">\(\vec \nabla f\)</span>. Then compute <span class="math inline">\(D^2f(x,y)\)</span> (you should get a square matrix). What are <span class="math inline">\(f_{xy}\)</span> and <span class="math inline">\(f_{yx}\)</span>?</p></li>
+<li><p>Consider the vector field <span class="math inline">\(\vec F(x,y)=(2x+y,x+4y)\)</span>. Find the derivative of <span class="math inline">\(\vec F(x,y)\)</span> (it should be a square matrix). Then find a function <span class="math inline">\(f(x,y)\)</span> whose gradient is <span class="math inline">\(\vec F\)</span> (i.e. <span class="math inline">\(Df=\vec F\)</span>). What are <span class="math inline">\(f_{xy}\)</span> and <span class="math inline">\(f_{yx}\)</span>?</p></li>
+<li><p>Consider the vector field <span class="math inline">\(\vec F(x,y)=(2x+y,3x+4y)\)</span>. Find the derivative of <span class="math inline">\(\vec F\)</span>. Why is there no function <span class="math inline">\(f(x,y)\)</span> so that <span class="math inline">\(Df(x,y)=\vec F(x,y)\)</span>? [Hint: look at <span class="math inline">\(f_{xy}\)</span> and <span class="math inline">\(f_{yx}\)</span>.]</p></li>
+</ol>
+</div>
+<hr>
+
+<div class="no-row-height column-margin column-container"><div class="">
+<p>See <a href="chapter4.html#exr-secondPartialsAgree" class="quarto-xref">Exercise&nbsp;<span>4.30</span></a></p>
+</div></div><p>Based on your observations in the previous problem, we have the following key theorem.</p>
+<div id="thm-" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 6.1</strong></span> Let <span class="math inline">\(\vec F\)</span> be a vector field that is everywhere continuously differentiable. Then <span class="math inline">\(\vec F\)</span> has a potential if and only if the derivative <span class="math inline">\(D\vec F\)</span> is a symmetric matrix. We say that a matrix is symmetric if interchanging the rows and columns results in the same matrix (so if you replace row 1 with column 1, and row 2 with column 2, etc., then you obtain the same matrix).</p>
+</div>
+<hr>
+<div id="exr-" class="theorem exercise page-columns page-full">
+<p><span class="theorem-title"><strong>Problem 6.2</strong></span> For each of the following vector fields, start by computing the derivative. Then find a potential, or explain why none exists.</p>
+
+<div class="no-row-height column-margin column-container"><div class="">
+<p>If you haven’t yet, please watch this <a href="http://www.youtube.com/watch?v=8Tk2pEIOnwg&amp;list=PL04DF68E73B7ECD54&amp;index=9&amp;feature=plpp_video">Youtube video.</a></p>
+</div></div><ol type="1">
+<li><p><span class="math inline">\(\vec F(x,y)=(2x-y, 3x+2y)\)</span></p></li>
+<li><p><span class="math inline">\(\vec F(x,y)=(2x+4y, 4x+3y)\)</span></p></li>
+<li><p><span class="math inline">\(\vec F(x,y)=(2x+4xy, 2x^2+y)\)</span></p></li>
+</ol>
+</div>
+<hr>
+<div id="exr-" class="theorem exercise page-columns page-full">
+<p><span class="theorem-title"><strong>Problem 6.3</strong></span> For each of the following vector fields, start by computing the derivative. Then find a potential, or explain why none exists.</p>
+
+<div class="no-row-height column-margin column-container"><div class="">
+<p>If you haven’t yet, please watch this <a href="http://www.youtube.com/watch?v=8Tk2pEIOnwg&amp;list=PL04DF68E73B7ECD54&amp;index=9&amp;feature=plpp_video">Youtube video.</a></p>
+</div></div><ol type="1">
+<li><p><span class="math inline">\(\vec F(x,y,z)=(x+2y+3z,2x+3y+4z,2x+3y+4z)\)</span></p></li>
+<li><p><span class="math inline">\(\vec F(x,y,z)=(x+2y+3z,2x+3y+4z,3x+4y+5z)\)</span></p></li>
+<li><p><span class="math inline">\(\vec F(x,y,z)=(x+yz,xz+z,xy+y)\)</span></p></li>
+</ol>
+</div>
+<div id="def-" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 6.2</strong></span> <strong>Smooth Curve</strong></p>
+<p>A smooth curve is a a curve <span class="math inline">\(C\)</span> with a continuously differentiable parameterization <span class="math inline">\(\vec r(t)\)</span> that is never the zero vector. This condition requires that changes in direction happen gradually (derivative is continuous), and it’s not possible to stop (derivative can’t be zero) and then back up. The two conditions together prevent the curve from having any cusps.</p>
+</div>
+<p>If a vector field has a potential, then there is an extremely simple way to compute work. To see this, we must first review the fundamental theorem of calculus. The second half of the fundamental theorem of calculus states,</p>
+<blockquote class="blockquote">
+<p>If <span class="math inline">\(f\)</span> is continuous on <span class="math inline">\([a,b]\)</span> and <span class="math inline">\(F\)</span> is an anti-derivative of <span class="math inline">\(f\)</span>, then <span class="math inline">\(F(b)-F(a) = \int_a^b f(x) dx\)</span>.</p>
+</blockquote>
+<p>If we replace <span class="math inline">\(f\)</span> with <span class="math inline">\(f'\)</span>, then an anti-derivative of <span class="math inline">\(f'\)</span> is <span class="math inline">\(f\)</span>, and we can write,</p>
+<blockquote class="blockquote">
+<p>If <span class="math inline">\(f\)</span> is continuously differentiable on <span class="math inline">\([a,b]\)</span>, then <span class="math inline">\(\displaystyle f(b)-f(a)=\int_a^b f'(x) dx.\)</span></p>
+</blockquote>
+<p>This last version is the version we now generalize.</p>
+<div id="thm-" class="theorem page-columns page-full">
+<p><span class="theorem-title"><strong>Theorem 6.2</strong></span> <strong>The Fundamental Theorem of Line Integrals</strong></p>
+
+<div class="no-row-height column-margin column-container"><div class="">
+<p><a href="http://www.youtube.com/watch?v=5ZsCN6NN3yg&amp;list=PL04DF68E73B7ECD54&amp;index=11&amp;feature=plpp_video">Watch a YouTube video</a></p>
+</div></div><p>Suppose <span class="math inline">\(f\)</span> is a continuously differentiable function, defined along some open region containing the smooth curve <span class="math inline">\(C\)</span>. Let <span class="math inline">\(\vec r(t)\)</span> be a parametrization of the curve <span class="math inline">\(C\)</span> for <span class="math inline">\(t\in[a,b]\)</span>. Then we have</p>
+<p><span class="math display">\[
+f(\vec r(b))-f(\vec r(a))=\int_a^b Df(\vec r(t))D\vec r(t)\ dt.
+\]</span></p>
+</div>
+<p>Notice that if <span class="math inline">\(\vec F\)</span> is a vector field, and has a potential <span class="math inline">\(f\)</span>, which means <span class="math inline">\(\vec F = Df\)</span>, then we could rephrase this theorem as follows.</p>
+<blockquote class="blockquote">
+<p>Suppose <span class="math inline">\(\vec F\)</span> is a a vector field that is continuous along some open region containing the curve <span class="math inline">\(C\)</span>. Suppose <span class="math inline">\(\vec F\)</span> has a potential <span class="math inline">\(f\)</span>. Let <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> be the start and end points of the smooth curve <span class="math inline">\(C\)</span>. Then the work done by <span class="math inline">\(\vec F\)</span> along <span class="math inline">\(C\)</span> depends only on the start and end points, and is precisely <span class="math inline">\(\displaystyle f(B)-f(A)=\int_C \vec F\cdot d\vec r = \int_C Mdx+Ndy.\)</span> The work done by <span class="math inline">\(\vec F\)</span> is the difference in a potential.</p>
+</blockquote>
+<p>If you are familiar with kinetic energy, then you should notice a key idea here. Work is a transfer of energy. As an object falls, energy is transferred from potential energy to kinetic energy. The total kinetic energy at the end of a fall is precisely equal to the difference between the potential energy at the top of the fall and the potential energy at the bottom of the fall (neglecting air resistance). So work (the transfer of energy) is exactly the difference in potential energy.</p>
+<hr>
+<div id="exr-" class="theorem exercise page-columns page-full">
+<p><span class="theorem-title"><strong>Problem 6.4</strong></span> <strong>Proof of Fundamental Theorem</strong></p>
+
+<div class="no-row-height column-margin column-container"><div class="">
+<p>The proof of the fundamental theorem of line integrals is quite short. All you need is the fundamental theorem of calculus, together with the chain rule.</p>
+</div></div><p>Suppose <span class="math inline">\(f(x,y)\)</span> is continuously differentiable, and suppose that <span class="math inline">\(\vec r(t)\)</span> for <span class="math inline">\(t\in[a,b]\)</span> is a parametrization of a smooth curve <span class="math inline">\(C\)</span>. Prove that <span class="math inline">\(f(\vec r(b))-f(\vec r(a)) = \int_a^b Df(\vec r(t))D\vec r(t)\ dt\)</span>. [Let <span class="math inline">\(g(t) = f(\vec r(t))\)</span>. Why does <span class="math inline">\(g(b)-g(a) = \int_a^b g'(t)dt\)</span>? Use the chain rule (matrix form) to compute <span class="math inline">\(g'(t)\)</span>. Then just substitute things back in.]</p>
+</div>
+<hr>
+<div id="exr-" class="theorem exercise page-columns page-full">
+<p><span class="theorem-title"><strong>Problem 6.5</strong></span> For each vector field and curve below, find the work done by <span class="math inline">\(\vec F\)</span> along <span class="math inline">\(C\)</span> (compute the integral <span class="math inline">\(\int_C Mdx+Ndy\)</span> or <span class="math inline">\(\int_C Mdx+Ndy+Pdz\)</span>).</p>
+
+<div class="no-row-height column-margin column-container"><div class="">
+<p><a href="http://www.youtube.com/watch?v=5ZsCN6NN3yg&amp;list=PL04DF68E73B7ECD54&amp;index=11&amp;feature=plpp_video">Watch a YouTube video</a></p>
+</div></div><ol type="1">
+<li>Let <span class="math inline">\(\vec F(x,y) = (2x+y,x+4y)\)</span> and <span class="math inline">\(C\)</span> be the parabolic path <span class="math inline">\(y=9-x^2\)</span> for <span class="math inline">\(x\)</span> from <span class="math inline">\(-3\)</span> to <span class="math inline">\(2\)</span>.</li>
+</ol>
+
+<div class="no-row-height column-margin column-container"><div class="">
+<p>See <a href="http://aleph.sagemath.org/?z=eJxz06jQqdS01TDSqtCu1KnQNtGq1OQqyMkviS9LTS7JL4pPy0zNSdFw01EAKtQ11jHSBLIqdQx0LDU1tUHqNCx1K-KMdGCymgDJPhZ0">Sage</a> for a picture.</p>
+</div></div><ol start="2" type="1">
+<li>Let <span class="math inline">\(\vec F(x,y,z) = (2x+yz,2z+xz,2y+xy)\)</span> and <span class="math inline">\(C\)</span> be the straight segment from <span class="math inline">\((2,-5,0)\)</span> to <span class="math inline">\((1,2,3)\)</span>.</li>
+</ol>
+
+<div class="no-row-height column-margin column-container"><div class="">
+<p>See <a href="http://aleph.sagemath.org/?z=eJwVi7EKgDAMRPd-hWPSRtCIo6s_IdJBKwhFRYo0_XrT6R5372bIJFRwArbZiS3Etris2bAVBUHzxDv5L2zpfv1xhrgPO8zU6LMnRgWhdqwEhToaEF08rwALcO27aqiow4rmBwN1HWM">Sage</a> for a picture.</p>
+</div></div><p>[Hint: If you parametrize the curve, then you’ve done the problem the HARD way. You don’t need any parameterizations at all. Did you find a potential, and then plug in the end points?]</p>
+</div>
+<hr>
+<div id="exr-" class="theorem exercise page-columns page-full">
+<p><span class="theorem-title"><strong>Problem 6.6</strong></span> Let <span class="math inline">\(\vec F = (x,2yz,y^2)\)</span>. Let <span class="math inline">\(C_1\)</span> be the curve which starts at <span class="math inline">\((1,0,0)\)</span> and follows a helical path <span class="math inline">\((\cos t, \sin t, t)\)</span> to <span class="math inline">\((1,0,2\pi)\)</span>. Let <span class="math inline">\(C_2\)</span> be the curve which starts at <span class="math inline">\((1,0, 2\pi)\)</span> and follows a straight line path to <span class="math inline">\((2,4,3)\)</span>. Let <span class="math inline">\(C_3\)</span> be any smooth curve that starts at <span class="math inline">\((2,4,3)\)</span> and ends at <span class="math inline">\((0,1,2)\)</span>.</p>
+
+<div class="no-row-height column-margin column-container"><div class="">
+<p>See <a href="http://aleph.sagemath.org/?z=eJytkM1uhCAUhfc-hTsueMmMYNOV23mJydQYpR1SK0TItPr0hVFbm5kumnQBl597zvngUg9APKHJAT5wxImWoU440sRY78pWNx78WTevvXKulDSxpe2Mry6q8WaonrXqWtnCAdOg4zkKGlYj8gILijAhl_hIgyorbT3Ub8oPuqmiA0BjHPjQ7nR_rXGAxz0KZjVFxiLBVdrpXsER8q-7FAQWKOkJ07UtzkfSmM4M5FSSQbVkI53bgy567Le6e2SCr0wFmykZ5Dzu5bJfUa3eiR-ov3oxwfzO6tVSsm-7B_YPhuFgLllnXiDPIrPns92SEzPnhzyJP-RlMe-qvX3CbWa-4G0-a3N4P9adzTtYmnwCd8u7lQ">Sage</a> —<span class="math inline">\(C_1\)</span> and <span class="math inline">\(C_2\)</span> are in blue, and several possible <span class="math inline">\(C_3\)</span> are shown in red.</p>
+</div></div><ul>
+<li>Find the work done by <span class="math inline">\(\vec F\)</span> along each path <span class="math inline">\(C_1\)</span>, <span class="math inline">\(C_2\)</span>, and <span class="math inline">\(C_3\)</span>.</li>
+</ul>
+
+<div class="no-row-height column-margin column-container"><div class="">
+<p>If you are parameterizing the curves, you’re doing this the really hard way. Are you using the potential of the vector field?</p>
+</div></div><ul>
+<li><p>Find the work done by <span class="math inline">\(\vec F\)</span> along the path <span class="math inline">\(C\)</span> which follows <span class="math inline">\(C_1\)</span>, then <span class="math inline">\(C_2\)</span>, then <span class="math inline">\(C_3\)</span>.</p></li>
+<li><p>If <span class="math inline">\(C\)</span> is any path that starts at <span class="math inline">\((1,0,0)\)</span> and ends at <span class="math inline">\((0,1,2)\)</span>, compute the work done by <span class="math inline">\(\vec F\)</span> along <span class="math inline">\(C\)</span>.</p></li>
+</ul>
+</div>
+<hr>
+<p>In the problem above, the path we took to get from one point to another did not matter. The vector field had a potential, which meant that the work done did not depend on the path traveled.</p>
+<div id="def-" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 6.3</strong></span> <strong>Conservative Vector Field.</strong></p>
+<p>We say that a vector field is conservative if the integral <span class="math inline">\(\int_C \vec F\cdot d\vec r\)</span> does not depend on the path <span class="math inline">\(C\)</span>. We say that a curve <span class="math inline">\(C\)</span> is piecewise smooth if it can be broken up into finitely many smooth curves.</p>
+</div>
+<p>We now know how to draw a vector field provided someone tells us the equation. What we really need is to do the reverse. If we see vectors (forces, velocities, etc.) acting on something, how do we obtain an equation of the vector field? The spin field <span class="math inline">\(\vec F=(-y,x)\)</span> is directly related to the magnetic field that surrounds a wire with a current running through it. The following problem develops the gravitational vector field.</p>
+<hr>
+<div id="exr-" class="theorem exercise page-columns page-full">
+<p><span class="theorem-title"><strong>Problem 6.7</strong></span> <strong>Radial Fields</strong></p>
+<p>Do the following:</p>
+
+<div class="no-row-height column-margin column-container"><div class="">
+<p>Use <a href="http://aleph.sagemath.org/?z=eJxz06jQqdSp0lSwVdAA0joVmlwFOfkl8WWpySX5RfFpmak5KcYpGm46CkCFusY6xpo6IIUQlkYVhKEJAOGFExs">Sage</a> to plot your vector fields.</p>
+</div></div><ol type="1">
+<li><p>Let <span class="math inline">\(P=(x,y,z)\)</span> be a point in space. At the point <span class="math inline">\(P\)</span>, let <span class="math inline">\(\vec F_1(x,y,z)\)</span> be the vector which points from <span class="math inline">\(P\)</span> to the origin. Give a formula for <span class="math inline">\(\vec F_1(x,y,z)\)</span>.</p></li>
+<li><p>Give an equation of the vector field where at each point <span class="math inline">\(P\)</span> in space, the vector <span class="math inline">\(\vec F_2(P)\)</span> is a unit vector that points towards the origin.</p></li>
+<li><p>Give an equation of the vector field where at each point <span class="math inline">\(P\)</span> in space, the vector <span class="math inline">\(\vec F_3(P)\)</span> is a vector of length 7 that points towards the origin.</p></li>
+<li><p>Give an equation of the vector field where at each point <span class="math inline">\(P\)</span> in space, the vector <span class="math inline">\(\vec F(P)\)</span> points towards the origin, and has a magnitude equal to <span class="math inline">\(G/d^2\)</span> where <span class="math inline">\(d\)</span> is the distance to the origin, and <span class="math inline">\(G\)</span> is a constant.</p></li>
+</ol>
+</div>
+<hr>
+<p>Now that we have a formula for the gravitation vector field, let’s prove that this field has a potential. The following review problem is very similar.</p>
+<hr>
+<p><strong>Review</strong></p>
+<p>Compute <span class="math inline">\(\displaystyle \int \frac{x}{\sqrt{x^2+4}}dx\)</span>. See <a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>.</p>
+<hr>
+<div id="def-" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 6.4</strong></span> <strong>Simple Closed Curve</strong></p>
+<p>A closed curve is a curve <span class="math inline">\(C\)</span> that starts and ends at the same point.</p>
+</div>
+<div id="exr-" class="theorem exercise">
+<p><span class="theorem-title"><strong>Problem 6.8</strong></span> The gravitational vector field is directly related to the radial field <span class="math inline">\(\displaystyle\vec F = \frac{\left(-x,-y,-z\right)}{(x^2+y^2+z^2)^{3/2}}\)</span>. Show that this vector field is conservative, by finding a potential for <span class="math inline">\(\vec F\)</span>. Then compute the work done by an object that moves from <span class="math inline">\((1,2,-2)\)</span> to <span class="math inline">\((0,-3,4)\)</span> along ANY path that avoids the origin.</p>
+<p>[See the review problem just before this if you’re struggling with the integral.]</p>
+</div>
+<hr>
+<div id="exr-" class="theorem exercise">
+<p><span class="theorem-title"><strong>Problem 6.9</strong></span> Suppose <span class="math inline">\(\vec F\)</span> is a gradient field. Let <span class="math inline">\(C\)</span> be a piecewise smooth closed curve. Compute <span class="math inline">\(\int_C \vec F\cdot d\vec r\)</span> (you should get a number). Explain how you know your answer is correct.</p>
+</div>
+<hr>
+</section>
+<section id="parametric-surfaces" class="level2 page-columns page-full" data-number="6.2">
+<h2 data-number="6.2" class="anchored" data-anchor-id="parametric-surfaces"><span class="header-section-number">6.2</span> Parametric Surfaces</h2>
+<p>If someone gives us parametric equations for a curve in the plane or space, we can draw the curve. What we really need is the ability to obtain parametric equations of a curve that we can see. We’ve already seen that the parametric curve, given by the equations <span class="math inline">\(x=2\cos t\)</span> and <span class="math inline">\(y=3 \sin t\)</span> or <span class="math inline">\(\vec r(t)=(2\cos t,3\sin t)\)</span>, is the ellipse <span class="math inline">\(\displaystyle\frac{x^2}{4}+\frac{y^2}{9}=1\)</span>. The next problem reviews a few parametrizations that we’ve learned to construct on our own.</p>
+<hr>
+<div id="exr-parameterizingPlaneCurves" class="theorem exercise page-columns page-full">
+<p><span class="theorem-title"><strong>Problem 6.10</strong></span> For each planar curve below, give a parametrization of the curve. You can write your parametrization in the vector form <span class="math inline">\(\vec r(t)=(?,?)\)</span>, or in the parametric form <span class="math inline">\(x=?,\ y=?\)</span>. Remember to give bounds for <span class="math inline">\(t\)</span> of the form <span class="math inline">\(?\leq t\leq ?\)</span> so that we obtain precisely the requested portion of the curve.</p>
+
+<div class="no-row-height column-margin column-container"><div class="">
+<p>Use <a href="http://aleph.sagemath.org/?z=eJwrsS1LLNJQL1HX5CpILErMTS0pykyOL8jJL9GINtJKzi_WKNHUUTDWKs7MA7JidRQ0SnQMdIy0CjI1NQFWdRJT">Sage</a> or <a href="http://wolfr.am/wAkR8l">Wolfram Alpha</a> to visualize your parameterizations.</p>
+</div></div><ol type="1">
+<li><p>The top half (so <span class="math inline">\(y\geq 0\)</span>) of the ellipse <span class="math inline">\(\displaystyle\frac{x^2}{a^2}+\frac{y^2}{b^2}=1\)</span>.</p></li>
+<li><p>The straight line segment from <span class="math inline">\((a,0)\)</span> to <span class="math inline">\((0,b)\)</span>.</p></li>
+<li><p>The parabola <span class="math inline">\(y=x^2\)</span> from <span class="math inline">\((-1,1)\)</span> to <span class="math inline">\((2,4)\)</span>.</p></li>
+<li><p>The function <span class="math inline">\(y=f(x)\)</span> for <span class="math inline">\(x\in[a,b]\)</span>.</p></li>
+</ol>
+</div>
+<hr>
+<p>The next two problems introduce parametric surfaces. Basically, parametric surfaces are a collection of lots of parametric curves along a surface.</p>
+<hr>
+<div id="exr-jetIntroForSpaceCurves" class="theorem exercise page-columns page-full">
+<p><span class="theorem-title"><strong>Problem 6.11</strong></span> A jet begins spiraling upwards to gain height. The position of the jet after <span class="math inline">\(t\)</span> seconds is modeled by the equation <span class="math inline">\(\vec r(t)=(2\cos t, 2\sin t, t).\)</span> We could alternatively write this as <span class="math inline">\(x=2\cos t,\, y=2\sin t,\, z=t\)</span>.</p>
+
+<div class="no-row-height column-margin column-container"><div class="">
+<p>See <a href="http://aleph.sagemath.org/?z=eJxL0yjRtNUw0krOLwaydBSMtIoz88CsEk2ugsSixNzUkqLM5PiCnPwSjTQdBY0SHQMdBROtgkxNTQAYOxGO">Sage</a> or <a href="http://www.wolframalpha.com/input/?i=parametric+plot+3D++%282+cos+t%2C+2+sin+t%2C+t%29+for+t+from+0+to+4+pi">Wolfram Alpha</a>.</p>
+</div></div><ol type="1">
+<li><p>Construct a graph of this function by picking several values of <span class="math inline">\(t\)</span> and plotting the resulting points <span class="math inline">\((2\cos t, 2\sin t, t)\)</span>.</p></li>
+<li><p>Next to a few points on your graph, include the time <span class="math inline">\(t\)</span> at which the jet is at this point on the graph. Include an arrow for the jet’s direction.</p></li>
+<li><p>Find the first and second derivative of <span class="math inline">\(\vec r(t)\)</span>.</p></li>
+<li><p>Compute the velocity and acceleration vectors at <span class="math inline">\(t=\pi/2\)</span>. Place these vectors on your graph with their tails at the point corresponding to <span class="math inline">\(t=\pi/2\)</span>.</p></li>
+<li><p>Give an equation of the tangent line to this curve at <span class="math inline">\(t=\pi/2\)</span>.</p></li>
+</ol>
+</div>
+<hr>
+<div id="exr-parametricSurfaceExample" class="theorem exercise page-columns page-full">
+<p><span class="theorem-title"><strong>Problem 6.12</strong></span> The jet from problem <a href="#exr-jetIntroForSpaceCurves" class="quarto-xref">Exercise&nbsp;<span>6.11</span></a> is actually accompanied by several jets flying side by side. As all the jets fly, they leave a smoke trail behind them (it’s an air show). The smoke from each jet spreads outwards to mix together, so that it looks like the jets are leaving wide sheet of smoke behind them as they spiral upwards. The position of two of the many other jets is given by <span class="math inline">\(\vec r_3(t)=(3\cos t, 3\sin t, t)\)</span> and <span class="math inline">\(\vec r_4(t)=(4\cos t,4\sin t,t)\)</span>. A function which represents the smoke stream from these jets is <span class="math inline">\(\vec r(a,t)=(a\cos t, a\sin t, t)\)</span> for <span class="math inline">\(0\leq t\leq 4\pi\)</span> and <span class="math inline">\(2\leq a\leq 4\)</span>.</p>
+<ol type="1">
+<li><p>Start by graphing the position of the three jets <span class="math inline">\(\vec r(2,t)=(2\cos t, 2\sin t, t)\)</span>, <span class="math inline">\(\vec r(3,t)=(3\cos t, 3\sin t, t)\)</span>, and <span class="math inline">\(\vec r(4,t)=(4\cos t,4\sin t,t)\)</span>.</p></li>
+<li><p>Let <span class="math inline">\(t=0\)</span> and graph the curve <span class="math inline">\(r(a,0)=(a,0,0)\)</span> for <span class="math inline">\(a\in[2,4]\)</span>, which represents a segment along which the smoke has spread. Then repeat this for <span class="math inline">\(t=\pi/2,\pi,3\pi/2\)</span>.</p></li>
+<li><p>Describe the resulting surface, and make sure you check your answer with technology (use the links to the side).</p></li>
+</ol>
+
+<div class="no-row-height column-margin column-container"><div class="">
+<p>See <a href="http://aleph.sagemath.org/?z=eJxL0yjRUUjUtNVI1ErOL9Yo0QTytIoz88CsEk2ugsSixNzUkqLM5PiCnPwSjTQdBaAOAx0FE62CTKASjUQdBSMgT1OTCwBCiRSf">Sage</a> or <a href="http://www.wolframalpha.com/input/?i=parametric+plot+3D++%28a+cos+t%2C+a+sin+t%2C+t%29+for+t+from+0+to+4+pi+and+a+from+2+to+4">Wolfram Alpha</a>.</p>
+</div></div></div>
+<hr>
+<p>We call the surface you drew above a parametric surface. The vector equation describing the smoke screen is a parametrization of this surface.</p>
+<div id="def-" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 6.5</strong></span> <strong>Parametric Surface, Parametrization of a surface.</strong></p>
+<p>A parametrization of a surface is a collection of three equations to tell us the position <span class="math display">\[
+x=x(u,v), y=y(u,v), z=z(u,v)
+\]</span> of a point <span class="math inline">\((x,y,z)\)</span> on the surface. We call <span class="math inline">\(u\)</span> and <span class="math inline">\(v\)</span> parameters, and these parameters give us a two dimensional pair <span class="math inline">\((u,v)\)</span>, the input, needed to obtain a specific location <span class="math inline">\((x,y,z)\)</span>, the output, on the surface. We can also write a parametrization in vector form as <span class="math display">\[
+\vec r(u,v) = (x(u,v), y(u,v), z(u,v)).
+\]</span> We’ll often give bounds on the parameters <span class="math inline">\(u\)</span> and <span class="math inline">\(v\)</span>, which help us describe specific portions of the surface. A parametric surface is a surface together with a parametrization.</p>
+</div>
+<p>We draw parametric surfaces by joining together many parametric space curves, as done in the previous problem. Just pick one variable, hold it constant, and draw the resulting space curve. Repeat this several times, and you’ll have a 3D surface plot. Most of 3D computer animation is done using parametric surfaces. Woody’s entire body in <em>Toy Story</em> is a collection of parametric surfaces. Car companies create computer models of vehicles using parametric surfaces, and then use those parametric surfaces to study collisions. Often the mathematics behind these models is hidden in the software program, but parametric surfaces are at the heart of just about every 3D computer model.</p>
+<hr>
+<div id="exr-secondParametricSurfaceExample" class="theorem exercise page-columns page-full">
+<p><span class="theorem-title"><strong>Problem 6.13</strong></span> Consider the parametric surface <span class="math inline">\(\vec r(u,v)=(u\cos v, u\sin v, u^2)\)</span> for <span class="math inline">\(0\leq u\leq 3\)</span> and <span class="math inline">\(0\leq v\leq 2 \pi\)</span>. Construct a graph of this function. Remember, to do so we just let <span class="math inline">\(u\)</span> equal a constant (such as 1, 2, 3) and then graph the resulting space curve where we let <span class="math inline">\(v\)</span> vary. After doing this for several values of <span class="math inline">\(u\)</span>, swap and let <span class="math inline">\(v\)</span> equal a constant (such as 0, <span class="math inline">\(\pi/2\)</span>, etc.) and graph the resulting space curve as <span class="math inline">\(u\)</span> varies. [Hint: Did you get a satellite dish? Use the software links to the right to make sure you did this right.]</p>
+
+<div class="no-row-height column-margin column-container"><div class="">
+<p>See <a href="http://aleph.sagemath.org/?z=eJxL0yjVUSjTtNUo1UrOL9Yo09RRKNUqzsyDsOKMNLkKEosSc1NLijKT4wty8ks00nQUQHoMdBRMgEo0ynQMdIy0CjI1NQFPyxVa">Sage</a> or <a href="http://wolfr.am/A90cfW">Wolfram Alpha</a>.</p>
+</div></div></div>
+<hr>
+<p>We’ll return to parametric surfaces in a bit, and use the parametrization to compute surface areas.</p>
+</section>
+<section id="operators" class="level2" data-number="6.3">
+<h2 data-number="6.3" class="anchored" data-anchor-id="operators"><span class="header-section-number">6.3</span> Operators</h2>
+<p>Recall that the gradient of a function <span class="math inline">\(f\)</span> is the quantity</p>
+<p><span class="math display">\[
+\vec \nabla f
+= \left(\frac{\partial f}{\partial x},\frac{\partial f}{\partial y},\frac{\partial f}{\partial z} \right)
+= \left(\frac{\partial }{\partial x},\frac{\partial }{\partial y},\frac{\partial }{\partial z} \right)f
+,
+\]</span> where in the last expression we let <span class="math inline">\(\vec \nabla = \left(\frac{\partial }{\partial x},\frac{\partial }{\partial y},\frac{\partial }{\partial z} \right)\)</span> and then treat <span class="math inline">\(\vec \nabla f\)</span> as a “vector” <span class="math inline">\(\vec \nabla\)</span> times a scalar <span class="math inline">\(f\)</span>. The quantity <span class="math inline">\(\vec \nabla = \left(\frac{\partial }{\partial x},\frac{\partial }{\partial y},\frac{\partial }{\partial z} \right)\)</span> is an example of something we call an “operator,” something that operates on functions.</p>
+<div id="def-" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 6.6</strong></span> <strong>Operator</strong></p>
+<p>An operator is a function whose input is a function itself. This allows us to say “operator on functions” instead of “function of functions.”</p>
+</div>
+<p>We’ve already encountered several operators before this class. For example, the derivative operator <span class="math inline">\(\frac{d}{dx}\)</span> from first semester calculus takes a function such as <span class="math inline">\(f(x) = x^2\)</span> and returns a new function <span class="math inline">\(\frac{d}{dx}f = 2x\)</span>. The integral operator <span class="math inline">\(\int_a^b f dx\)</span> takes a function <span class="math inline">\(f\)</span> and return a real number. The gradient operator takes a function <span class="math inline">\(f\)</span> and returns a vector of functions <span class="math inline">\(\vec \nabla f = (f_x,f_y,f_z)\)</span>. This is just 3 examples of operators. Here are two more.</p>
+<div id="def-" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 6.7</strong></span> <strong>Divergence and Curl of a vector field.</strong></p>
+<p>Consider the vector field <span class="math inline">\(\vec F(x,y,z) = (M,N,P)\)</span>, where <span class="math inline">\(M\)</span>, <span class="math inline">\(N\)</span>, and <span class="math inline">\(P\)</span> are functions of <span class="math inline">\(x\)</span>, <span class="math inline">\(y\)</span>, and <span class="math inline">\(z\)</span>.</p>
+<ul>
+<li><p>The divergence of <span class="math inline">\(\vec F\)</span> is the scalar quantity <span class="math display">\[
+  \begin{align*}
+  \text{div}(\vec F)
+  &amp;= \vec \nabla \cdot \vec F \\
+  &amp;= \left(\frac{\partial }{\partial x},\frac{\partial }{\partial y},\frac{\partial }{\partial z} \right)\cdot \left(M,N,P\right) \\
+  &amp;= \frac{\partial M}{\partial x}+\frac{\partial N}{\partial y}+\frac{\partial P}{\partial z}\\
+  &amp;= M_x+N_y+P_z  .
+  \end{align*}
+  \]</span></p></li>
+<li><p>The curl of <span class="math inline">\(\vec F\)</span> is the vector quantity <span class="math display">\[
+  \begin{align*}
+  \text{curl}(\vec F)
+  &amp;= \vec \nabla \times \vec F \\
+  &amp;= \left(\frac{\partial }{\partial x},\frac{\partial }{\partial y},\frac{\partial }{\partial z} \right)\times \left(M,N,P\right) \\
+  &amp;= \left(\frac{\partial P}{\partial y}-\frac{\partial N}{\partial z},-\left[\frac{\partial P}{\partial x}-\frac{\partial M}{\partial z}\right],\frac{\partial N}{\partial x}-\frac{\partial M}{\partial y}\right) \\
+  &amp;= \left(P_y-N_z,-\left[P_x- M_z\right],N_x-M_y\right) .
+  \end{align*}
+  \]</span></p></li>
+</ul>
+</div>
+<hr>
+<div id="exr-" class="theorem exercise">
+<p><span class="theorem-title"><strong>Problem 6.14</strong></span> Compute the divergence and curl of each vector field below. Then compute the derivative (which will be a 3 by 3 matrix). If you see any relationships worth mentioning, articulate them in your work.</p>
+<ol type="1">
+<li><p><span class="math inline">\(\vec F = (2x, 3y^2, e^z)\)</span></p></li>
+<li><p><span class="math inline">\(\vec F = (-3y, 3x, 5z)\)</span></p></li>
+<li><p><span class="math inline">\(\vec F = (z-3y, 3x, -x)\)</span></p></li>
+</ol>
+<p>In class, we’ll talk about the physical meaning of each result above.</p>
+</div>
+<hr>
+<div id="exr-" class="theorem exercise">
+<p><span class="theorem-title"><strong>Problem 6.15</strong></span> Suppose <span class="math inline">\(f(x,y,z)\)</span> is a twice continuously differentiable.</p>
+<ol type="1">
+<li><p>Compute the curl of the gradient of <span class="math inline">\(f\)</span>, so compute <span class="math inline">\(\vec \nabla \times \vec \nabla f\)</span>, and simplify the result as much as possible.</p></li>
+<li><p>Which of the vector fields from the previous problem have a potential?</p></li>
+<li><p>If a vector field <span class="math inline">\(\vec F = (M,N,P)\)</span> has a potential, then what is the curl of <span class="math inline">\(\vec F\)</span>?</p></li>
+</ol>
+</div>
+<hr>
+<div id="exr-" class="theorem exercise">
+<p><span class="theorem-title"><strong>Problem 6.16</strong></span> Suppose <span class="math inline">\(\vec F(x,y,z) = (M,N,P)\)</span> is a vector field and <span class="math inline">\(f(x,y,z)\)</span> is a function, both of which are twice continuously differentiable.</p>
+<ol type="1">
+<li><p>Compute the divergence of the curl of <span class="math inline">\(\vec F\)</span>, so compute <span class="math inline">\(\vec \nabla \cdot \left(\vec \nabla \times \vec F\right)\)</span>, and simplify the result as much as possible.</p></li>
+<li><p>Compute the divergence of the gradient of <span class="math inline">\(f\)</span>, so compute <span class="math inline">\(\vec \nabla \cdot \vec \nabla f\)</span>, and simplify the result as much as possible.</p></li>
+</ol>
+</div>
+</section>
+<section id="greens-theorem" class="level2 page-columns page-full" data-number="6.4">
+<h2 data-number="6.4" class="anchored" data-anchor-id="greens-theorem"><span class="header-section-number">6.4</span> Green’s Theorem</h2>
+<p>When a vector has no potential, there is a version of the fundamental theorem of calculus that simplifies the work computations.</p>
+<div id="def-" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 6.8</strong></span> <strong>Circulation, Simple closed curve.</strong></p>
+<p>When a curve <span class="math inline">\(C\)</span> is a closed curve (starts and ends at the same point), we call the work done by vector field <span class="math inline">\(\vec F\)</span> along <span class="math inline">\(C\)</span> the circulation of <span class="math inline">\(\vec F\)</span> along <span class="math inline">\(C\)</span>. A simple closed curve is a closed curve that does not cross itself.</p>
+</div>
+<div id="def-definitionOfFluxDensityIn2D" class="theorem definition page-columns page-full">
+<p><span class="theorem-title"><strong>Definition 6.9</strong></span> <strong>Circulation Density and Flux Density (Divergence).</strong></p>
+<p>Let <span class="math inline">\(\vec F(x,y)=\left&lt;M,N\right&gt;\)</span> be a continuously differentiable vector field. At the point <span class="math inline">\((x,y)\)</span> in the plane, create a circle <span class="math inline">\(C_a\)</span> of radius <span class="math inline">\(a\)</span> centered at <span class="math inline">\((x,y)\)</span>, oriented counterclockwise. The area inside of <span class="math inline">\(C_a\)</span> is <span class="math inline">\(A_a=\pi a^2\)</span>. The quotient <span class="math inline">\(\displaystyle \frac{1}{A_a}\oint_{C_a} \vec F \cdot d\vec r\)</span> is a circulation per area. The counterclockwise circulation density of <span class="math inline">\(\vec F\)</span> at <span class="math inline">\((x,y)\)</span> we define to be <span class="math display">\[
+\lim_{a\to 0} \frac{1}{A_a}\oint_{C_a} \vec F \cdot  d\vec r =
+     \lim_{a\to 0} \frac{1}{A_a}\oint_{C_a} Mdx+Ndy
+     =\frac{\partial N}{\partial x}-\frac{\partial M}{\partial y}=N_x-M_y.
+\]</span></p>
+
+<div class="no-row-height column-margin column-container"><div class="">
+<p>We will not prove that the partial derivative expression <span class="math inline">\(N_x-M_y\)</span> is actually equal to the limit given here. That is best left to an advanced course.</p>
+</div></div></div>
+<p>In the definition above, we could have replaced the circle <span class="math inline">\(C_a\)</span> with a square of side lengths <span class="math inline">\(a\)</span> centered at <span class="math inline">\((x,y)\)</span> with interior area <span class="math inline">\(A_a\)</span>. Alternately, we could have chosen any collection of curves <span class="math inline">\(C_a\)</span> which “shrink nicely” to <span class="math inline">\((x,y)\)</span> and have area <span class="math inline">\(A_a\)</span> inside. Regardless of which curves you chose, it can be shown that <span class="math display">\[
+N_x-M_y=\lim_{a\to 0} \frac{1}{A_a}\oint_{C_a} Mdx+Ndy.
+\]</span></p>
+<p>To understand what the circulation density mean in a physical sense, think of <span class="math inline">\(\vec F\)</span> as the velocity field of some gas. The circulation density tells us the rate at which the vector field <span class="math inline">\(\vec F\)</span> causes objects to rotate around points. If circulation density is positive, then particles near <span class="math inline">\((x,y)\)</span> would tend to circulate around the point in a counterclockwise direction. The larger the circulation density, the faster the rotation. The velocity field of a gas could have some regions where the gas is swirling clockwise, and some regions where the gas is swirling counterclockwise.</p>
+<p>We are now ready to state Green’s Theorem. Ask me in class to give an informal proof as to why this theorem is valid.</p>
+<div id="thm-" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 6.3</strong></span> Let <span class="math inline">\(\vec F(x,y)=(M,N)\)</span> be a continuously differentiable vector field, which is defined on an open region in the plane that contains a simple closed curve <span class="math inline">\(C\)</span> and the region <span class="math inline">\(R\)</span> inside the curve <span class="math inline">\(C\)</span>. Then we can compute the counterclockwise circulation of <span class="math inline">\(\vec F\)</span> along <span class="math inline">\(C\)</span> using <span class="math display">\[
+\oint_{C} M dx+Ndy=\iint_R N_x-M_y dA
+%\quad \text{ and } \quad
+%\oint_{C} \vec F \cdot \vec n ds=\iint_R M_x+N_y dA.
+\]</span></p>
+</div>
+<p>Let’s use this theorem to rapidly find circulation (work on a closed curve).</p>
+<hr>
+<div id="exr-" class="theorem exercise">
+<p><span class="theorem-title"><strong>Problem 6.17</strong></span> Consider the vector field <span class="math inline">\(\vec F=(2x+3y,4x+5y)\)</span>. Start by computing <span class="math inline">\(N_x-M_y\)</span>. If <span class="math inline">\(C\)</span> is the boundary of the rectangle <span class="math inline">\(2\leq x\leq 7\)</span> and <span class="math inline">\(0\leq y\leq 3\)</span>, find the circulation of <span class="math inline">\(\vec F\)</span> along <span class="math inline">\(C\)</span>. You should be able to reduce the integrals to facts about area. [If you tried doing this without Green’s theorem, you would have to parametrize 4 line segments, compute 4 integrals, and then sum the results.]</p>
+</div>
+<hr>
+<div id="exr-" class="theorem exercise">
+<p><span class="theorem-title"><strong>Problem 6.18</strong></span> Consider the vector field <span class="math inline">\(\vec F=(x^2+y^2,3x+5y)\)</span>. Start by computing <span class="math inline">\(N_x-M_y\)</span>. If <span class="math inline">\(C\)</span> is the circle <span class="math inline">\((x-3)^2+(y+1)^2=4\)</span> (oriented counterclockwise), then find the circulation of <span class="math inline">\(\vec F\)</span> along <span class="math inline">\(C\)</span>.</p>
+</div>
+<hr>
+<div id="exr-" class="theorem exercise">
+<p><span class="theorem-title"><strong>Problem 6.19</strong></span> Repeat the previous problem, but change the curve <span class="math inline">\(C\)</span> to the boundary of the triangular region <span class="math inline">\(R\)</span> with vertexes at <span class="math inline">\((0,0)\)</span>, <span class="math inline">\((3,0)\)</span>, and <span class="math inline">\((3,6)\)</span>.</p>
+</div>
+<hr>
+</section>
+<section id="surface-integrals" class="level2 page-columns page-full" data-number="6.5">
+<h2 data-number="6.5" class="anchored" data-anchor-id="surface-integrals"><span class="header-section-number">6.5</span> Surface Integrals</h2>
+<div id="exr-" class="theorem exercise page-columns page-full">
+<p><span class="theorem-title"><strong>Problem 6.20</strong></span> Consider the parametric surface <span class="math inline">\(\vec r(a,t) = (a\cos t, a\sin t, t)\)</span> for <span class="math inline">\(2\leq a\leq 4\)</span> and <span class="math inline">\(0\leq t\leq 4\pi\)</span>. We encountered this parametric surface early in the chapter when we considered a smoke screen left by multiple jets.</p>
+
+<div class="no-row-height column-margin column-container"><div class="">
+<p>Here is a rough sketch of the surface.</p>
+<p><img src="support/chapter6SurfaceSketch01.png" class="img-fluid"></p>
+</div></div><ol type="1">
+<li><p>Compute the differential <span class="math inline">\(d\vec r\)</span> which is the same as finding <span class="math inline">\(dx\)</span>, <span class="math inline">\(dy\)</span>, and <span class="math inline">\(dz\)</span>. Write your answer as a linear combination of vectors, so as <span class="math display">\[
+d\vec r = \begin{pmatrix}dx\\dy\\dz\end{pmatrix} = \begin{pmatrix} ?\\ ?\\?\end{pmatrix}da+\begin{pmatrix}?\\?\\?\end{pmatrix}dt
+\]</span></p></li>
+<li><p>Suppose an object is on this surface at the point <span class="math inline">\(\vec r(3,\pi) = (-3,0,\pi)\)</span> (the dot on the graph to the right). Evaluate the vectors above at this point and then draw both vectors on the plot with their tail at the point <span class="math inline">\(\vec r(3,\pi)\)</span>. This will go best if you PRINT THIS PAGE.</p></li>
+<li><p>Give vector equations for two tangent lines to the surface at <span class="math inline">\(\vec r(3,\pi)\)</span>.</p>
+<p>[Hint: You’ve got the point as <span class="math inline">\(\vec r(3,\pi)\)</span>, and you’ve got two different direction vectors as the columns of the matrix. Use the ideas from chapter 2 to get an equation of a line, or see the review problem above.]</p></li>
+</ol>
+</div>
+<hr>
+<p>In the previous problem, you should have noticed that the columns of your matrix are tangent vectors to the surface. Because we have two tangent vectors to the surface, we should be able to use them to construct a normal vector to the surface, and from that we can get the equation of a tangent plane.</p>
+<hr>
+<p><strong>Review</strong></p>
+<p>If you know that a plane passes through the point <span class="math inline">\((1,2,3)\)</span> and has normal vector <span class="math inline">\((4,5,6)\)</span>, then give an equation of the plane. See <a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> for an answer.</p>
+<hr>
+<div id="exr-" class="theorem exercise page-columns page-full">
+<p><span class="theorem-title"><strong>Problem 6.21</strong></span> Consider again the parametric surface <span class="math display">\[
+\vec r(a,t) = (a\cos t, a\sin t, t)
+\]</span> for <span class="math inline">\(2\leq a\leq 4\)</span> and <span class="math inline">\(0\leq t\leq 4\pi\)</span>. We’d like to obtain an equation of the tangent plane to this surface at the point <span class="math inline">\(\vec r(3,2\pi)\)</span>. Once you have a point on the plane, and a normal vector to the surface, we can use the concepts in chapter 2 to get an equation of the plane. Give an equation of the tangent plane.</p>
+
+<div class="no-row-height column-margin column-container"><div class="">
+<p>Here is a rough sketch of the surface.</p>
+<p><img src="support/chapter6SurfaceSketch02.png" class="img-fluid"></p>
+</div></div><p>[Hint: To get the point, what is <span class="math inline">\(\vec r(3,2\pi)\)</span>? The columns of the matrix we obtain, when computing the differential <span class="math inline">\(d\vec r\)</span>, give us two tangent vectors. How do we obtain a vector orthogonal to both these vectors?]</p>
+<p>[Here’s an alternate version of this problem, for Mario Kart fans. Mario and Luigi are booking it up rainbow road. About half way up, there is a glitch in the computer game and the road temporarily disappears. Instead of following the road, they instead are stuck on an infinite plane that meets the road tangentially where the glitch occurred. Give an equation of this plane.]</p>
+</div>
+<hr>
+<p>In first-semester calculus, we learned how to compute integrals <span class="math inline">\(\int_a^b f dx\)</span> along straight (flat) segments <span class="math inline">\([a,b]\)</span>. This semester, in the line integral unit, we learned how to change the segment to a curve, which allowed us to compute integrals <span class="math inline">\(\int_C fds\)</span> along any curve <span class="math inline">\(C\)</span>, instead of just along curves (segments) on the <span class="math inline">\(x\)</span>-axis. The integral <span class="math inline">\(\int_a^b dx=b-a\)</span> gives the length of the segment <span class="math inline">\([a,b]\)</span>. The integral <span class="math inline">\(\int_C ds\)</span> gives the length <span class="math inline">\(s\)</span> of the curve <span class="math inline">\(C\)</span>.</p>
+<p>This semester we’ve learned how to compute double integrals <span class="math inline">\(\iint_R fdA\)</span> along flat regions <span class="math inline">\(R\)</span> in the plane. We’ll now learn how to change the flat region <span class="math inline">\(R\)</span> into a curved surface <span class="math inline">\(S\)</span>, and then compute integrals of the form <span class="math inline">\(\iint_S fd\sigma\)</span> along curved surfaces. The differential <span class="math inline">\(d\sigma\)</span> stands for a little bit of surface area. We already know that <span class="math inline">\(\iint_R dA\)</span> gives the area of <span class="math inline">\(R\)</span>. We’ll define <span class="math inline">\(\iint_S d\sigma\)</span> so that it gives the surface area of <span class="math inline">\(S\)</span>.</p>
+<hr>
+<div id="exr-" class="theorem exercise page-columns page-full">
+<p><span class="theorem-title"><strong>Problem 6.22</strong></span> Consider the surface <span class="math inline">\(S\)</span> given by <span class="math inline">\(z=9-x^2-y^2\)</span>, an upside down paraboloid that intersects the <span class="math inline">\(xy\)</span>-plane in a circle of radius 3. A parametrization of the portion of this surface that lies above the <span class="math inline">\(xy\)</span>-plane is <span class="math display">\[
+\vec r(x,y) = (x,y,9-x^2-y^2) \quad \text{for}\quad -3\leq x\leq 3, -\sqrt{9-x^2}\leq y \leq \sqrt{9-x^2}.
+\]</span></p>
+<ol type="1">
+<li>Draw the surface <span class="math inline">\(S\)</span>. Add to your surface plot the parabolas given by <span class="math inline">\(\vec r(x,0)\)</span>, <span class="math inline">\(\vec r(x,1)\)</span>, and <span class="math inline">\(\vec r(x,2)\)</span>, as well as the parabolas given by <span class="math inline">\(\vec r(0,y)\)</span>, <span class="math inline">\(\vec r(1,y)\)</span>, and <span class="math inline">\(\vec r(2,y)\)</span>. You should have an upside down paraboloid, with at least 6 different parabolas drawn on the surface. These parabolas should divide the surface up into a bunch of different patches. Our goal is to find the area of each patch, where each patch is almost like a parallelogram.</li>
+</ol>
+
+<div class="no-row-height column-margin column-container"><div class="">
+<p>See <a href="http://aleph.sagemath.org/?z=eJx1jkEKwjAQRfc5RXadqVMXzUohJylWYtrY0NqEJGBze1MFF4KzGD7M-7wxsFFGuW86NVvfNrlvkXnpF5fEAKZrL1SujSCBBPkTkDmfohysTqDd4oKsbovSc0VpsnpexxilQGZc4JbblQe13kd4V8-Ml_EH6VVQjzEFq6-7C0yxWCT-ldX1LsH_vC2fFz7_8P4YJ_cEfAHkUEDa">Sage</a> for a solution.</p>
+</div></div><ol start="2" type="1">
+<li><p>Find both <span class="math inline">\(\displaystyle \frac{\partial \vec r}{\partial x}\)</span> and <span class="math inline">\(\displaystyle\frac{\partial \vec r}{\partial y}\)</span>. Then at the point <span class="math inline">\((2,1)\)</span>, draw both of these partial derivatives with their bases at <span class="math inline">\((2,1)\)</span>. These vectors form the edges of a parallelogram. Add that parallelogram to your picture.</p></li>
+<li><p>Show that the area of a parallelogram whose edges are the vectors <span class="math inline">\(\displaystyle\frac{\partial \vec r}{\partial x}\)</span> and <span class="math inline">\(\displaystyle\frac{\partial \vec r}{\partial y}\)</span> is <span class="math inline">\(\sqrt{1+4x^2+4y^2}\)</span>. [Hint: think about the cross product.]</p></li>
+<li><p>Notice in your work above that we drew parabolas by changing both <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> by 1 unit. If instead we had drawn parabolas at increments of .5 instead of 1, then we’d need to multiply our partial derivatives by .5 before finding the area of the parallelogram. If we use increments of <span class="math inline">\(dx\)</span> and <span class="math inline">\(dy\)</span>, then the edges of our parallelogram are the vectors <span class="math inline">\(\vec r_x dx\)</span> and <span class="math inline">\(\vec r_y dy\)</span>. Find the area of this parallelogram.</p></li>
+</ol>
+</div>
+<hr>
+<p>In the previous problem, you showed that the area of the parallelogram with edges given by <span class="math inline">\(\frac{\partial \vec r}{\partial x}dx\)</span> and <span class="math inline">\(\frac{\partial \vec r}{\partial y}dy\)</span> is <span class="math display">\[
+d\sigma =\left |\frac{\partial \vec r}{\partial x} \times \frac{\partial \vec r}{\partial y}\right| dxdy
+=\left |\vec r_x \times \vec r_y\right| dxdy.
+\]</span> This little bit of area approximates the surface area of a tiny patch on the surface. When we add all these areas up, we obtain the surface area.</p>
+<div id="def-" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 6.10</strong></span> Let <span class="math inline">\(S\)</span> be a surface. Let <span class="math inline">\(\vec r(u,v)=(x,y,z)\)</span> be a parametrization of the surface, where the bounds on <span class="math inline">\(u\)</span> and <span class="math inline">\(v\)</span> form a region <span class="math inline">\(R\)</span> in the <span class="math inline">\(uv\)</span> plane. Then the surface area element (representing a little bit of surface) is <span class="math display">\[
+d\sigma =\left |\frac{\partial \vec r}{\partial u} \times \frac{\partial \vec r}{\partial v}\right| dudv = \left|\vec r_u\times\vec r_v\right|dudv.
+\]</span></p>
+<p>The surface integral of a continuous function <span class="math inline">\(f(x,y,z)\)</span> along the surface <span class="math inline">\(S\)</span> is <span class="math display">\[
+\iint_S f(x,y,z) d\sigma = \iint_R f(\vec r(u,v)) \left |\frac{\partial \vec r}{\partial u} \times \frac{\partial \vec r}{\partial v}\right| dudv.
+\]</span></p>
+<p>If we let <span class="math inline">\(f=1\)</span>, then the surface area of <span class="math inline">\(S\)</span> is simply</p>
+<p><span class="math display">\[
+\sigma = \iint_S d\sigma = \iint_R \left |\frac{\partial \vec r}{\partial u} \times \frac{\partial \vec r}{\partial v}\right| dudv.
+\]</span></p>
+</div>
+<p>This definition tells us how to compute any surface integral. The steps are almost identical to the line integral steps.</p>
+<ol type="1">
+<li><p>Start by getting a parametrization <span class="math inline">\(\vec r\)</span> of the surface <span class="math inline">\(S\)</span> where the bounds form a region <span class="math inline">\(R\)</span>.</p></li>
+<li><p>Find a little bit of surface area by computing <span class="math inline">\(d\sigma =\left |\frac{\partial \vec r}{\partial u} \times \frac{\partial \vec r}{\partial v}\right| dudv.\)</span></p></li>
+<li><p>Multiply <span class="math inline">\(f\)</span> by <span class="math inline">\(d\sigma\)</span>, and replace each <span class="math inline">\(x\)</span>, <span class="math inline">\(y\)</span>, <span class="math inline">\(z\)</span> with what they equals from the parametrization.</p></li>
+<li><p>Integrate the previous function along <span class="math inline">\(R\)</span>, your parameterization’s bounds.</p></li>
+</ol>
+<hr>
+<div class="example">
+<p><strong>Example:</strong></p>
+<p>Consider again the surface <span class="math inline">\(S\)</span> given by <span class="math inline">\(z=9-x^2-y^2\)</span>, for <span class="math inline">\(z\geq 0\)</span>. We used the parametrization <span class="math display">\[
+\vec r(x,y) = (x,y,9-x^2-y^2) \quad \text{for}\quad -3\leq x\leq 3, -\sqrt{9-x^2}\leq y \leq \sqrt{9-x^2}.
+\]</span> to obtain <span class="math inline">\(d\sigma = \left|\vec r_x\times \vec r_y\right|dxdy=\sqrt{4x^2+4y^2+1}dxdy\)</span>. This means that the surface area is <span class="math display">\[
+\sigma = \iint_S d\sigma = \int_{-3}^{3}\int_{-\sqrt{9-x^2}}^{\sqrt{9-x^2}}\sqrt{4x^2+4y^2+1}dydx.
+\]</span> At this point we now have an iterated double integral. As the region described by the integral is a circle, we can swap to polar coordinates to simplify the computations. The bounds are <span class="math inline">\(0\leq r\leq 3\)</span> and <span class="math inline">\(0\leq \theta\leq 2\pi\)</span>, which means <span class="math display">\[
+\sigma
+=\int_{-3}^{3}\int_{-\sqrt{9-x^2}}^{\sqrt{9-x^2}}\sqrt{4(x^2+y^2)+1}\ dydx
+=\int_{0}^{2\pi}\int_{0}^{3}\sqrt{4r^2+1}\ rdrd\theta
+.
+\]</span></p>
+</div>
+<hr>
+<div id="exr-" class="theorem exercise">
+<p><span class="theorem-title"><strong>Problem 6.23</strong></span> Consider again the surface <span class="math inline">\(S\)</span> from the example above. A different parametrization of this surface is <span class="math display">\[
+\vec r(r,\theta) = (r\cos\theta,r\sin\theta,9-r^2),\quad \text{where } 9-r^2\geq 0.
+\]</span></p>
+<ol type="1">
+<li><p>Give a set of inequalities for <span class="math inline">\(r\)</span> and <span class="math inline">\(\theta\)</span> that describe the region <span class="math inline">\(R_{r\theta}\)</span> over which we need to integrate.</p></li>
+<li><p>Find the surface area element <span class="math inline">\(d\sigma = \left|\vec r_r\times \vec r_\theta \right|drd\theta\)</span>. Simplify your work to show that <span class="math inline">\(d\sigma = r\sqrt{4r^2+1}\ drd\theta\)</span>.</p></li>
+<li><p>Set up the surface integral <span class="math inline">\(\iint_S d\sigma\)</span> as an iterated double integral over <span class="math inline">\(R_{r\theta}\)</span>, and then actually compute the integral by hand.</p></li>
+</ol>
+</div>
+<hr>
+<div id="exr-" class="theorem exercise page-columns page-full">
+<p><span class="theorem-title"><strong>Problem 6.24</strong></span> Consider the parametric surface <span class="math display">\[
+\vec r(a,t) = (a\cos t, a\sin t, t)\quad \text{for}\quad  2\leq a\leq 4 \text{ and }0\leq t\leq 4\pi.
+\]</span> Find <span class="math inline">\(\vec r_a\)</span> and <span class="math inline">\(\vec r_t\)</span>. Then compute the surface area element <span class="math inline">\(d\sigma = |\vec r_a\times\vec r_t|dadt\)</span>. Set up an iterated integral for the surface area. Don’t compute the integral.</p>
+
+<div class="no-row-height column-margin column-container"><div class="">
+<p>Here is a rough sketch of the surface</p>
+<p><img src="support/chapter6SurfaceSketch03.png" class="img-fluid"></p>
+</div></div></div>
+<hr>
+<div id="exr-" class="theorem exercise">
+<p><span class="theorem-title"><strong>Problem 6.25</strong></span> If a surface <span class="math inline">\(S\)</span> is parametrized by <span class="math inline">\(\vec r(x,y) = (x,y,f(x,y))\)</span>, show that <span class="math inline">\(d\sigma = \sqrt{1+f_x^2+f_y^2}\ dxdy\)</span> (compute a cross product). If <span class="math inline">\(\vec r(x,z) = (x,f(x,z),z)\)</span>, what does <span class="math inline">\(d\sigma\)</span> equal (compute a cross product - you should see a pattern)? Use the pattern you’ve discovered to quickly compute <span class="math inline">\(d\sigma\)</span> for the surface <span class="math inline">\(x=4-y^2-z^2\)</span>, and then set up an iterated double integral that would give the surface area of <span class="math inline">\(S\)</span> for <span class="math inline">\(x\geq 0\)</span>.</p>
+</div>
+<hr>
+<div id="exr-sphereSurfaceAreaElement" class="theorem exercise">
+<p><span class="theorem-title"><strong>Problem 6.26</strong></span> Consider the sphere <span class="math inline">\(x^2+y^2+z^2=a^2\)</span>. We’ll find <span class="math inline">\(d\sigma\)</span> using two different parameterizations.</p>
+<ol type="1">
+<li><p>Consider the rectangular parametrization <span class="math inline">\(\vec r(x,y) = (x,y,\sqrt{a^2-x^2-y^2})\)</span>. Compute <span class="math inline">\(d\sigma\)</span>? [Hint, use the previous problem.] Why can this parametrization only be use if the surface has positive <span class="math inline">\(z\)</span>-values?</p></li>
+<li><p>Consider the spherical parametrization <span class="math display">\[
+\vec r(\phi,\theta) = (a\sin\phi\cos\theta,a\sin\phi\sin\theta,a\cos\phi).
+\]</span> Show that <span class="math display">\[
+d\sigma = (a^2|\sin\phi|)d\phi d\theta= (a^2\sin\phi) d\phi d\theta,
+\]</span> where we can ignore the absolute values if we require <span class="math inline">\(0\leq \phi\leq \pi\)</span>. Along the way, you’ll show that <span class="math display">\[
+\vec r_\phi\times \vec r_\theta = a^2\sin \phi (\sin\phi\cos\theta,\sin\phi\sin\theta,\cos\phi).
+\]</span></p></li>
+</ol>
+</div>
+<hr>
+<p>We can compute mass, average value, centroids, and center of mass for surfaces. We just replace <span class="math inline">\(dA\)</span> with <span class="math inline">\(d\sigma\)</span>, and all the formulas are the same.</p>
+<hr>
+<div id="exr-" class="theorem exercise">
+<p><span class="theorem-title"><strong>Problem 6.27</strong></span> Consider the hemisphere <span class="math inline">\(x^2+y^2+z^2=a^2\)</span> for <span class="math inline">\(z\geq 0\)</span>.</p>
+<ol type="1">
+<li><p>Set up a formula that would give <span class="math inline">\(\bar z\)</span> for the centroid of the hemisphere. I suggest you use a spherical parametrization, as then the bounds are fairly simple, and we know <span class="math inline">\(d\sigma = (a^2\sin\phi) d\phi d\theta\)</span> from the previous problem.</p></li>
+<li><p>Compute both the integrals in your formula. The combine your work to show that <span class="math inline">\(\bar z = \frac{a}{2}\)</span>.</p></li>
+<li><p>One of the integrals you computed gave the surface area of a hemisphere of radius <span class="math inline">\(a\)</span>. Which is it? Use that result to give the surface area of a sphere of radius <span class="math inline">\(a\)</span>.</p></li>
+</ol>
+</div>
+<hr>
+<div id="exr-" class="theorem exercise">
+<p><span class="theorem-title"><strong>Problem 6.28</strong></span> Consider the surface <span class="math inline">\(S\)</span> that is the portion of the cone <span class="math inline">\(x^2=y^2+z^2\)</span> with <span class="math inline">\(1\leq x\leq 4\)</span>.</p>
+<ol type="1">
+<li><p>Give a parametrization of the cone, including bounds.</p></li>
+<li><p>Use your parametrization to compute the surface area element <span class="math inline">\(d\sigma\)</span>.</p></li>
+<li><p>Compute the surface area of <span class="math inline">\(S\)</span>. Yes, actually compute the integral.</p></li>
+<li><p>Setup a formula that would give the center of mass <span class="math inline">\(\bar x\)</span> of the cone if the density is <span class="math inline">\(\delta(x,y,z)=x\)</span>. Don’t spend any time computing the integrals.</p></li>
+</ol>
+</div>
+<hr>
+</section>
+<section id="flux" class="level2" data-number="6.6">
+<h2 data-number="6.6" class="anchored" data-anchor-id="flux"><span class="header-section-number">6.6</span> Flux</h2>
+<p>Flux (often represented with <span class="math inline">\(\Phi\)</span>) is a measure of flow across a surface. This might be the flow of water across a net. Alternately, it might be the flow of light through a solar panel. For simplicity, let’s start by assuming <span class="math inline">\(\vec F\)</span> represents the velocity of a fluid (the units are meters per second). When we want to find the flux of a vector field across a surface, we must state in which direction <span class="math inline">\(\hat n\)</span> we want to compute the flux. This direction gives an orientation to the surface, differentiating between the two sides of the surface. The flux of <span class="math inline">\(\vec F\)</span> across the surface <span class="math inline">\(S\)</span> (oriented using the normal vector <span class="math inline">\(\hat n\)</span>) is a measure of the amount of the fluid per unit time that flows across <span class="math inline">\(S\)</span> in the direction of <span class="math inline">\(\hat n\)</span>. To compute this flux, we need to know the projection of <span class="math inline">\(\vec F\)</span> onto the normal <span class="math inline">\(\hat n\)</span> to the surface. The next problem has you prove that little bits of flux are given by <span class="math inline">\(d\Phi = \vec F\cdot \hat n d\sigma\)</span>.</p>
+<hr>
+<div id="exr-" class="theorem exercise">
+<p><span class="theorem-title"><strong>Problem 6.29</strong></span> Let <span class="math inline">\(\vec F(x,y,z)\)</span> be a vector field and <span class="math inline">\(\vec n(u,v)\)</span> be a unit normal vector to a surface <span class="math inline">\(S\)</span> given by parametrization <span class="math inline">\(\vec r(u,v)\)</span> for <span class="math inline">\(a\leq u\leq b\)</span> and <span class="math inline">\(c\leq v\leq d\)</span>.</p>
+<ol type="1">
+<li><p>Use the projection formula, and simplify the result, to prove that the projection of <span class="math inline">\(\vec F\)</span> onto <span class="math inline">\(\hat n\)</span> is given by <span class="math inline">\((\vec F\cdot \hat n)\hat n\)</span>.</p></li>
+<li><p>What is the scalar component of <span class="math inline">\(\vec F\)</span> in the direction of <span class="math inline">\(\hat n\)</span>?</p></li>
+<li><p>Let <span class="math inline">\(d\sigma\)</span> be the surface area of a small portion of the surface. What does <span class="math inline">\(\vec F\cdot \hat n d\sigma\)</span> measure?</p></li>
+<li><p>If the units on <span class="math inline">\(\vec F\)</span> are m/s, then what are the units of <span class="math inline">\(\vec F\cdot \hat n d\sigma\)</span>?</p></li>
+</ol>
+</div>
+<hr>
+<p>Adding up little bits of flux gives us the following formula for the flux of a vector field <span class="math inline">\(\vec F\)</span> across a surface <span class="math inline">\(S\)</span>: <span class="math display">\[
+\text{Flux}=\Phi
+= \iint_S \vec F\cdot \vec n d\sigma
+.
+\]</span> The next problem will help us simplify the computation of <span class="math inline">\(\vec nd\sigma\)</span>.</p>
+<hr>
+<div id="exr-" class="theorem exercise">
+<p><span class="theorem-title"><strong>Problem 6.30</strong></span> Consider again the surface <span class="math inline">\(z=9-x^2-y^2\)</span>.</p>
+<ol type="1">
+<li><p>Using the parametrization <span class="math inline">\(\vec r(x,y) =(x,y,9-x^2-y^2)\)</span>, find a unit normal vector <span class="math inline">\(\vec n\)</span> to the surface so that <span class="math inline">\(\vec n\)</span> points upwards away from the <span class="math inline">\(z\)</span>-axis. State what <span class="math inline">\(d\sigma\)</span> equals, as well as <span class="math inline">\(\vec n d\sigma\)</span>. Explain how you know the normal vector you give is pointing upwards away from the <span class="math inline">\(z\)</span> axis.</p></li>
+<li><p>Using the parametrization <span class="math inline">\(\vec r(r,\theta) =(r\cos \theta,r\sin\theta ,9-r^2)\)</span>, find a unit normal vector <span class="math inline">\(\vec n\)</span> to the surface so that <span class="math inline">\(\vec n\)</span> points downwards towards the <span class="math inline">\(z\)</span>-axis. State what <span class="math inline">\(d\sigma\)</span> equals, as well as <span class="math inline">\(\vec n d\sigma\)</span>. Explain how you know the normal vector you give is pointing downwards towards the <span class="math inline">\(z\)</span> axis.</p></li>
+</ol>
+</div>
+<hr>
+<p>In the problem above, we showed that <span class="math inline">\(\vec n d\sigma = \pm(\vec r_x\times\vec r_y)dxdy\)</span> and that <span class="math inline">\(\vec n d\sigma = \pm(\vec r_r\times\vec r_\theta)drd\theta\)</span>. We no longer need to find the magnitude of the cross product, but we must determine the correct sign to put on our cross product. This shows us that we can write flux as <span class="math display">\[
+\text{Flux}=\Phi
+= \iint_S \vec F\cdot \vec n d\sigma
+= \iint_{R_{uv}} \vec F\cdot (\pm \vec r_u\times \vec r_v) dudv
+.
+\]</span></p>
+<hr>
+<div id="exr-" class="theorem exercise">
+<p><span class="theorem-title"><strong>Problem 6.31</strong></span> Consider the cone <span class="math inline">\(z^2=x^2+y^2\)</span> and vector field <span class="math inline">\(\vec F = (2x+3y, x-2y, yz)\)</span>. Set up an iterated integral that would give the flux of <span class="math inline">\(\vec F\)</span> outwards (away from the <span class="math inline">\(z\)</span>-axis) for the portion of the cone between <span class="math inline">\(z=1\)</span> and <span class="math inline">\(z=3\)</span>. [Hint: Start by parameterizing the cone by using a polar parametrization <span class="math display">\[
+x=r\cos\theta, y=r\sin\theta, z=?.
+\]</span> You should obtain bounds for <span class="math inline">\(r\)</span> and <span class="math inline">\(\theta\)</span> that are constants. Compute the normal vector and look at the third component to determine if it points up or down. Then just plug everything into the formula.]</p>
+</div>
+<hr>
+<p>When the surface is flat, often you can determine the normal vector without having to perform any cross products. We’ll now compute a flux of a vector field outwards across the 6 faces of a cube.</p>
+<hr>
+<div id="exr-" class="theorem exercise">
+<p><span class="theorem-title"><strong>Problem 6.32</strong></span> Find the flux of <span class="math inline">\(\vec F=(x+y,y,z)\)</span> outward across the surface of the cube in the first quadrant bounded by <span class="math inline">\(x=2,y=3,z=5\)</span>. The cube has 6 surfaces, so we have to compute the flux across all 6 surfaces. Fill in the table below to complete the flux across each surface, and then compute each integral to find the total flux.</p>
+<div class="center">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Surface</th>
+<th style="text-align: center;"><span class="math inline">\(\vec r(u,v)\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(\vec n\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(\vec F(\vec r(u,v))\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(\vec F\cdot \vec n\)</span></th>
+<th style="text-align: center;">Flux</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">Back <span class="math inline">\(x=0\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\left&lt;0,y,z\right&gt;\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\left&lt;-1,0,0\right&gt;\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\vec F(0,y,z) = \left&lt;y,y,z\right&gt;\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(-y\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\iint_{\text Back} -y d\sigma = -\bar y \sigma=-(\frac{3}{2})(15)\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Front <span class="math inline">\(x=2\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\left&lt;2,y,z\right&gt;\)</span></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"><span class="math inline">\(\vec F(2,y,z) = \left&lt;2+y,y,z\right&gt;\)</span></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Left <span class="math inline">\(y=0\)</span></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"><span class="math inline">\(0\)</span> (Why?)</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Right <span class="math inline">\(y=3\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\left&lt;x,3,z\right&gt;\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\left&lt;0,1,0\right&gt;\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\vec F(x,3,z) = \left&lt;x+3,3,z\right&gt;\)</span></td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">30 (Why?)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Bottom <span class="math inline">\(z=0\)</span></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Top <span class="math inline">\(z=3\)</span></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>You should be able to complete each integral by considering centroids and surface area of each of the 6 different flat surfaces. Show that the total flux is 90.</p>
+</div>
+<hr>
+<p>In the double integral chapter, we learned a way to greatly simplify work computations when working with simple closed curves (a closed curve is the boundary of a planar region). Green’s theorem stated that <span class="math inline">\(\int_C \vec F\cdot d\vec r = \iint_R N_x-N_y dA\)</span>. A similar theorem, called the divergence theorem, connects the outward flux of a vector field across a closed surface <span class="math inline">\(S\)</span> containing the solid <span class="math inline">\(D\)</span> using the formula <span class="math display">\[
+\iint_S\vec F\cdot \vec n\ d\sigma = \iint\int_D \vec \nabla \cdot \vec F dV.
+\]</span> The divergence of <span class="math inline">\(\vec F\)</span> is the quantity <span class="math inline">\(\text{div}(\vec F) = M_x+N_y+P_z\)</span>.</p>
+<hr>
+<div id="exr-" class="theorem exercise">
+<p><span class="theorem-title"><strong>Problem 6.33</strong></span> Consider the exact same vector field and box as the previous problem. So we have the vector field <span class="math inline">\(\vec F=(x+y,y,z)\)</span> and <span class="math inline">\(S\)</span> is the surface of the cube in the first quadrant bounded by <span class="math inline">\(x=2,y=3,z=5\)</span>.</p>
+<ol type="1">
+<li><p>Compute the divergence of <span class="math inline">\(\vec F\)</span>, which is <span class="math inline">\(\text{div}(\vec F) = M_x+N_y+P_z\)</span>.</p></li>
+<li><p>The divergence theorem states that if <span class="math inline">\(S\)</span> is a closed surface (has an inside and an outside), and the inside of the surface is the solid domain <span class="math inline">\(D\)</span>, then the flux of <span class="math inline">\(\vec F\)</span> outward across <span class="math inline">\(S\)</span> equals the triple integral <span class="math display">\[
+\iint_S\vec F\cdot \vec n\ d\sigma = \iiint_D \vec \nabla \cdot \vec F dV.
+\]</span> Use the divergence theorem to compute the flux of <span class="math inline">\(\vec F\)</span> across <span class="math inline">\(S\)</span>. [Hint: Just as the area is found by adding up little bits of area, which is what we mean by <span class="math inline">\(A=\iint_R dA\)</span>, the volume is found by adding up little bits of volume.]</p></li>
+</ol>
+</div>
+<hr>
+<div id="exr-" class="theorem exercise">
+<p><span class="theorem-title"><strong>Problem 6.34</strong></span> In problem <a href="#exr-sphereSurfaceAreaElement" class="quarto-xref">Exercise&nbsp;<span>6.26</span></a>, we found <span class="math display">\[
+\vec n d\sigma = \vec r_\phi\times \vec r_\theta d\phi d\theta = a^2\sin \phi (\sin\phi\cos\theta,\sin\phi\sin\theta,\cos\phi)d\phi d\theta
+\]</span> for a sphere of radius <span class="math inline">\(a\)</span>. Use this to compute the outward flux of <span class="math display">\[
+\displaystyle \vec F=\frac{\left&lt;-x,-y,-z\right&gt;}{(x^2+y^2+z^2)^{3/2}}
+\]</span> across a sphere of radius <span class="math inline">\(a\)</span>. You should get a negative number since the vector field has all arrows pointing in. [Hint: Remember that for a sphere of radius <span class="math inline">\(a\)</span> we have <span class="math inline">\(a^2=x^2+y^2+z^2\)</span>. When you perform the dot product of <span class="math inline">\(\vec F\)</span> and <span class="math inline">\(\vec n\)</span>, you’ll save yourself a lot of time if you remember that <span class="math inline">\(\vec u\cdot \vec u = |\vec u|^2\)</span>; the dot product of a vector with itself is the length squared.]</p>
+</div>
+<hr>
+<div id="exr-" class="theorem exercise">
+<p><span class="theorem-title"><strong>Problem 6.35</strong></span> Repeat the previous problem, but this time don’t use the formula from problem <a href="#exr-sphereSurfaceAreaElement" class="quarto-xref">Exercise&nbsp;<span>6.26</span></a>. In fact, you don’t even need to parametrize the surface. Instead, if you are at the point <span class="math inline">\((x,y,z)\)</span> on a sphere of radius <span class="math inline">\(a\)</span>, give a formula for the outward pointing unit normal vector <span class="math inline">\(\vec n\)</span>. Give this formula by only using a geometric argument. Then find the outward flux of <span class="math inline">\(\displaystyle \vec F=\frac{\left&lt;-x,-y,-z\right&gt;}{(x^2+y^2+z^2)^{3/2}}\)</span> across a sphere of radius <span class="math inline">\(a\)</span>. You should find that <span class="math inline">\(\vec F\cdot \vec n\)</span> simplifies to a constant, so that you never actually have to compute <span class="math inline">\(d\sigma\)</span>. Then you can use known facts about the surface area of a sphere.</p>
+</div>
+
+
+</section>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p>Let <span class="math inline">\(u=x^2+4\)</span>, which means <span class="math inline">\(du=2xdx\)</span> or <span class="math inline">\(dx=\frac{du}{2x}\)</span>. This means <span class="math display">\[
+\displaystyle \int \frac{x}{\sqrt{x^2+4}}dx
+= \int \frac{x}{\sqrt{u}}\frac{du}{2x}
+= \frac{1}{2}\int u^{-1/2}du
+= \frac{1}{2}\frac{u^{1/2}}{1/2}
+= \sqrt{u} = \sqrt{x^2+4}.
+\]</span><a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>An equation of the plane is <span class="math inline">\(4(x-1)+5(y-2)+6(z-3)=0\)</span>. If <span class="math inline">\((x,y,z)\)</span> is any point in the plane, then the vector <span class="math inline">\((x-1,y-2,z-3)\)</span> is a vector in the plane, and hence orthogonal to <span class="math inline">\((4,5,6)\)</span>. The dot product of these two vectors should be equal to zero, which is why the plane’s equation is <span class="math inline">\((4,5,6)\cdot (x-1,y-2,z-3)=0\)</span>.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./chapter5.html" class="pagination-link" aria-label="Integration">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Integration</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./summary.html" class="pagination-link" aria-label="Summary">
+        <span class="nav-page-text">Summary</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

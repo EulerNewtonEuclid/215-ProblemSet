@@ -1,0 +1,36 @@
+project:
+  type: book
+
+book:
+  title: "Multivariable Calculus"
+  author: "Ben Woodruff and Curtis Martin"
+  date: "12/10/2026"
+  chapters:
+    - index.qmd
+    - intro.qmd
+    - chapter1.qmd
+    - chapter2.qmd
+    - chapter3.qmd
+    - MarsRover.qmd
+    - chapter4.qmd
+    - chapter5.qmd
+    - chapter6.qmd
+    - summary.qmd
+    - references.qmd
+  page-navigation: true
+  navbar:
+    search: true
+
+bibliography: references.bib
+
+crossref:
+  exr-title: "Problem"
+
+format:
+  html:
+    theme: cosmo
+    css: custom.css
+toc: True
+toc-depth: 1
+
+

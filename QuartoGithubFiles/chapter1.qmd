@@ -1,0 +1,712 @@
+---
+title: Vectors
+---
+
+This unit covers the following learning objectives.
+
+1.  Define, draw, and explain what a vector is in 2 and 3 dimensions. In addition, obtain the component form of a vector when given a description of its properties.
+
+2.  Add, subtract, and scalar multiply vectors. Be able to illustrate each operation both geometrically and algebraically.
+
+3.  Give equations of lines in both vector and parametric form.
+
+4.  Compute the dot product and use it to find angles, lengths, and work.
+
+5.  Compute projections and use them to decompose a vector into parallel and orthogonal components.
+
+These are the objectives you will be tested on in mastery-based quizzes.
+
+## The Mars Rover - Curiosity
+
+The Curiosity Rover left Florida in November 2011, and arrived on the surface of Mars in August 2012. Since then, NASA scientists have been using this rover to explore the surface of mars. The rover has a solar panel array that provides a limited amount of power during each Martian day, so activities are limited greatly by power consumption. Let's imagine that we are the scientists who control the movement of the rover. Here are some of our jobs.
+
+1.  Get the rover from point $A$ to point $B$ safely, calculating distance, speed, time needed, location at any point in time, etc.
+
+2.  Rotate scanners, solar arrays, cameras, etc., as the rover moves.
+
+3.  Determine the energy needed to make a trip, and relay the information on to other teams so they know how much power they have to perform other actions.
+
+In this chapter, we'll tackle all the problems above and more. Let's get started.
+
+## Straight Line Motion
+
+Once the Curiosity Rover landed, it started moving around the surface. For simplicity, let's put the landing site at the origin $(0,0)$ in a 2D grid looking down upon the surface of mars. A north-south-east-west grid has been imposed on the grid (which we may change later, but for now let's just assume it has been given). The numbers we'll use in most of our examples are for simplicity in calculation, and unless otherwise stated, all distances will be given in meters.
+
+
+---
+
+
+::: {#exr-}
+
+The Curiosity Rover is currently 20m east, and 10 m north, of the landing site (so at location (20,10)). The rover is on flat land and starts moving at a constant speed. Its position after 1 minute is $(15, 12)$. After 2 minutes it's at $(10, 14)$. After 3 minutes it's at $(5,16)$.
+
+- Each minute, how far does the rover move?
+
+- Where will the rover be after 4 minutes?
+
+- Where will the rover be after $t$ minutes?
+:::
+
+
+---
+
+
+::: {#exr-horseLine}
+Suppose for a short time the rover follows a path given by $(x,y) = (1t+3,-2t+4)$. This is the same as writing $(x,y) =  (1,-2)t+(3,4)$.
+
+- Construct a plot that shows the location of the rover at time $t=0,1,2$, and add some arrows as well as a line to illustrate the rover's path.
+
+- What is the speed of the rover?
+
+- When we write the path in the form $(x,y) =  (1,-2)t+(3,4)$, what do the quantities $(1,-2)$ and $(3,4)$ have to do with the path?
+:::
+
+
+---
+
+
+You encountered an expression of the form $(x,y) =  (a,b)t+(c,d)$. The quantity $(x,y)$ represents a point, but the quantity $(a,b)$ represents a change, rather than a point. Both are examples of what we call vectors. They represent a magnitude (for example a distance) in a direction. As one of our main goals in this course is to learn the language used in the sciences, let's formally make some definitions.
+
+::: {#def-}
+A vector is a magnitude in a certain direction. If $P$ and $Q$ are points, then the vector $\vec{PQ}$ is the directed line segment from $P$ to $Q$. This definition holds in 1D, 2D, 3D, and beyond. If $V=(v_1,v_2,v_3)$ is a point in space, then to talk about the vector $\vec v$ from the origin $O$ to $V$ we'll use any of the following notations: 
+$$
+\begin{align*}
+\vec v={\bf v} = \vec{OV}&=\left<v_1,v_2,v_3\right> 
+= (v_1,v_2,v_3) 
+= \begin{pmatrix}v_1\\ v_2\\ v_3\end{pmatrix}
+\\
+&= \underbrace{v_1{\bf i}+v_2{\bf j}+v_3{\bf k} }_{\text{common in engineering}}
+ = \underbrace{v_1{\bf \hat x}+v_2{\bf \hat y}+v_3{\bf \hat z}}_{\text{common in physics}}.
+\end{align*}
+$$
+
+
+We call $v_1$, $v_2$, and $v_3$ the $x$, $y$, and $z$ components of the vector, respectively.
+:::
+
+::: {.column-margin}
+
+Most textbooks use a bold font to
+write vectors. When writing
+vectors by hand, it’s common to
+use an arrow above a letter to
+represent that it’s a vector.
+
+:::
+
+
+Note that $(v_1,v_2,v_3)$ could refer to either the point $V$ or the vector $\vec v$. The context of the problem we are working on will help us know if we are dealing with a point or a vector.
+
+::: {#def-}
+Let $\mathbb{R}$ represent the set real numbers. Real numbers are actually 1D vectors. Let $\mathbb{R}^2$ represent the set of vectors $(x_1,x_2)$ in the plane. Let $\mathbb{R}^3$ represent the set of vectors $(x_1,x_2,x_3)$ in space. There's no reason to stop at 3, so let $\mathbb{R}^n$ represent the set of vectors $(x_1,x_2,\ldots,x_n)$ in $n$ dimensions.
+:::
+
+In first semester calculus and before, most of our work dealt with problem in $\mathbb{R}$ and $\mathbb{R}^2$. Most of our work now will involve problems in $\mathbb{R}^2$ and $\mathbb{R}^3$. We've got to learn to visualize in $\mathbb{R}^3$.
+
+To find the distance between the two points $(x_1,y_1)$ and $(x_2,y_2)$ in the plane, we create a triangle connecting the two points. The base of the triangle has length $\Delta x=(x_2-x_1)$ and the vertical side has length $\Delta y=(y_2-y_1)$. The Pythagorean theorem gives us the distance between the two points as $\sqrt{(\Delta x)^2+(\Delta y)^2}=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}$. What about two points in 3D?
+
+
+---
+
+
+::: {#exr-}
+The distance between two points $(x_1,y_1,z_1)$ and $(x_2,y_2,z_2)$ in 3-dimensions is $\sqrt{(\Delta x)^2+(\Delta y)^2+(\Delta z)^2}=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2+(z_2-z_1)^2}$. Construct an appropriate picture and show how to use the Pythagorean theorem repeatedly to prove this fact about distance in 3D.
+:::
+
+
+---
+
+
+::: {#exr-}
+The curiosity rover needs to climb a hill. It's currently sitting at a point $P=(2,3,-4)$ and needs to get to the point $Q=(0,-1,1)$ (we could add units and adjust numbers to make this completely realistic, but doing so would complicate the computations).
+
+- What is the distance between these two points?
+
+- Give an equation of the sphere passing though point $Q$ whose center is at $P$. Hint: suppose $(x,y,z)$ is another point $Q_2$ that is the same distance away from point $P$. What does the distance formula say?
+:::
+
+
+---
+
+
+::: {#exr-}
+For each of the following, construct a rough sketch of the set of points in space (3D) satisfying:
+
+1.  $2\leq z\leq 5$
+
+2.  $x=2,y=3$
+
+3.  $x^2+y^2+z^2=25$
+:::
+
+
+---
+
+
+Now that we can compute distances in 3D, we can formally define the magnitude of a vector with a formula.
+
+::: {#def-}
+The **magnitude**, or **length**, or **norm** of a vector $\vec v = \left<v_1,v_2,v_3\right>$ is $|\vec v| = \sqrt{v_1^2+v_2^2+v_3^2}$. It is just the distance from the point $(v_1,v_2,v_3)$ to the origin $(0,0,0)$.
+
+A **unit vector** is a vector whose length is one unit. We commonly place a hat above unit vectors, as in $\hat v$ or ${\bf \hat v}$, The standard unit vectors are vectors of length one that point in the positive $x$, $y$, and $z$ directions, namely 
+$$
+{\bf i}=\left<1,0,0\right>={\bf \hat x}, \quad {\bf j}=\left<0,1,0\right>={\bf \hat y}, \quad {\bf k}=\left<0,0,1\right>={\bf \hat z}.
+$$
+:::
+
+Note that in 1D, the length of the vector $\left<-2\right>$ is simply $|-2|=\sqrt{(-2)^2}=2$, the distance to 0. Our use of the absolute value symbols is appropriate, as it generalizes the concept of absolute value (distance to zero) to all dimensions.
+
+::: {#def-}
+Suppose $\vec x=\left<x_1,x_2,x_3\right>$ and $\vec y=\left<y_1,y_2,y_3\right>$ are two vectors in 3D, and $c$ is a real number. We define vector addition and scalar multiplication as follows:
+
+- Vector addition: $\vec x+\vec y = (x_1+y_1,x_2+y_2,x_3+y_3)$ (add component-wise).
+
+- Scalar multiplication: $c\vec x = (cx_1,cx_2,cx_3)$.
+:::
+
+
+---
+
+
+::: {#exr-}
+Consider the vectors $\vec u=(1,2)$ and $\vec v=\left<3,1\right>$. Start by computing $\vec u+\vec v$ and $\vec u-\vec v$. Then draw $\vec u$ and $\vec v$ with their tails placed at the origin. Finish by adding arrow to your drawing to show how $\vec u+\vec v$ and $\vec u-\vec v$ are related to the original two vectors. Come ready to explain what connections you found.
+:::
+
+
+---
+
+
+The previous problem focused on a geometric understanding of vector addition and vector subtraction. The next problem focuses on a geometric understanding of scalar multiplication.
+
+
+---
+
+
+::: {#exr-}
+Consider the vector $\vec v=(3,-1)$.
+
+- Start by drawing the three vectors $\vec v$, $-\vec v$, and $3\vec v$.
+
+- Suppose that the Curiosity Rover travels along the path given by $(x,y)=\vec v t = (3,-1)t$, where $t$ represents time. Draw the rover's path, placing markers to show the location at time $t=0,1,2$.
+
+- How fast the rover is traveling? What property of the vector $\vec v$ did you use to answer this question?
+:::
+
+
+---
+
+
+::: {#exr-VectorOfGivenLength}
+
+Consider the two points $P=(1,2,3)$ and $Q=(2,-1,0)$. Write the vector $\vec {PQ}$ in component form $(a,b,c)$. Find the length of vector $\vec {PQ}$. Then find a unit vector in the same direction as $\vec{PQ}$. Finally, find a vector of length 7 units that points in the same direction as $\vec{PQ}$. \[If you don't recall what "unit" vector means, please head back up to the definitions and reread them.\]
+:::
+
+
+---
+
+
+We've encountered several expressions of the form $(x,y)=(a,b)t+(c,d)$. This is a function where the input is a number $t$ and the output is a vector $(x,y)$. For each input parameter $t$, we get a single vector output $(x,y)$. Such a function we often call a **parametrization**, as we use a parameter $t$ to describe something. Because the output is a vector, we also call this function a **vector-valued function**. Often, we'll use the variable $\vec r$ to represent the radial vector $(x,y)$, or $(x,y,z)$ in 3D, which points from the origin outwards. So we could rewrite the position of the rover as $\vec r(t)=(a,b)t+(c,d)$. We use $\vec r$ instead of $r$ to remind us that the output is a vector.
+
+
+---
+
+
+::: {#exr-}
+The rover is no longer on flat ground, rather is sitting at point $P=(0,2,3)$. It starts to climb in the direction $\vec v=\left<1,-1,2\right>$.
+
+- Write a vector equation $(x,y,z)=(?,?,?)$ for the line that passes through the point $P$ and is parallel to $\vec v$.
+
+- Modify your equation to give the position of the rover at any time $t$, provided you know the rover is moving 4 m per minute.
+
+- Generalize your work to give an equation of the line that passes through the point $P=(x_1,y_1,z_1)$ and is parallel to the vector $\vec v=(v_1,v_2,v_3)$.
+:::
+
+
+---
+
+
+::: {#exr-}
+This problem has you connect the equations you have used for lines in 2D to parametrizations in vector form.
+
+- Give a parameterization $(x,y)=(?,?)t+(?,?)$ of the line $y=mx+b$.
+
+- Suppose a line has slope $m$ and passes through the point $(a,b)$. Give an equation of the line in the vector form $(x,y)=(?,?)t+(?,?)$.
+:::
+
+
+---
+
+
+::: {#exr-lineBetweenTwoPoints}
+Suppose the Curiosity Rover is at $P=(3,1)$ and needs to get to $Q=(-1,4)$.
+
+- Write a vector equation $\vec r(t)=(?,?)$ for (i.e, give a parametrization of) the line that passes through $P$ and $Q$, with $\vec r(0)=P$ and $\vec r(1)=Q$.
+
+- Write a vector equation for the line that passes through $P$ and $Q$, with $\vec r(0)=P$ but whose speed is twice the speed of the first line.
+
+- Write a vector equation for the line that passes through $P$ and $Q$, with $\vec r(0)=P$ but whose speed is one meter per minute.
+:::
+
+## Rotating Cameras - Angles, Dot Products
+
+We now have the ability to accurately describe straight line motion in both 2D and 3D. When we tell the rover to start moving in a specific direction, we know how to track its position. Let's now tackle the issue of rotating the onboard camera. We'll start by assuming the rover is stopped, but eventually we'll want to rotate the camera as the rover moves. We'll need the law of cosines.
+
+::: {#thm-TheLawOfCosines .unnumbered} 
+
+**The Law of Cosines**
+
+_Consider a triangle with side lengths $a$, $b$, and $c$. Let $\theta$ be the angle between the sides of length $a$ and $b$. Then the law of cosines states that_
+$$
+c^2=a^2+b^2-2ab\cos\theta.
+$$
+
+_If $\theta=90^\circ$, then $\cos\theta=0$ and this reduces to the Pythagorean theorem._
+:::
+
+
+---
+
+
+::: {#exr-}
+Assume that the rover is located at the origin. Currently the rover is pointed in the direction $\left<-1,2\right>$. The camera needs to be rotated to look in the direction of $\left<3,5\right>$. Sketch an appropriate diagram and then use the law of cosines to find the angle between the vectors.
+:::
+
+
+---
+
+
+In the next two problems, we'll develop a simplified version of the law of cosines that will make our work much simpler. We can then return to the above problem while the rover is moving.
+
+
+---
+
+
+::: {#exr-}
+[Consider the two vectors $\vec u$ and $\vec v$ in the plane (so $\vec u,\vec v\in \mathbb{R}^2$) shown in margin to the right.]{#TwoVectors}
+
+1.  Add the vector $\vec u - \vec v$ to the picture to the right.
+
+2.  Use the law of cosines to explain why $|\vec u-\vec v|^2=|\vec u|^2+|\vec v|^2-2|\vec u||\vec v|\cos\theta$.
+:::
+
+::: {.column-margin}
+
+![A diagram of two vectors](support/SectionOneTwoVectors.png){height="250px" #TwoVectors}
+
+:::
+
+
+---
+
+
+Notice that in your work on the previous problem, the fact that $|\vec u-\vec v|^2=|\vec u|^2+|\vec v|^2-2|\vec u||\vec v|\cos\theta$ did not require ever referring to the fact that the vectors were in $\mathbb{R}^2$. This fact is true for vectors in general.
+
+
+---
+
+
+::: {#exr-dotPrep}
+Let $\vec u = (u_1,u_2,u_3)$ and $\vec v= (v_1,v_2,v_3)$ be vectors in $\mathbb{R}^3$ (which we write as $\vec u,\vec v\in\mathbb{R}^3$).
+
+1.  First use the result of the previous problem to explain why 
+    $$
+    |\vec u||\vec v|\cos\theta = \dfrac{|\vec u|^2+|\vec v|^2-|\vec u-\vec v|^2}{2}.
+    $$
+
+2.  Now use the coordinates $(u_1,u_2,u_3)$ and $(v_1,v_2,v_3)$ to simplify the right hand side of the equation above. For example, you'll replace $|\vec u|^2$ with $\left(\sqrt{u_1^2+u_2^2+u_3^2}\right)^2 = u_1^2+u_2^2+u_3^2$. For the difference $|\vec u-\vec v|$, you'll need to subtract coordinates and then compute the magnitude, which gives something like $|\vec u-\vec v| = \sqrt{(u_1-v_1)^2+\cdots}$. When you are done simplifying you should end up with something quite simple.
+:::
+
+
+---
+
+
+::: {#def-}
+Let $\vec u = (u_1,u_2,u_3)$ and $\vec v= (v_1,v_2,v_3)$ be vectors in $\mathbb{R}^3$. We define the dot product of these two vectors to be 
+$$
+\vec u\cdot \vec v = u_1 v_1+ u_2 v_2+ u_3 v_3.
+$$
+A similar definition holds for vectors in $\mathbb{R}^n$, where $\vec u\cdot \vec v = u_1 v_1+ u_2 v_2+\cdots+ u_n v_n.$ We just multiply corresponding components together and then add.
+:::
+
+::: {#thm-TheLawOfCosinesDotProduct .unnumbered} 
+(The Law of Cosines Dot Product Version)
+With the definition of the dot product, we can rewrite the law of cosines as 
+$$
+\vec u\cdot \vec v=|\vec u||\vec v|\cos\theta.
+$$
+:::
+
+
+---
+
+
+::: {#exr-dotAnglePractice}
+Use our new rule $\vec u\cdot \vec v=|\vec u||\vec v|\cos\theta$ to find the angle between each pair of vectors below. If the angle is messy, first write the answer in terms of $\arccos$ and then use a calculator to approximate the angle.
+
+1.  $1\mathbf{i}+2\mathbf{j}+3\mathbf{k}$ and $-2\mathbf{i}+1\mathbf{j}+4\mathbf{k}$
+
+2.  $(1,2,3)$ and $(-2,1,0)$
+:::
+
+
+---
+
+
+In the previous problem, you should have found that one of the pairs of vectors had a dot product that was zero.
+
+::: {#def-}
+We say two vectors $\vec u$ and $\vec v$ are orthogonal when $\vec u\cdot \vec v=0$.
+:::
+
+
+---
+
+
+::: {#exr-}
+Find two vectors orthogonal to $(1,2)$. Then find 4 vectors orthogonal to $(3,2,1)$.
+:::
+
+
+---
+
+
+The dot product provides a really easy way to determine when two vectors meet at a right angle. The dot product is precisely zero when this happens. The next problem has you justify this fact.
+
+
+---
+
+
+::: {#exr-}
+Show that if two nonzero vectors $\vec u$ and $\vec v$ are orthogonal, then the angle between them is 90$^\circ$. Then show that if the angle between them is 90$^\circ$, then the vectors are orthogonal.
+
+Note: There are two things to show above. First, assume that the vectors are orthogonal (so their dot product is zero) and use this to compute the angle. Then second, assume that the angle between them is 90$^\circ$ and use this to compute the dot product.
+:::
+
+
+---
+
+
+We invented a new operation. Let's see what properties the dot product has.
+
+
+---
+
+
+::: {#exr-dotProductFacts}
+Mark each statement true or false. Then make up an example to illustrate why you gave your answer. I have done the first as an example. You can assume that $\vec u,\vec v,\vec w\in\mathbb{R}^2$ and that $c\in\mathbb{R}$.
+
+1.  $\vec u\cdot \vec v=\vec v\cdot \vec u$.
+
+    Solution: This is true. If $\vec u = (a,b)$ and $\vec v = (c,d)$, then we know $\vec u\cdot \vec v = (a,b)\cdot(c,d) = ac+bd$ and $\vec v\cdot \vec u = (a,b)\cdot(c,d) = ca+db$. Since $ab=ba$ and $cd=dc$, we see that $\vec u\cdot \vec v=\vec v\cdot \vec u$ is true.
+
+2.  $\vec u\cdot (\vec v\cdot \vec w)=(\vec u\cdot\vec v)\cdot\vec w$.
+
+3.  $c(\vec u\cdot \vec v)=(c\vec u)\cdot \vec v=\vec u\cdot (c\vec v)$.
+
+4.  $\vec u+(\vec v\cdot \vec w)=(\vec u+\vec v)\cdot(\vec u+\vec w)$.
+
+5.  $\vec u\cdot (\vec v+ \vec w)=(\vec u\cdot \vec v)+(\vec u\cdot\vec w)$.
+
+6.  $\vec u\cdot \vec u= |\vec u|^2$.
+:::
+
+
+---
+
+
+The last property above is extremely important, namely it connects the length of a vector to the dot product. Any time we are working with either lengths or angles, there is a dot product hiding in the background.
+
+
+---
+
+
+::: {#exr-}
+Suppose that the rover is moving in the straight line path given by $(x,y)=(a,b)t+(c,d)$, where the landing site is located at position $(0,0)$. One of the science teams wants you to capture footage of an anomaly located at position $(m,n)$, ideally they'd like several shots from multiple angles as the rover moves. Your job is to make sure the camera is properly rotated, throughout the drive, so that the camera is constantly pointing at the anomaly. Give a formula, $\theta(t)$, for the angle between the direction the rover is headed, and the direct line of sight to the anomaly. In addition, give a formula for the distance $d(t)$ from the rover to the anomaly.
+:::
+
+
+---
+
+
+## Energy, Work, Vector Projections
+
+How much energy does it take to get the rover from point $A$ to point $B$? In this last section, we'll tackle this question.
+
+To start, we first need to discuss the concept of work - a transfer of energy. When our bodies process food into mechanical energy, work is done (energy is transferred from chemical to mechanical). We'll mostly be examining the work that occurs as a force acts on a object through a displacement. As Curiosity moves along the surface of Mars, there are several forces acting on the rover. Two of these forces are gravity and surface friction. As the rover rises, negative work is done by gravity which means we must supply positive work to enable the rover to go uphill. Surface friction opposes any motion, and so negative work is done throughout all movement which means we must supply energy (work) to counteract the negative work from surface friction. Both of these forces, gravity and friction, act on the rover throughout its entire path. We now have precisely the tools needed to understand the work (energy transfer) that occurs because of these forces.
+
+::: {.column-margin}
+
+There are more forces than just 
+gravity and surface friction acting 
+on the rover. Air resistance is 
+probably negligible on the surface 
+of mars. However, we cannot 
+ignore the internal friction from 
+the moving parts of the rover. 
+We’ll just focus on the two 
+external forces, gravity and 
+surface friction, in this chapter. 
+
+:::
+
+Experiments show that if a force $\vec F$ acts on an object through a displacement $\vec d$, then the work done by $\vec F$ through the displacement $\vec d$ is $W=|\vec F||\vec d|$, the product of the magnitudes of the force and the displacement. This basic definition has a few assumptions.
+
+- The force $\vec F$ must act in the same direction as the displacement. If the force and displacement oppose each other, then the work done is simply $W=-|\vec F||\vec d|$.
+
+- The force $\vec F$ must be constant throughout the entire displacement.
+
+- The displacement must be in a straight line.
+
+We'll eventually remove all these assumptions and be able to compute work done by non constant forces as objects move along curved paths. For now, we'll keep the paths straight and the forces constant. However, we will use what we've learned about vectors to remove the first assumption about forces and displacements acting in the same, or opposite, directions.
+
+::: {.column-margin}
+
+![Force Vector Diagram](support/SectionOneForceDiagram.png){height="250px"}
+
+In the diagram below, we have 
+$\overrightarrow{F} = \overrightarrow{w}+\overrightarrow{n}$
+where $\overrightarrow{w}$ is parallel to 
+$\overrightarrow{d}$ and $\overrightarrow{n}$ is orthogonal to $\overrightarrow{d}$.
+
+:::
+
+Suppose a heavy box needs to be lowered down a ramp. The box exerts a downward force of say 200 Newtons (gravity), which we could write in vector notation as $\vec F=\left<0,-200\right>$. If the ramp was placed so that the box needed to be moved right 6 m, and down 3 m, then we'd need to get from the origin $(0,0)$ to the point $(6,-3)$. This displacement can be written as $\vec d=\left<6,-3\right>$. The force $\vec F$ acts straight down, rather than parallel to the displacement. Let's find out how much of the force $\vec F$ acts in the direction of the displacement. We are going to break the force $\vec F$ into two components, one component in the direction of $\vec d$, and another component orthogonal to $\vec d$. We'll use the component that is orthogonal to $\vec d$ to analyze surface friction afterwards.
+
+
+---
+
+
+::: {#exr-forceIntro}
+Read the preceding paragraph. Rather than working with the specific numbers given in that paragraph, please use $\vec F$ and $\vec d$ to represent any vector, so that when we are done with this problem we'll have a symbolic solution.
+
+We want to write $\vec F$ as the sum of two vectors $\vec F = \vec w+\vec n$, where $\vec w$ is parallel to $\vec d$ and $\vec n$ is orthogonal to $\vec d$. Since $\vec w$ is parallel to $\vec d$, we can write $\vec w=c\vec d$ for some unknown scalar $c$. This means that $\vec F=c\vec d+\vec n$. Use the fact that $\vec n$ is orthogonal to $\vec d$ to show that $\displaystyle c = \frac{\vec F\cdot \vec d}{\vec d\cdot \vec d}$.
+
+\[Hint: Dot each side of $\vec F=c\vec d+\vec n$ with $\vec d$ and distribute. You'll need to use the fact that $\vec n$ and $\vec d$ are orthogonal to remove $\vec n\cdot \vec d$ from the problem. This should turn the vectors into numbers, so you can use division and solve for $c$ directly. Don't spent more than 10 minutes on this problem.\]
+:::
+
+
+---
+
+
+:::: {#exr-}
+Consider the vectors $\vec u$ and $\vec v$ in the diagram to the right. We can write $\vec u$ as the sum of a vector that is parallel to $\vec v$ (called $\vec w$ below) and a vector that is orthogonal to $\vec v$ (called $\vec n$ below). This gives us $\vec u = \vec w+\vec n$.
+
+::: {.column-margin}
+
+In the diagram below, we have $\overrightarrow{u} = \overrightarrow{w}+\overrightarrow{n}$ where w is parallel to $\overrightarrow{v}$ and $\overrightarrow{n}$ is orthogonal to $\overrightarrow{v}$.
+
+![Force Vectors](support/SectionOneForceVectorsTwo.png){height="250px"}
+
+Notice the right angle where
+vectors $\overrightarrow{n}$ and $\overrightarrow{w}$ meet.
+
+
+:::
+
+
+1.  Let $\theta$ be the angle between $\vec u$ and $\vec v$. Use right triangle trigonometry to explain why the length of $\vec w$ is given by $|\vec w| = |\vec u|\cos \theta$.
+
+2.  Now that we know the length of $\vec w$, explain why $\displaystyle\vec w = \left(|\vec u|\cos \theta\right)\frac{\vec v}{|\vec v|}$. See problem  @exr-VectorOfGivenLength if you need help.
+
+3.  We have a formula that connects the dot product to the cosine of the angle between two vectors. Show the steps that transform the equation above into the equation 
+    $$
+    \displaystyle \vec w = \left(\frac{\vec u\cdot \vec v}{|\vec v|}\right)\frac{\vec v}{|\vec v|}.
+    $$
+    Can you explain why this also means 
+    $$
+    \displaystyle \vec w = \left(\frac{\vec u\cdot \vec v}{\vec v\cdot \vec v}\right){\vec v}?
+    $$
+::::
+
+
+---
+
+
+The previous two problems give us the definition of a projection.
+
+::: {#def-}
+The projection of $\vec F$ onto $\vec d$, written $\mathop{\mathrm{proj}}_{\vec d}\vec F$, is defined as 
+$$
+\mathop{\mathrm{proj}}_{\vec d}\vec F 
+= \underbrace{\left(\frac{\vec F\cdot \vec d}{\vec d\cdot \vec d}\right)\vec d}_{\text{quick computation method}}
+= \underbrace{\left(\frac{\vec F\cdot \vec d}{|\vec d|}\right)\frac{\vec d}{|\vec d|}}_{\begin{array}{cc}\text{geometric method}\\\text{magnitude times direction}\end{array}}
+$$
+:::
+
+::: {#def-}
+We can write $\vec F$ as the sum of a vector parallel to $\vec d$ plus a vector orthogonal to $\vec d$, written 
+$$
+\vec F = \vec F_{\parallel d} + \vec F_{\perp d},
+$$ 
+These two vectors we call the vector component of $\vec F$ that is parallel to $\vec d$, and the vector component of $\vec F$ that is orthogonal to $\vec d$. Note that the projection of $\vec F$ onto $\vec d$ is precisely the vector component of $\vec F$ that is parallel to $\vec d$. Also notice that the orthogonal component is simply the difference $\vec F_{\perp d}=\vec F - \vec F_{\parallel d}.$
+:::
+
+Let's practice using these new definitions before we return to studying work.
+
+
+---
+
+
+::: {#exr-}
+Let $\vec F=(-1,2)$ and $\vec d=(3,4)$. Start by computing $\vec F_{\parallel d} = \text{proj}_{\vec d}\vec F$ and $\vec F_{\perp d}$. Then construct a picture that shows the relationship between $\vec F,$ $\vec d$, $\text{proj}_{\vec d}\vec F$, and $\vec F_{\perp d}$.
+
+Once you have finished the computations and related picture above, change the force to $\vec F = (-2,0)$. but keep $\vec d=(3,4)$. Then construct a similar picture, showing the relationship between $\vec F,$ $\vec d$, $\text{proj}_{\vec d}\vec F$, and $\vec F_{\perp d}$. Feel free to construct this picture with, or without, doing any computations.
+:::
+
+
+---
+
+
+We're now ready to return the box on a ramp, described prior to problem @exr-forceIntro. Gravity exerts a force of $\vec F=\left<0,-200\right>$ N. Gravity will do work on the box through a displacement of $\left<6,-3\right>$ m. This work transfers the potential energy of the box into kinetic energy (remember that work is a transfer of energy). If the surface were frictionless and the only force acting on the box were gravity, then 100% of the work done by gravity would become kinetic energy of the box. Let's first find the work done gravity, and then the work done by friction.
+
+
+---
+
+
+::: {#exr-}
+We will find the amount of work done by the force $\vec F=\left<0,-200\right>$ through the displacement $\vec d=\left<6,-3\right>$ by doing the following:
+
+1.  Find the projection of $\vec F$ onto $\vec d$. This tells us how much force acts in the direction of the displacement. Find the magnitude of this projection.
+
+2.  Since work equals $W=|\vec F||\vec d|$, provided $\vec F$ acts in the direction of $\vec d$, multiply $|\vec F_{\parallel \vec d}|$ by $|\vec {d}|$ to obtain the work, and simplify your answer.
+
+3.  Now simply compute the dot product $\vec F\cdot \vec d$.
+
+    (Hint: Did you get the same answer as the second part, but with a lot less computations? You have just shown that the dot product gives work, $W=\vec F\cdot \vec d$, when $\vec F$ and $\vec d$ are not in the same direction.)
+:::
+
+
+---
+
+
+The dot product gives us the work done by $\vec F$ through a displacement $\vec d$ when $\vec F$ and $\vec d$ are not in the same direction. Remember that the dot product is a number, which means it may be hard to visualize. Connecting the dot product to work done by one vector in the direction of another can often lead to a good geometric description of the dot product.
+
+
+---
+
+
+::: {.problem}
+**Problem** 
+Answer each of the following, assuming that none of the vectors are the zero vector.
+
+1.  Suppose $\vec u\cdot \vec v = 0$. What do you know about the two vectors?
+
+2.  Suppose $\vec u\cdot \vec v > 0$. What do you know about the two vectors?
+
+3.  Suppose $\vec u\cdot \vec v < 0$. What do you know about the two vectors?
+
+See [^chapter1-1] for a solution.
+:::
+
+[^chapter1-1]: When the dot product is zero, we know that the two vectors meet at a 90$^\circ$ angle. Thinking about this in terms of work, this means that the force has no portion in the direction of the displacement, hence there is no work done. If the dot product is positive, then the force has a portion acting in the direction of the displacement. This means that the angle between the two vectors is acute. Similarly if the dot product is negative then the angle must be obtuse (greater than 90$^\circ$.)
+
+Now let's consider the work done by surface friction. Surface friction is often classified into two types, kinetic friction and static friction. The only difference is whether the object is moving (kinetic) at the point of contact, or is not moving (static) at the point of contact. A box sliding down a ramp results in kinetic friction. However the tire treads of a rover moving across Mars result in static friction (the treads don't actually move while on the surface - hopefully no skidding). In either case, we can often model surface friction $\vec F_f$ as a vector whose magnitude is proportional to the force between the surfaces (often called the normal force $\vec N$). Symbolically, we write this as $|\vec F_f|=\mu|\vec N|$ where $\mu$ is the proportionality constant (some use $\mu_k$ for kinetic friction, and $\mu_s$ for static friction). For a box sliding down a ramp, or a rover traveling across the surface of mars, the normal force between the two surfaces is just the orthogonal component of the force from gravity, so $\vec N = \vec F_{\perp\vec d}$. Note that the direction of friction is always opposite the motion, so in our case $-\vec d$.
+
+
+---
+
+
+::: {#exr-}
+Suppose that the Curiosity rover needs to climb a hill, moving through a displacement $\vec d=(a,b)$ (so $a$ meters horizontally and $b$ meters vertically). Gravity on Mars creates a force of $\vec F = (0,-mg)$, where $m$ is the mass of the rover and $g$ is the gravitational constant associated with mars (about $3.711m/s^2$ - a little more than a third of earth's).
+
+1.  Compute the component of $\vec F$ that is orthogonal to $\vec d$ (i.e. find $\vec N$). Show how to simplify your result to obtain 
+    $$
+    \vec N=\vec F_{\perp d} = \frac{mga}{a^2+b^2}(b,-a).
+    $$
+
+2.  We know that the magnitude of frictional force is proportional to $|\vec N|$. Use this fact to obtain the formula 
+    $$
+    |\vec F_f| = \mu\frac{mga}{|\vec d |}.
+    $$
+
+3.  We know that the frictional force $\vec F_f$ points opposite the displacement $\vec d$. We also have a formula now for the magnitude of this frictional force. Use these two pieces of information to give a formula for $\vec F_f$.
+
+    (Hint: We already know how to give a vector of a length 3 that points in the direction $(1,2)$, it's just $3\frac{(1,2)}{\sqrt{5}}$. We repeat this idea here as we know the magnitude from the previous part, and the direction is given.)
+:::
+
+The previous problem was an introduction to frictional forces. These forces can get quite complicated, but analyzing them always requires being able to analyze the vector component of a force that is orthogonal to the point of contact. You can study this topic more in future courses as it pertains to your major.
+
+Gravity is our first example of a vector field. Other important vector fields arise when we study magnetism, electricity, fluid flow, and more. To analyze how a river flows, we can construct a plot of the river and at each point in the river we draw a vector that represents the velocity at that point. This creates a collection of many vectors drawn all at once, where the base of each velocity vector is placed at the point where the velocity occurs. For gravity, a similar picture can be drawn, though all the vectors will point down with the same magnitude. The next problem has us construct a plot of a vector field.
+
+
+---
+
+
+:::: {#exr-earlyVectorField}
+Consider the function $\vec F(x,y) = \left<x-2y,x+y\right>$. This is a function where the input is a point $(x,y)$ in the plane, and the output is the vector $\left<x-2y,x+y\right>$. For example, if we input the point $(1,0)$, then the output is $\left<1-2(0),1+0\right> = \left<1,1\right>$. To construct a vector field plot, we draw the vector $\left<1,1\right>$ with its base located at the input $(1,0)$. In the picture below, based at $(1,0)$ we draw a vector that points right 1 and up 1.
+
+1.  Complete the table below and add the other 7 vectors to the graph.
+
+    |           |                            |
+    |:---------:|----------------------------|
+    |  $(x,y)$  | $\left< x-2y, x+y \right>$ |
+    |  $(1,0)$  | $\left<1,1\right>$         |
+    |  $(1,1)$  |                            |
+    | $(1,-1)$  |                            |
+    |  $(0,1)$  |                            |
+    | $(0,-1)$  |                            |
+    | $(-1,0)$  |                            |
+    | $(-1,1)$  |                            |
+    | $(-1,-1)$ |                            |
+
+
+::: {.column-margin}
+
+![Graph](support/SectionOneGraphOne.png){width="300px"}
+
+:::
+
+
+2.  Repeat the above for the vector field $\vec F(x,y)=(-2y,3x)$, constructing a vector field plot consisting of 8 vectors.
+::::
+
+
+---
+
+
+::: {#exr-}
+Suppose a rover is currently moving and has a velocity vector $\vec v = (3,4)$. A force acts on the rover causing an acceleration of $\vec a = (-1,5)$. The rover is currently at the location $(2,-3)$. Start by drawing a picture that shows the rover's location along with the velocity and acceleration vectors drawn with the base at the rover's location.
+
+1.  Find the vector component of the acceleration that is parallel to the velocity (so find $\vec a_{\parallel \vec v}$).
+
+2.  Find the vector component of the acceleration that is orthogonal to the velocity (so find $\vec a_{\perp \vec v}$).
+
+3.  Will this acceleration cause the rover to speed up or slow down? Explain.
+
+4.  Will this acceleration cause the rover to turn left or right? Explain.
+:::
+
+
+---
+
+
+::: {#exr-}
+A probe above Mars is currently moving and has a velocity vector $\vec v = (-2,1,2)$. The onboard thrusters apply a force that causes an acceleration of $\vec a = (0,2,-3)$.
+
+1.  Find the vector component of the acceleration that is parallel to the velocity (so find $\vec a_{\parallel \vec v}$).
+
+2.  Find the vector component of the acceleration that is orthogonal to the velocity (so find $\vec a_{\perp \vec v}$).
+
+3.  Will this acceleration cause the satellite to speed up or slow down? Explain.
+
+4.  How would you interpret $\vec a_{\perp \vec v}$?
+:::
+
+
+---
+
+
+This final problem has you practice using the new words we developed.
+
+::: {#exr-}
+Let $P = (2,5)$ and $Q = (3,-4)$.
+
+1.  Give a vector equation of the line through $P$ and $Q$.
+
+2.  Compute both $\vec P_{\parallel \vec Q}$, and $\vec P_{\perp \vec Q}$. Construct a picture that shows these two vectors and their relationship to $\vec P$ and $\vec Q$.
+
+3.  Compute the work done by $\vec P$ through a displacement $\vec Q$.
+
+4.  What is the angle between $\vec P$ and $\vec Q$.
+:::
+

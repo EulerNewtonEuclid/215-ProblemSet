@@ -1,0 +1,104 @@
+# Mars Rover {.unnumbered}
+
+Let's pretend we're the current operations team for the Mars rover
+Curiosity. We'll suppose the map below shows the general vicinity where
+Curiosity currently is.
+
+![RoverMap](support/roverMap.png)
+
+The contours on the map represent a function $z=f(x,y)$, where $z$ is
+the elevation in meters, with contours drawn at 20 m increments. We've
+added a 1 km grid over the map to aid in navigation. The rover is
+currently at $A$. We need to get it to $B$. Discuss the answers to each
+question below with your group.
+
+1.  What is the elevation 2000 m east and 3000 m north, so at $(2,3)$?
+    In other words give $f(2,3)$.
+
+2.  Note that $A=(1,2)$. Estimate $f(A)$. Then estimate each of $f(B)$,
+    $f(C)$, $f(D)$, and $f(E)$.
+
+3.  On the map, are there any hill tops (local maximums)? Where are
+    they?
+
+4.  Mark the spot on the map with the highest elevation. \[Hint: it is
+    not on a hill top.\]
+
+5.  How do you locate local minimums (low points)? Mark them.
+
+6.  On the map, where are the steepest inclines? Where are the mostly
+    flat bits of land?
+
+7.  Curiosity is currently at $A$, and needs to get to $B$. Why is a
+    straight path from $A$ to $B$ not a good idea?
+
+8.  Mark where the steepest slope encountered by Curiosity is on this
+    straight line path.
+
+9.  Plan a route to get from point $A$ to point $B$ that passes through
+    one other point (call it $F$), with straight lines connecting $A$
+    and $B$ to $F$, avoiding steep rises and falls. Draw this route on
+    your map.
+
+10. While following your chosen route, Curiosity will encounter a
+    steepest slope. Mark the spot on your route where this steepest
+    slope occurs.
+
+11. There are three other points on the map ($C$, $D$, and $E$). At each
+    of these points, let's estimate the slope of the hill in two
+    different directions, namely moving east or north.
+
+    1.  At point $C$, notice that moving right $\Delta x \approx 100$ m
+        (so 0.1 km) doesn't really change the elevation much at all
+        (maybe there is a slight drop, but very small). This suggests
+        that $\Delta z\approx 0$ and so the slope when moving east is
+        $\displaystyle\dfrac{\Delta z}{\Delta x}\approx\frac{0}{100}=0$.
+
+    2.  At point $C$, moving north about $\Delta y = 100$ m gets us to
+        the next contour, which is a drop of $\Delta z \approx -20$ m.
+        This gives a slope of
+        $\displaystyle\dfrac{\Delta z}{\Delta y} \approx \frac{-20}{100} = -.2$,
+        a 20% downhill grade.
+
+    3.  Estimate $\dfrac{\Delta z}{\Delta x}$ at point $D$.
+
+    4.  Estimate $\dfrac{\Delta z}{\Delta y}$ at point $D$.
+
+    5.  Estimate $\dfrac{\Delta z}{\Delta x}$ at point $E$.
+
+    6.  Estimate $\dfrac{\Delta z}{\Delta y}$ at point $E$.
+
+
+In the rover problem, we were handed a function $z=f(x,y)$ as a contour
+plot, without a rule. For the rest of class time, lets instead start
+with a function $z=f(x,y)$ handed to us in rule form.
+
+- Given $z =x^2+3xy$, compute $dz$ and write it in the form
+  $dz=(?_1)dx+(?_2)dy$. Note that if $dy=0$, then $?_1$ is the slope
+  $\frac{dz}{dx}\approx \frac{\Delta z}{\Delta x}$ in the $x$ direction.
+  A similar computation shows
+  $?_2=\frac{dz}{dy}\approx \frac{\Delta z}{\Delta y}$. Rather than
+  using the notation $\frac{dz}{dx}$, we instead use
+  $\frac{\partial z}{\partial x}$ to remind us that this slope only has
+  meaning if the other variable is not changing.
+
+- Use the dot product to rewrite your previous answer in the form
+  $dz = (?,?)\cdot(dx,dy)$.
+
+The vector $(?,?)$ above we call the gradient of $f$ and write
+$\vec \nabla f$. The gradient of $f$ is a vector field, which means we
+can construct a vector field plot in 2D. Software is ideal for doing
+this, so we'll use Mathematica to help us for the remainder of class.
+Our goal over the next few weeks is to learn how to use both contour
+plots and gradients to make decisions. Please download the following
+Mathematica notebook.
+
+- [ContourVsGradient.nb at https://www.dropbox.com/s/pwvge1p820s4u3b/ContourVsGradient.nb?dl=1](https://www.dropbox.com/s/pwvge1p820s4u3b/ContourVsGradient.nb?dl=1)
+
+We'll go through the first portion of the notebook as a class, and then
+use what we learned to explore several different examples and make some
+conjectures.
+
+As you work through the examples in Mathematica, once you feel like you
+know what the gradients vectors represent physically, add them to your
+map of mars at the points $A$, $B$, $C$, $D$, and $E$.

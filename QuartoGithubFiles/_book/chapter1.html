@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>1&nbsp; Vectors – Multivariable Calculus</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./chapter2.html" rel="next">
+<link href="./intro.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-020c5a3e76129daa00f886f7581459e4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="custom.css">
+</head>
+
+<body class="nav-sidebar floating nav-fixed slimcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Multivariable Calculus</span>
+    </a>
+  </div>
+        <div class="quarto-navbar-tools tools-end">
+</div>
+          <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter1.html"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Vectors</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introduction</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter1.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Vectors</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Curved Motion</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">New Coordinates</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./MarsRover.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mars Rover</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Optimization</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Integration</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Boundaries</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Summary</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+        
+    </div>
+<!-- main -->
+<main class="content page-columns page-full" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Vectors</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>This unit covers the following learning objectives.</p>
+<ol type="1">
+<li><p>Define, draw, and explain what a vector is in 2 and 3 dimensions. In addition, obtain the component form of a vector when given a description of its properties.</p></li>
+<li><p>Add, subtract, and scalar multiply vectors. Be able to illustrate each operation both geometrically and algebraically.</p></li>
+<li><p>Give equations of lines in both vector and parametric form.</p></li>
+<li><p>Compute the dot product and use it to find angles, lengths, and work.</p></li>
+<li><p>Compute projections and use them to decompose a vector into parallel and orthogonal components.</p></li>
+</ol>
+<p>These are the objectives you will be tested on in mastery-based quizzes.</p>
+<section id="the-mars-rover---curiosity" class="level2" data-number="1.1">
+<h2 data-number="1.1" class="anchored" data-anchor-id="the-mars-rover---curiosity"><span class="header-section-number">1.1</span> The Mars Rover - Curiosity</h2>
+<p>The Curiosity Rover left Florida in November 2011, and arrived on the surface of Mars in August 2012. Since then, NASA scientists have been using this rover to explore the surface of mars. The rover has a solar panel array that provides a limited amount of power during each Martian day, so activities are limited greatly by power consumption. Let’s imagine that we are the scientists who control the movement of the rover. Here are some of our jobs.</p>
+<ol type="1">
+<li><p>Get the rover from point <span class="math inline">\(A\)</span> to point <span class="math inline">\(B\)</span> safely, calculating distance, speed, time needed, location at any point in time, etc.</p></li>
+<li><p>Rotate scanners, solar arrays, cameras, etc., as the rover moves.</p></li>
+<li><p>Determine the energy needed to make a trip, and relay the information on to other teams so they know how much power they have to perform other actions.</p></li>
+</ol>
+<p>In this chapter, we’ll tackle all the problems above and more. Let’s get started.</p>
+</section>
+<section id="straight-line-motion" class="level2 page-columns page-full" data-number="1.2">
+<h2 data-number="1.2" class="anchored" data-anchor-id="straight-line-motion"><span class="header-section-number">1.2</span> Straight Line Motion</h2>
+<p>Once the Curiosity Rover landed, it started moving around the surface. For simplicity, let’s put the landing site at the origin <span class="math inline">\((0,0)\)</span> in a 2D grid looking down upon the surface of mars. A north-south-east-west grid has been imposed on the grid (which we may change later, but for now let’s just assume it has been given). The numbers we’ll use in most of our examples are for simplicity in calculation, and unless otherwise stated, all distances will be given in meters.</p>
+<hr>
+<div id="exr-" class="theorem exercise">
+<p><span class="theorem-title"><strong>Problem 1.1</strong></span> The Curiosity Rover is currently 20m east, and 10 m north, of the landing site (so at location (20,10)). The rover is on flat land and starts moving at a constant speed. Its position after 1 minute is <span class="math inline">\((15, 12)\)</span>. After 2 minutes it’s at <span class="math inline">\((10, 14)\)</span>. After 3 minutes it’s at <span class="math inline">\((5,16)\)</span>.</p>
+<ul>
+<li><p>Each minute, how far does the rover move?</p></li>
+<li><p>Where will the rover be after 4 minutes?</p></li>
+<li><p>Where will the rover be after <span class="math inline">\(t\)</span> minutes?</p></li>
+</ul>
+</div>
+<hr>
+<div id="exr-horseLine" class="theorem exercise">
+<p><span class="theorem-title"><strong>Problem 1.2</strong></span> Suppose for a short time the rover follows a path given by <span class="math inline">\((x,y) = (1t+3,-2t+4)\)</span>. This is the same as writing <span class="math inline">\((x,y) =  (1,-2)t+(3,4)\)</span>.</p>
+<ul>
+<li><p>Construct a plot that shows the location of the rover at time <span class="math inline">\(t=0,1,2\)</span>, and add some arrows as well as a line to illustrate the rover’s path.</p></li>
+<li><p>What is the speed of the rover?</p></li>
+<li><p>When we write the path in the form <span class="math inline">\((x,y) =  (1,-2)t+(3,4)\)</span>, what do the quantities <span class="math inline">\((1,-2)\)</span> and <span class="math inline">\((3,4)\)</span> have to do with the path?</p></li>
+</ul>
+</div>
+<hr>
+<p>You encountered an expression of the form <span class="math inline">\((x,y) =  (a,b)t+(c,d)\)</span>. The quantity <span class="math inline">\((x,y)\)</span> represents a point, but the quantity <span class="math inline">\((a,b)\)</span> represents a change, rather than a point. Both are examples of what we call vectors. They represent a magnitude (for example a distance) in a direction. As one of our main goals in this course is to learn the language used in the sciences, let’s formally make some definitions.</p>
+<div id="def-" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 1.1</strong></span> A vector is a magnitude in a certain direction. If <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span> are points, then the vector <span class="math inline">\(\vec{PQ}\)</span> is the directed line segment from <span class="math inline">\(P\)</span> to <span class="math inline">\(Q\)</span>. This definition holds in 1D, 2D, 3D, and beyond. If <span class="math inline">\(V=(v_1,v_2,v_3)\)</span> is a point in space, then to talk about the vector <span class="math inline">\(\vec v\)</span> from the origin <span class="math inline">\(O\)</span> to <span class="math inline">\(V\)</span> we’ll use any of the following notations: <span class="math display">\[
+\begin{align*}
+\vec v={\bf v} = \vec{OV}&amp;=\left&lt;v_1,v_2,v_3\right&gt;
+= (v_1,v_2,v_3)
+= \begin{pmatrix}v_1\\ v_2\\ v_3\end{pmatrix}
+\\
+&amp;= \underbrace{v_1{\bf i}+v_2{\bf j}+v_3{\bf k} }_{\text{common in engineering}}
+= \underbrace{v_1{\bf \hat x}+v_2{\bf \hat y}+v_3{\bf \hat z}}_{\text{common in physics}}.
+\end{align*}
+\]</span></p>
+<p>We call <span class="math inline">\(v_1\)</span>, <span class="math inline">\(v_2\)</span>, and <span class="math inline">\(v_3\)</span> the <span class="math inline">\(x\)</span>, <span class="math inline">\(y\)</span>, and <span class="math inline">\(z\)</span> components of the vector, respectively.</p>
+</div>
+
+<div class="no-row-height column-margin column-container"><div class="">
+<p>Most textbooks use a bold font to write vectors. When writing vectors by hand, it’s common to use an arrow above a letter to represent that it’s a vector.</p>
+</div></div><p>Note that <span class="math inline">\((v_1,v_2,v_3)\)</span> could refer to either the point <span class="math inline">\(V\)</span> or the vector <span class="math inline">\(\vec v\)</span>. The context of the problem we are working on will help us know if we are dealing with a point or a vector.</p>
+<div id="def-" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 1.2</strong></span> Let <span class="math inline">\(\mathbb{R}\)</span> represent the set real numbers. Real numbers are actually 1D vectors. Let <span class="math inline">\(\mathbb{R}^2\)</span> represent the set of vectors <span class="math inline">\((x_1,x_2)\)</span> in the plane. Let <span class="math inline">\(\mathbb{R}^3\)</span> represent the set of vectors <span class="math inline">\((x_1,x_2,x_3)\)</span> in space. There’s no reason to stop at 3, so let <span class="math inline">\(\mathbb{R}^n\)</span> represent the set of vectors <span class="math inline">\((x_1,x_2,\ldots,x_n)\)</span> in <span class="math inline">\(n\)</span> dimensions.</p>
+</div>
+<p>In first semester calculus and before, most of our work dealt with problem in <span class="math inline">\(\mathbb{R}\)</span> and <span class="math inline">\(\mathbb{R}^2\)</span>. Most of our work now will involve problems in <span class="math inline">\(\mathbb{R}^2\)</span> and <span class="math inline">\(\mathbb{R}^3\)</span>. We’ve got to learn to visualize in <span class="math inline">\(\mathbb{R}^3\)</span>.</p>
+<p>To find the distance between the two points <span class="math inline">\((x_1,y_1)\)</span> and <span class="math inline">\((x_2,y_2)\)</span> in the plane, we create a triangle connecting the two points. The base of the triangle has length <span class="math inline">\(\Delta x=(x_2-x_1)\)</span> and the vertical side has length <span class="math inline">\(\Delta y=(y_2-y_1)\)</span>. The Pythagorean theorem gives us the distance between the two points as <span class="math inline">\(\sqrt{(\Delta x)^2+(\Delta y)^2}=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}\)</span>. What about two points in 3D?</p>
+<hr>
+<div id="exr-" class="theorem exercise">
+<p><span class="theorem-title"><strong>Problem 1.3</strong></span> The distance between two points <span class="math inline">\((x_1,y_1,z_1)\)</span> and <span class="math inline">\((x_2,y_2,z_2)\)</span> in 3-dimensions is <span class="math inline">\(\sqrt{(\Delta x)^2+(\Delta y)^2+(\Delta z)^2}=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2+(z_2-z_1)^2}\)</span>. Construct an appropriate picture and show how to use the Pythagorean theorem repeatedly to prove this fact about distance in 3D.</p>
+</div>
+<hr>
+<div id="exr-" class="theorem exercise">
+<p><span class="theorem-title"><strong>Problem 1.4</strong></span> The curiosity rover needs to climb a hill. It’s currently sitting at a point <span class="math inline">\(P=(2,3,-4)\)</span> and needs to get to the point <span class="math inline">\(Q=(0,-1,1)\)</span> (we could add units and adjust numbers to make this completely realistic, but doing so would complicate the computations).</p>
+<ul>
+<li><p>What is the distance between these two points?</p></li>
+<li><p>Give an equation of the sphere passing though point <span class="math inline">\(Q\)</span> whose center is at <span class="math inline">\(P\)</span>. Hint: suppose <span class="math inline">\((x,y,z)\)</span> is another point <span class="math inline">\(Q_2\)</span> that is the same distance away from point <span class="math inline">\(P\)</span>. What does the distance formula say?</p></li>
+</ul>
+</div>
+<hr>
+<div id="exr-" class="theorem exercise">
+<p><span class="theorem-title"><strong>Problem 1.5</strong></span> For each of the following, construct a rough sketch of the set of points in space (3D) satisfying:</p>
+<ol type="1">
+<li><p><span class="math inline">\(2\leq z\leq 5\)</span></p></li>
+<li><p><span class="math inline">\(x=2,y=3\)</span></p></li>
+<li><p><span class="math inline">\(x^2+y^2+z^2=25\)</span></p></li>
+</ol>
+</div>
+<hr>
+<p>Now that we can compute distances in 3D, we can formally define the magnitude of a vector with a formula.</p>
+<div id="def-" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 1.3</strong></span> The <strong>magnitude</strong>, or <strong>length</strong>, or <strong>norm</strong> of a vector <span class="math inline">\(\vec v = \left&lt;v_1,v_2,v_3\right&gt;\)</span> is <span class="math inline">\(|\vec v| = \sqrt{v_1^2+v_2^2+v_3^2}\)</span>. It is just the distance from the point <span class="math inline">\((v_1,v_2,v_3)\)</span> to the origin <span class="math inline">\((0,0,0)\)</span>.</p>
+<p>A <strong>unit vector</strong> is a vector whose length is one unit. We commonly place a hat above unit vectors, as in <span class="math inline">\(\hat v\)</span> or <span class="math inline">\({\bf \hat v}\)</span>, The standard unit vectors are vectors of length one that point in the positive <span class="math inline">\(x\)</span>, <span class="math inline">\(y\)</span>, and <span class="math inline">\(z\)</span> directions, namely <span class="math display">\[
+{\bf i}=\left&lt;1,0,0\right&gt;={\bf \hat x}, \quad {\bf j}=\left&lt;0,1,0\right&gt;={\bf \hat y}, \quad {\bf k}=\left&lt;0,0,1\right&gt;={\bf \hat z}.
+\]</span></p>
+</div>
+<p>Note that in 1D, the length of the vector <span class="math inline">\(\left&lt;-2\right&gt;\)</span> is simply <span class="math inline">\(|-2|=\sqrt{(-2)^2}=2\)</span>, the distance to 0. Our use of the absolute value symbols is appropriate, as it generalizes the concept of absolute value (distance to zero) to all dimensions.</p>
+<div id="def-" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 1.4</strong></span> Suppose <span class="math inline">\(\vec x=\left&lt;x_1,x_2,x_3\right&gt;\)</span> and <span class="math inline">\(\vec y=\left&lt;y_1,y_2,y_3\right&gt;\)</span> are two vectors in 3D, and <span class="math inline">\(c\)</span> is a real number. We define vector addition and scalar multiplication as follows:</p>
+<ul>
+<li><p>Vector addition: <span class="math inline">\(\vec x+\vec y = (x_1+y_1,x_2+y_2,x_3+y_3)\)</span> (add component-wise).</p></li>
+<li><p>Scalar multiplication: <span class="math inline">\(c\vec x = (cx_1,cx_2,cx_3)\)</span>.</p></li>
+</ul>
+</div>
+<hr>
+<div id="exr-" class="theorem exercise">
+<p><span class="theorem-title"><strong>Problem 1.6</strong></span> Consider the vectors <span class="math inline">\(\vec u=(1,2)\)</span> and <span class="math inline">\(\vec v=\left&lt;3,1\right&gt;\)</span>. Start by computing <span class="math inline">\(\vec u+\vec v\)</span> and <span class="math inline">\(\vec u-\vec v\)</span>. Then draw <span class="math inline">\(\vec u\)</span> and <span class="math inline">\(\vec v\)</span> with their tails placed at the origin. Finish by adding arrow to your drawing to show how <span class="math inline">\(\vec u+\vec v\)</span> and <span class="math inline">\(\vec u-\vec v\)</span> are related to the original two vectors. Come ready to explain what connections you found.</p>
+</div>
+<hr>
+<p>The previous problem focused on a geometric understanding of vector addition and vector subtraction. The next problem focuses on a geometric understanding of scalar multiplication.</p>
+<hr>
+<div id="exr-" class="theorem exercise">
+<p><span class="theorem-title"><strong>Problem 1.7</strong></span> Consider the vector <span class="math inline">\(\vec v=(3,-1)\)</span>.</p>
+<ul>
+<li><p>Start by drawing the three vectors <span class="math inline">\(\vec v\)</span>, <span class="math inline">\(-\vec v\)</span>, and <span class="math inline">\(3\vec v\)</span>.</p></li>
+<li><p>Suppose that the Curiosity Rover travels along the path given by <span class="math inline">\((x,y)=\vec v t = (3,-1)t\)</span>, where <span class="math inline">\(t\)</span> represents time. Draw the rover’s path, placing markers to show the location at time <span class="math inline">\(t=0,1,2\)</span>.</p></li>
+<li><p>How fast the rover is traveling? What property of the vector <span class="math inline">\(\vec v\)</span> did you use to answer this question?</p></li>
+</ul>
+</div>
+<hr>
+<div id="exr-VectorOfGivenLength" class="theorem exercise">
+<p><span class="theorem-title"><strong>Problem 1.8</strong></span> Consider the two points <span class="math inline">\(P=(1,2,3)\)</span> and <span class="math inline">\(Q=(2,-1,0)\)</span>. Write the vector <span class="math inline">\(\vec {PQ}\)</span> in component form <span class="math inline">\((a,b,c)\)</span>. Find the length of vector <span class="math inline">\(\vec {PQ}\)</span>. Then find a unit vector in the same direction as <span class="math inline">\(\vec{PQ}\)</span>. Finally, find a vector of length 7 units that points in the same direction as <span class="math inline">\(\vec{PQ}\)</span>. [If you don’t recall what “unit” vector means, please head back up to the definitions and reread them.]</p>
+</div>
+<hr>
+<p>We’ve encountered several expressions of the form <span class="math inline">\((x,y)=(a,b)t+(c,d)\)</span>. This is a function where the input is a number <span class="math inline">\(t\)</span> and the output is a vector <span class="math inline">\((x,y)\)</span>. For each input parameter <span class="math inline">\(t\)</span>, we get a single vector output <span class="math inline">\((x,y)\)</span>. Such a function we often call a <strong>parametrization</strong>, as we use a parameter <span class="math inline">\(t\)</span> to describe something. Because the output is a vector, we also call this function a <strong>vector-valued function</strong>. Often, we’ll use the variable <span class="math inline">\(\vec r\)</span> to represent the radial vector <span class="math inline">\((x,y)\)</span>, or <span class="math inline">\((x,y,z)\)</span> in 3D, which points from the origin outwards. So we could rewrite the position of the rover as <span class="math inline">\(\vec r(t)=(a,b)t+(c,d)\)</span>. We use <span class="math inline">\(\vec r\)</span> instead of <span class="math inline">\(r\)</span> to remind us that the output is a vector.</p>
+<hr>
+<div id="exr-" class="theorem exercise">
+<p><span class="theorem-title"><strong>Problem 1.9</strong></span> The rover is no longer on flat ground, rather is sitting at point <span class="math inline">\(P=(0,2,3)\)</span>. It starts to climb in the direction <span class="math inline">\(\vec v=\left&lt;1,-1,2\right&gt;\)</span>.</p>
+<ul>
+<li><p>Write a vector equation <span class="math inline">\((x,y,z)=(?,?,?)\)</span> for the line that passes through the point <span class="math inline">\(P\)</span> and is parallel to <span class="math inline">\(\vec v\)</span>.</p></li>
+<li><p>Modify your equation to give the position of the rover at any time <span class="math inline">\(t\)</span>, provided you know the rover is moving 4 m per minute.</p></li>
+<li><p>Generalize your work to give an equation of the line that passes through the point <span class="math inline">\(P=(x_1,y_1,z_1)\)</span> and is parallel to the vector <span class="math inline">\(\vec v=(v_1,v_2,v_3)\)</span>.</p></li>
+</ul>
+</div>
+<hr>
+<div id="exr-" class="theorem exercise">
+<p><span class="theorem-title"><strong>Problem 1.10</strong></span> This problem has you connect the equations you have used for lines in 2D to parametrizations in vector form.</p>
+<ul>
+<li><p>Give a parameterization <span class="math inline">\((x,y)=(?,?)t+(?,?)\)</span> of the line <span class="math inline">\(y=mx+b\)</span>.</p></li>
+<li><p>Suppose a line has slope <span class="math inline">\(m\)</span> and passes through the point <span class="math inline">\((a,b)\)</span>. Give an equation of the line in the vector form <span class="math inline">\((x,y)=(?,?)t+(?,?)\)</span>.</p></li>
+</ul>
+</div>
+<hr>
+<div id="exr-lineBetweenTwoPoints" class="theorem exercise">
+<p><span class="theorem-title"><strong>Problem 1.11</strong></span> Suppose the Curiosity Rover is at <span class="math inline">\(P=(3,1)\)</span> and needs to get to <span class="math inline">\(Q=(-1,4)\)</span>.</p>
+<ul>
+<li><p>Write a vector equation <span class="math inline">\(\vec r(t)=(?,?)\)</span> for (i.e, give a parametrization of) the line that passes through <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span>, with <span class="math inline">\(\vec r(0)=P\)</span> and <span class="math inline">\(\vec r(1)=Q\)</span>.</p></li>
+<li><p>Write a vector equation for the line that passes through <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span>, with <span class="math inline">\(\vec r(0)=P\)</span> but whose speed is twice the speed of the first line.</p></li>
+<li><p>Write a vector equation for the line that passes through <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span>, with <span class="math inline">\(\vec r(0)=P\)</span> but whose speed is one meter per minute.</p></li>
+</ul>
+</div>
+</section>
+<section id="rotating-cameras---angles-dot-products" class="level2 page-columns page-full" data-number="1.3">
+<h2 data-number="1.3" class="anchored" data-anchor-id="rotating-cameras---angles-dot-products"><span class="header-section-number">1.3</span> Rotating Cameras - Angles, Dot Products</h2>
+<p>We now have the ability to accurately describe straight line motion in both 2D and 3D. When we tell the rover to start moving in a specific direction, we know how to track its position. Let’s now tackle the issue of rotating the onboard camera. We’ll start by assuming the rover is stopped, but eventually we’ll want to rotate the camera as the rover moves. We’ll need the law of cosines.</p>
+<div id="thm-TheLawOfCosines" class="unnumbered theorem">
+<p><span class="theorem-title"><strong>Theorem 1.1</strong></span> <strong>The Law of Cosines</strong></p>
+<p><em>Consider a triangle with side lengths <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span>, and <span class="math inline">\(c\)</span>. Let <span class="math inline">\(\theta\)</span> be the angle between the sides of length <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span>. Then the law of cosines states that</em> <span class="math display">\[
+c^2=a^2+b^2-2ab\cos\theta.
+\]</span></p>
+<p><em>If <span class="math inline">\(\theta=90^\circ\)</span>, then <span class="math inline">\(\cos\theta=0\)</span> and this reduces to the Pythagorean theorem.</em></p>
+</div>
+<hr>
+<div id="exr-" class="theorem exercise">
+<p><span class="theorem-title"><strong>Problem 1.12</strong></span> Assume that the rover is located at the origin. Currently the rover is pointed in the direction <span class="math inline">\(\left&lt;-1,2\right&gt;\)</span>. The camera needs to be rotated to look in the direction of <span class="math inline">\(\left&lt;3,5\right&gt;\)</span>. Sketch an appropriate diagram and then use the law of cosines to find the angle between the vectors.</p>
+</div>
+<hr>
+<p>In the next two problems, we’ll develop a simplified version of the law of cosines that will make our work much simpler. We can then return to the above problem while the rover is moving.</p>
+<hr>
+<div id="exr-" class="theorem exercise">
+<p><span class="theorem-title"><strong>Problem 1.13</strong></span> <span id="TwoVectors">Consider the two vectors <span class="math inline">\(\vec u\)</span> and <span class="math inline">\(\vec v\)</span> in the plane (so <span class="math inline">\(\vec u,\vec v\in \mathbb{R}^2\)</span>) shown in margin to the right.</span></p>
+<ol type="1">
+<li><p>Add the vector <span class="math inline">\(\vec u - \vec v\)</span> to the picture to the right.</p></li>
+<li><p>Use the law of cosines to explain why <span class="math inline">\(|\vec u-\vec v|^2=|\vec u|^2+|\vec v|^2-2|\vec u||\vec v|\cos\theta\)</span>.</p></li>
+</ol>
+</div>
+
+<div class="no-row-height column-margin column-container"><div class="">
+<div id="TwoVectors" class="quarto-figure quarto-figure-center anchored">
+<figure class="figure">
+<p><img src="support/SectionOneTwoVectors.png" height="250" class="figure-img"></p>
+<figcaption>A diagram of two vectors</figcaption>
+</figure>
+</div>
+</div></div><hr>
+<p>Notice that in your work on the previous problem, the fact that <span class="math inline">\(|\vec u-\vec v|^2=|\vec u|^2+|\vec v|^2-2|\vec u||\vec v|\cos\theta\)</span> did not require ever referring to the fact that the vectors were in <span class="math inline">\(\mathbb{R}^2\)</span>. This fact is true for vectors in general.</p>
+<hr>
+<div id="exr-dotPrep" class="theorem exercise">
+<p><span class="theorem-title"><strong>Problem 1.14</strong></span> Let <span class="math inline">\(\vec u = (u_1,u_2,u_3)\)</span> and <span class="math inline">\(\vec v= (v_1,v_2,v_3)\)</span> be vectors in <span class="math inline">\(\mathbb{R}^3\)</span> (which we write as <span class="math inline">\(\vec u,\vec v\in\mathbb{R}^3\)</span>).</p>
+<ol type="1">
+<li><p>First use the result of the previous problem to explain why <span class="math display">\[
+|\vec u||\vec v|\cos\theta = \dfrac{|\vec u|^2+|\vec v|^2-|\vec u-\vec v|^2}{2}.
+\]</span></p></li>
+<li><p>Now use the coordinates <span class="math inline">\((u_1,u_2,u_3)\)</span> and <span class="math inline">\((v_1,v_2,v_3)\)</span> to simplify the right hand side of the equation above. For example, you’ll replace <span class="math inline">\(|\vec u|^2\)</span> with <span class="math inline">\(\left(\sqrt{u_1^2+u_2^2+u_3^2}\right)^2 = u_1^2+u_2^2+u_3^2\)</span>. For the difference <span class="math inline">\(|\vec u-\vec v|\)</span>, you’ll need to subtract coordinates and then compute the magnitude, which gives something like <span class="math inline">\(|\vec u-\vec v| = \sqrt{(u_1-v_1)^2+\cdots}\)</span>. When you are done simplifying you should end up with something quite simple.</p></li>
+</ol>
+</div>
+<hr>
+<div id="def-" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 1.5</strong></span> Let <span class="math inline">\(\vec u = (u_1,u_2,u_3)\)</span> and <span class="math inline">\(\vec v= (v_1,v_2,v_3)\)</span> be vectors in <span class="math inline">\(\mathbb{R}^3\)</span>. We define the dot product of these two vectors to be <span class="math display">\[
+\vec u\cdot \vec v = u_1 v_1+ u_2 v_2+ u_3 v_3.
+\]</span> A similar definition holds for vectors in <span class="math inline">\(\mathbb{R}^n\)</span>, where <span class="math inline">\(\vec u\cdot \vec v = u_1 v_1+ u_2 v_2+\cdots+ u_n v_n.\)</span> We just multiply corresponding components together and then add.</p>
+</div>
+<div id="thm-TheLawOfCosinesDotProduct" class="unnumbered theorem">
+<p><span class="theorem-title"><strong>Theorem 1.2</strong></span> (The Law of Cosines Dot Product Version) With the definition of the dot product, we can rewrite the law of cosines as <span class="math display">\[
+\vec u\cdot \vec v=|\vec u||\vec v|\cos\theta.
+\]</span></p>
+</div>
+<hr>
+<div id="exr-dotAnglePractice" class="theorem exercise">
+<p><span class="theorem-title"><strong>Problem 1.15</strong></span> Use our new rule <span class="math inline">\(\vec u\cdot \vec v=|\vec u||\vec v|\cos\theta\)</span> to find the angle between each pair of vectors below. If the angle is messy, first write the answer in terms of <span class="math inline">\(\arccos\)</span> and then use a calculator to approximate the angle.</p>
+<ol type="1">
+<li><p><span class="math inline">\(1\mathbf{i}+2\mathbf{j}+3\mathbf{k}\)</span> and <span class="math inline">\(-2\mathbf{i}+1\mathbf{j}+4\mathbf{k}\)</span></p></li>
+<li><p><span class="math inline">\((1,2,3)\)</span> and <span class="math inline">\((-2,1,0)\)</span></p></li>
+</ol>
+</div>
+<hr>
+<p>In the previous problem, you should have found that one of the pairs of vectors had a dot product that was zero.</p>
+<div id="def-" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 1.6</strong></span> We say two vectors <span class="math inline">\(\vec u\)</span> and <span class="math inline">\(\vec v\)</span> are orthogonal when <span class="math inline">\(\vec u\cdot \vec v=0\)</span>.</p>
+</div>
+<hr>
+<div id="exr-" class="theorem exercise">
+<p><span class="theorem-title"><strong>Problem 1.16</strong></span> Find two vectors orthogonal to <span class="math inline">\((1,2)\)</span>. Then find 4 vectors orthogonal to <span class="math inline">\((3,2,1)\)</span>.</p>
+</div>
+<hr>
+<p>The dot product provides a really easy way to determine when two vectors meet at a right angle. The dot product is precisely zero when this happens. The next problem has you justify this fact.</p>
+<hr>
+<div id="exr-" class="theorem exercise">
+<p><span class="theorem-title"><strong>Problem 1.17</strong></span> Show that if two nonzero vectors <span class="math inline">\(\vec u\)</span> and <span class="math inline">\(\vec v\)</span> are orthogonal, then the angle between them is 90<span class="math inline">\(^\circ\)</span>. Then show that if the angle between them is 90<span class="math inline">\(^\circ\)</span>, then the vectors are orthogonal.</p>
+<p>Note: There are two things to show above. First, assume that the vectors are orthogonal (so their dot product is zero) and use this to compute the angle. Then second, assume that the angle between them is 90<span class="math inline">\(^\circ\)</span> and use this to compute the dot product.</p>
+</div>
+<hr>
+<p>We invented a new operation. Let’s see what properties the dot product has.</p>
+<hr>
+<div id="exr-dotProductFacts" class="theorem exercise">
+<p><span class="theorem-title"><strong>Problem 1.18</strong></span> Mark each statement true or false. Then make up an example to illustrate why you gave your answer. I have done the first as an example. You can assume that <span class="math inline">\(\vec u,\vec v,\vec w\in\mathbb{R}^2\)</span> and that <span class="math inline">\(c\in\mathbb{R}\)</span>.</p>
+<ol type="1">
+<li><p><span class="math inline">\(\vec u\cdot \vec v=\vec v\cdot \vec u\)</span>.</p>
+<p>Solution: This is true. If <span class="math inline">\(\vec u = (a,b)\)</span> and <span class="math inline">\(\vec v = (c,d)\)</span>, then we know <span class="math inline">\(\vec u\cdot \vec v = (a,b)\cdot(c,d) = ac+bd\)</span> and <span class="math inline">\(\vec v\cdot \vec u = (a,b)\cdot(c,d) = ca+db\)</span>. Since <span class="math inline">\(ab=ba\)</span> and <span class="math inline">\(cd=dc\)</span>, we see that <span class="math inline">\(\vec u\cdot \vec v=\vec v\cdot \vec u\)</span> is true.</p></li>
+<li><p><span class="math inline">\(\vec u\cdot (\vec v\cdot \vec w)=(\vec u\cdot\vec v)\cdot\vec w\)</span>.</p></li>
+<li><p><span class="math inline">\(c(\vec u\cdot \vec v)=(c\vec u)\cdot \vec v=\vec u\cdot (c\vec v)\)</span>.</p></li>
+<li><p><span class="math inline">\(\vec u+(\vec v\cdot \vec w)=(\vec u+\vec v)\cdot(\vec u+\vec w)\)</span>.</p></li>
+<li><p><span class="math inline">\(\vec u\cdot (\vec v+ \vec w)=(\vec u\cdot \vec v)+(\vec u\cdot\vec w)\)</span>.</p></li>
+<li><p><span class="math inline">\(\vec u\cdot \vec u= |\vec u|^2\)</span>.</p></li>
+</ol>
+</div>
+<hr>
+<p>The last property above is extremely important, namely it connects the length of a vector to the dot product. Any time we are working with either lengths or angles, there is a dot product hiding in the background.</p>
+<hr>
+<div id="exr-" class="theorem exercise">
+<p><span class="theorem-title"><strong>Problem 1.19</strong></span> Suppose that the rover is moving in the straight line path given by <span class="math inline">\((x,y)=(a,b)t+(c,d)\)</span>, where the landing site is located at position <span class="math inline">\((0,0)\)</span>. One of the science teams wants you to capture footage of an anomaly located at position <span class="math inline">\((m,n)\)</span>, ideally they’d like several shots from multiple angles as the rover moves. Your job is to make sure the camera is properly rotated, throughout the drive, so that the camera is constantly pointing at the anomaly. Give a formula, <span class="math inline">\(\theta(t)\)</span>, for the angle between the direction the rover is headed, and the direct line of sight to the anomaly. In addition, give a formula for the distance <span class="math inline">\(d(t)\)</span> from the rover to the anomaly.</p>
+</div>
+<hr>
+</section>
+<section id="energy-work-vector-projections" class="level2 page-columns page-full" data-number="1.4">
+<h2 data-number="1.4" class="anchored" data-anchor-id="energy-work-vector-projections"><span class="header-section-number">1.4</span> Energy, Work, Vector Projections</h2>
+<p>How much energy does it take to get the rover from point <span class="math inline">\(A\)</span> to point <span class="math inline">\(B\)</span>? In this last section, we’ll tackle this question.</p>
+<p>To start, we first need to discuss the concept of work - a transfer of energy. When our bodies process food into mechanical energy, work is done (energy is transferred from chemical to mechanical). We’ll mostly be examining the work that occurs as a force acts on a object through a displacement. As Curiosity moves along the surface of Mars, there are several forces acting on the rover. Two of these forces are gravity and surface friction. As the rover rises, negative work is done by gravity which means we must supply positive work to enable the rover to go uphill. Surface friction opposes any motion, and so negative work is done throughout all movement which means we must supply energy (work) to counteract the negative work from surface friction. Both of these forces, gravity and friction, act on the rover throughout its entire path. We now have precisely the tools needed to understand the work (energy transfer) that occurs because of these forces.</p>
+
+<div class="no-row-height column-margin column-container"><div class="">
+<p>There are more forces than just gravity and surface friction acting on the rover. Air resistance is probably negligible on the surface of mars. However, we cannot ignore the internal friction from the moving parts of the rover. We’ll just focus on the two external forces, gravity and surface friction, in this chapter.</p>
+</div></div><p>Experiments show that if a force <span class="math inline">\(\vec F\)</span> acts on an object through a displacement <span class="math inline">\(\vec d\)</span>, then the work done by <span class="math inline">\(\vec F\)</span> through the displacement <span class="math inline">\(\vec d\)</span> is <span class="math inline">\(W=|\vec F||\vec d|\)</span>, the product of the magnitudes of the force and the displacement. This basic definition has a few assumptions.</p>
+<ul>
+<li><p>The force <span class="math inline">\(\vec F\)</span> must act in the same direction as the displacement. If the force and displacement oppose each other, then the work done is simply <span class="math inline">\(W=-|\vec F||\vec d|\)</span>.</p></li>
+<li><p>The force <span class="math inline">\(\vec F\)</span> must be constant throughout the entire displacement.</p></li>
+<li><p>The displacement must be in a straight line.</p></li>
+</ul>
+<p>We’ll eventually remove all these assumptions and be able to compute work done by non constant forces as objects move along curved paths. For now, we’ll keep the paths straight and the forces constant. However, we will use what we’ve learned about vectors to remove the first assumption about forces and displacements acting in the same, or opposite, directions.</p>
+
+<div class="no-row-height column-margin column-container"><div class="">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="support/SectionOneForceDiagram.png" height="250" class="figure-img"></p>
+<figcaption>Force Vector Diagram</figcaption>
+</figure>
+</div>
+<p>In the diagram below, we have <span class="math inline">\(\overrightarrow{F} = \overrightarrow{w}+\overrightarrow{n}\)</span> where <span class="math inline">\(\overrightarrow{w}\)</span> is parallel to <span class="math inline">\(\overrightarrow{d}\)</span> and <span class="math inline">\(\overrightarrow{n}\)</span> is orthogonal to <span class="math inline">\(\overrightarrow{d}\)</span>.</p>
+</div></div><p>Suppose a heavy box needs to be lowered down a ramp. The box exerts a downward force of say 200 Newtons (gravity), which we could write in vector notation as <span class="math inline">\(\vec F=\left&lt;0,-200\right&gt;\)</span>. If the ramp was placed so that the box needed to be moved right 6 m, and down 3 m, then we’d need to get from the origin <span class="math inline">\((0,0)\)</span> to the point <span class="math inline">\((6,-3)\)</span>. This displacement can be written as <span class="math inline">\(\vec d=\left&lt;6,-3\right&gt;\)</span>. The force <span class="math inline">\(\vec F\)</span> acts straight down, rather than parallel to the displacement. Let’s find out how much of the force <span class="math inline">\(\vec F\)</span> acts in the direction of the displacement. We are going to break the force <span class="math inline">\(\vec F\)</span> into two components, one component in the direction of <span class="math inline">\(\vec d\)</span>, and another component orthogonal to <span class="math inline">\(\vec d\)</span>. We’ll use the component that is orthogonal to <span class="math inline">\(\vec d\)</span> to analyze surface friction afterwards.</p>
+<hr>
+<div id="exr-forceIntro" class="theorem exercise">
+<p><span class="theorem-title"><strong>Problem 1.20</strong></span> Read the preceding paragraph. Rather than working with the specific numbers given in that paragraph, please use <span class="math inline">\(\vec F\)</span> and <span class="math inline">\(\vec d\)</span> to represent any vector, so that when we are done with this problem we’ll have a symbolic solution.</p>
+<p>We want to write <span class="math inline">\(\vec F\)</span> as the sum of two vectors <span class="math inline">\(\vec F = \vec w+\vec n\)</span>, where <span class="math inline">\(\vec w\)</span> is parallel to <span class="math inline">\(\vec d\)</span> and <span class="math inline">\(\vec n\)</span> is orthogonal to <span class="math inline">\(\vec d\)</span>. Since <span class="math inline">\(\vec w\)</span> is parallel to <span class="math inline">\(\vec d\)</span>, we can write <span class="math inline">\(\vec w=c\vec d\)</span> for some unknown scalar <span class="math inline">\(c\)</span>. This means that <span class="math inline">\(\vec F=c\vec d+\vec n\)</span>. Use the fact that <span class="math inline">\(\vec n\)</span> is orthogonal to <span class="math inline">\(\vec d\)</span> to show that <span class="math inline">\(\displaystyle c = \frac{\vec F\cdot \vec d}{\vec d\cdot \vec d}\)</span>.</p>
+<p>[Hint: Dot each side of <span class="math inline">\(\vec F=c\vec d+\vec n\)</span> with <span class="math inline">\(\vec d\)</span> and distribute. You’ll need to use the fact that <span class="math inline">\(\vec n\)</span> and <span class="math inline">\(\vec d\)</span> are orthogonal to remove <span class="math inline">\(\vec n\cdot \vec d\)</span> from the problem. This should turn the vectors into numbers, so you can use division and solve for <span class="math inline">\(c\)</span> directly. Don’t spent more than 10 minutes on this problem.]</p>
+</div>
+<hr>
+<div id="exr-" class="theorem exercise page-columns page-full">
+<p><span class="theorem-title"><strong>Problem 1.21</strong></span> Consider the vectors <span class="math inline">\(\vec u\)</span> and <span class="math inline">\(\vec v\)</span> in the diagram to the right. We can write <span class="math inline">\(\vec u\)</span> as the sum of a vector that is parallel to <span class="math inline">\(\vec v\)</span> (called <span class="math inline">\(\vec w\)</span> below) and a vector that is orthogonal to <span class="math inline">\(\vec v\)</span> (called <span class="math inline">\(\vec n\)</span> below). This gives us <span class="math inline">\(\vec u = \vec w+\vec n\)</span>.</p>
+
+<div class="no-row-height column-margin column-container"><div class="">
+<p>In the diagram below, we have <span class="math inline">\(\overrightarrow{u} = \overrightarrow{w}+\overrightarrow{n}\)</span> where w is parallel to <span class="math inline">\(\overrightarrow{v}\)</span> and <span class="math inline">\(\overrightarrow{n}\)</span> is orthogonal to <span class="math inline">\(\overrightarrow{v}\)</span>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="support/SectionOneForceVectorsTwo.png" height="250" class="figure-img"></p>
+<figcaption>Force Vectors</figcaption>
+</figure>
+</div>
+<p>Notice the right angle where vectors <span class="math inline">\(\overrightarrow{n}\)</span> and <span class="math inline">\(\overrightarrow{w}\)</span> meet.</p>
+</div></div><ol type="1">
+<li><p>Let <span class="math inline">\(\theta\)</span> be the angle between <span class="math inline">\(\vec u\)</span> and <span class="math inline">\(\vec v\)</span>. Use right triangle trigonometry to explain why the length of <span class="math inline">\(\vec w\)</span> is given by <span class="math inline">\(|\vec w| = |\vec u|\cos \theta\)</span>.</p></li>
+<li><p>Now that we know the length of <span class="math inline">\(\vec w\)</span>, explain why <span class="math inline">\(\displaystyle\vec w = \left(|\vec u|\cos \theta\right)\frac{\vec v}{|\vec v|}\)</span>. See problem <a href="#exr-VectorOfGivenLength" class="quarto-xref">Exercise&nbsp;<span>1.8</span></a> if you need help.</p></li>
+<li><p>We have a formula that connects the dot product to the cosine of the angle between two vectors. Show the steps that transform the equation above into the equation <span class="math display">\[
+\displaystyle \vec w = \left(\frac{\vec u\cdot \vec v}{|\vec v|}\right)\frac{\vec v}{|\vec v|}.
+\]</span> Can you explain why this also means <span class="math display">\[
+\displaystyle \vec w = \left(\frac{\vec u\cdot \vec v}{\vec v\cdot \vec v}\right){\vec v}?
+\]</span></p></li>
+</ol>
+</div>
+<hr>
+<p>The previous two problems give us the definition of a projection.</p>
+<div id="def-" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 1.7</strong></span> The projection of <span class="math inline">\(\vec F\)</span> onto <span class="math inline">\(\vec d\)</span>, written <span class="math inline">\(\mathop{\mathrm{proj}}_{\vec d}\vec F\)</span>, is defined as <span class="math display">\[
+\mathop{\mathrm{proj}}_{\vec d}\vec F
+= \underbrace{\left(\frac{\vec F\cdot \vec d}{\vec d\cdot \vec d}\right)\vec d}_{\text{quick computation method}}
+= \underbrace{\left(\frac{\vec F\cdot \vec d}{|\vec d|}\right)\frac{\vec d}{|\vec d|}}_{\begin{array}{cc}\text{geometric method}\\\text{magnitude times direction}\end{array}}
+\]</span></p>
+</div>
+<div id="def-" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 1.8</strong></span> We can write <span class="math inline">\(\vec F\)</span> as the sum of a vector parallel to <span class="math inline">\(\vec d\)</span> plus a vector orthogonal to <span class="math inline">\(\vec d\)</span>, written <span class="math display">\[
+\vec F = \vec F_{\parallel d} + \vec F_{\perp d},
+\]</span> These two vectors we call the vector component of <span class="math inline">\(\vec F\)</span> that is parallel to <span class="math inline">\(\vec d\)</span>, and the vector component of <span class="math inline">\(\vec F\)</span> that is orthogonal to <span class="math inline">\(\vec d\)</span>. Note that the projection of <span class="math inline">\(\vec F\)</span> onto <span class="math inline">\(\vec d\)</span> is precisely the vector component of <span class="math inline">\(\vec F\)</span> that is parallel to <span class="math inline">\(\vec d\)</span>. Also notice that the orthogonal component is simply the difference <span class="math inline">\(\vec F_{\perp d}=\vec F - \vec F_{\parallel d}.\)</span></p>
+</div>
+<p>Let’s practice using these new definitions before we return to studying work.</p>
+<hr>
+<div id="exr-" class="theorem exercise">
+<p><span class="theorem-title"><strong>Problem 1.22</strong></span> Let <span class="math inline">\(\vec F=(-1,2)\)</span> and <span class="math inline">\(\vec d=(3,4)\)</span>. Start by computing <span class="math inline">\(\vec F_{\parallel d} = \text{proj}_{\vec d}\vec F\)</span> and <span class="math inline">\(\vec F_{\perp d}\)</span>. Then construct a picture that shows the relationship between <span class="math inline">\(\vec F,\)</span> <span class="math inline">\(\vec d\)</span>, <span class="math inline">\(\text{proj}_{\vec d}\vec F\)</span>, and <span class="math inline">\(\vec F_{\perp d}\)</span>.</p>
+<p>Once you have finished the computations and related picture above, change the force to <span class="math inline">\(\vec F = (-2,0)\)</span>. but keep <span class="math inline">\(\vec d=(3,4)\)</span>. Then construct a similar picture, showing the relationship between <span class="math inline">\(\vec F,\)</span> <span class="math inline">\(\vec d\)</span>, <span class="math inline">\(\text{proj}_{\vec d}\vec F\)</span>, and <span class="math inline">\(\vec F_{\perp d}\)</span>. Feel free to construct this picture with, or without, doing any computations.</p>
+</div>
+<hr>
+<p>We’re now ready to return the box on a ramp, described prior to problem <a href="#exr-forceIntro" class="quarto-xref">Exercise&nbsp;<span>1.20</span></a>. Gravity exerts a force of <span class="math inline">\(\vec F=\left&lt;0,-200\right&gt;\)</span> N. Gravity will do work on the box through a displacement of <span class="math inline">\(\left&lt;6,-3\right&gt;\)</span> m. This work transfers the potential energy of the box into kinetic energy (remember that work is a transfer of energy). If the surface were frictionless and the only force acting on the box were gravity, then 100% of the work done by gravity would become kinetic energy of the box. Let’s first find the work done gravity, and then the work done by friction.</p>
+<hr>
+<div id="exr-" class="theorem exercise">
+<p><span class="theorem-title"><strong>Problem 1.23</strong></span> We will find the amount of work done by the force <span class="math inline">\(\vec F=\left&lt;0,-200\right&gt;\)</span> through the displacement <span class="math inline">\(\vec d=\left&lt;6,-3\right&gt;\)</span> by doing the following:</p>
+<ol type="1">
+<li><p>Find the projection of <span class="math inline">\(\vec F\)</span> onto <span class="math inline">\(\vec d\)</span>. This tells us how much force acts in the direction of the displacement. Find the magnitude of this projection.</p></li>
+<li><p>Since work equals <span class="math inline">\(W=|\vec F||\vec d|\)</span>, provided <span class="math inline">\(\vec F\)</span> acts in the direction of <span class="math inline">\(\vec d\)</span>, multiply <span class="math inline">\(|\vec F_{\parallel \vec d}|\)</span> by <span class="math inline">\(|\vec {d}|\)</span> to obtain the work, and simplify your answer.</p></li>
+<li><p>Now simply compute the dot product <span class="math inline">\(\vec F\cdot \vec d\)</span>.</p>
+<p>(Hint: Did you get the same answer as the second part, but with a lot less computations? You have just shown that the dot product gives work, <span class="math inline">\(W=\vec F\cdot \vec d\)</span>, when <span class="math inline">\(\vec F\)</span> and <span class="math inline">\(\vec d\)</span> are not in the same direction.)</p></li>
+</ol>
+</div>
+<hr>
+<p>The dot product gives us the work done by <span class="math inline">\(\vec F\)</span> through a displacement <span class="math inline">\(\vec d\)</span> when <span class="math inline">\(\vec F\)</span> and <span class="math inline">\(\vec d\)</span> are not in the same direction. Remember that the dot product is a number, which means it may be hard to visualize. Connecting the dot product to work done by one vector in the direction of another can often lead to a good geometric description of the dot product.</p>
+<hr>
+<div class="problem">
+<p><strong>Problem</strong> Answer each of the following, assuming that none of the vectors are the zero vector.</p>
+<ol type="1">
+<li><p>Suppose <span class="math inline">\(\vec u\cdot \vec v = 0\)</span>. What do you know about the two vectors?</p></li>
+<li><p>Suppose <span class="math inline">\(\vec u\cdot \vec v &gt; 0\)</span>. What do you know about the two vectors?</p></li>
+<li><p>Suppose <span class="math inline">\(\vec u\cdot \vec v &lt; 0\)</span>. What do you know about the two vectors?</p></li>
+</ol>
+<p>See <a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> for a solution.</p>
+</div>
+<p>Now let’s consider the work done by surface friction. Surface friction is often classified into two types, kinetic friction and static friction. The only difference is whether the object is moving (kinetic) at the point of contact, or is not moving (static) at the point of contact. A box sliding down a ramp results in kinetic friction. However the tire treads of a rover moving across Mars result in static friction (the treads don’t actually move while on the surface - hopefully no skidding). In either case, we can often model surface friction <span class="math inline">\(\vec F_f\)</span> as a vector whose magnitude is proportional to the force between the surfaces (often called the normal force <span class="math inline">\(\vec N\)</span>). Symbolically, we write this as <span class="math inline">\(|\vec F_f|=\mu|\vec N|\)</span> where <span class="math inline">\(\mu\)</span> is the proportionality constant (some use <span class="math inline">\(\mu_k\)</span> for kinetic friction, and <span class="math inline">\(\mu_s\)</span> for static friction). For a box sliding down a ramp, or a rover traveling across the surface of mars, the normal force between the two surfaces is just the orthogonal component of the force from gravity, so <span class="math inline">\(\vec N = \vec F_{\perp\vec d}\)</span>. Note that the direction of friction is always opposite the motion, so in our case <span class="math inline">\(-\vec d\)</span>.</p>
+<hr>
+<div id="exr-" class="theorem exercise">
+<p><span class="theorem-title"><strong>Problem 1.24</strong></span> Suppose that the Curiosity rover needs to climb a hill, moving through a displacement <span class="math inline">\(\vec d=(a,b)\)</span> (so <span class="math inline">\(a\)</span> meters horizontally and <span class="math inline">\(b\)</span> meters vertically). Gravity on Mars creates a force of <span class="math inline">\(\vec F = (0,-mg)\)</span>, where <span class="math inline">\(m\)</span> is the mass of the rover and <span class="math inline">\(g\)</span> is the gravitational constant associated with mars (about <span class="math inline">\(3.711m/s^2\)</span> - a little more than a third of earth’s).</p>
+<ol type="1">
+<li><p>Compute the component of <span class="math inline">\(\vec F\)</span> that is orthogonal to <span class="math inline">\(\vec d\)</span> (i.e.&nbsp;find <span class="math inline">\(\vec N\)</span>). Show how to simplify your result to obtain <span class="math display">\[
+\vec N=\vec F_{\perp d} = \frac{mga}{a^2+b^2}(b,-a).
+\]</span></p></li>
+<li><p>We know that the magnitude of frictional force is proportional to <span class="math inline">\(|\vec N|\)</span>. Use this fact to obtain the formula <span class="math display">\[
+|\vec F_f| = \mu\frac{mga}{|\vec d |}.
+\]</span></p></li>
+<li><p>We know that the frictional force <span class="math inline">\(\vec F_f\)</span> points opposite the displacement <span class="math inline">\(\vec d\)</span>. We also have a formula now for the magnitude of this frictional force. Use these two pieces of information to give a formula for <span class="math inline">\(\vec F_f\)</span>.</p>
+<p>(Hint: We already know how to give a vector of a length 3 that points in the direction <span class="math inline">\((1,2)\)</span>, it’s just <span class="math inline">\(3\frac{(1,2)}{\sqrt{5}}\)</span>. We repeat this idea here as we know the magnitude from the previous part, and the direction is given.)</p></li>
+</ol>
+</div>
+<p>The previous problem was an introduction to frictional forces. These forces can get quite complicated, but analyzing them always requires being able to analyze the vector component of a force that is orthogonal to the point of contact. You can study this topic more in future courses as it pertains to your major.</p>
+<p>Gravity is our first example of a vector field. Other important vector fields arise when we study magnetism, electricity, fluid flow, and more. To analyze how a river flows, we can construct a plot of the river and at each point in the river we draw a vector that represents the velocity at that point. This creates a collection of many vectors drawn all at once, where the base of each velocity vector is placed at the point where the velocity occurs. For gravity, a similar picture can be drawn, though all the vectors will point down with the same magnitude. The next problem has us construct a plot of a vector field.</p>
+<hr>
+<div id="exr-earlyVectorField" class="theorem exercise page-columns page-full">
+<p><span class="theorem-title"><strong>Problem 1.25</strong></span> Consider the function <span class="math inline">\(\vec F(x,y) = \left&lt;x-2y,x+y\right&gt;\)</span>. This is a function where the input is a point <span class="math inline">\((x,y)\)</span> in the plane, and the output is the vector <span class="math inline">\(\left&lt;x-2y,x+y\right&gt;\)</span>. For example, if we input the point <span class="math inline">\((1,0)\)</span>, then the output is <span class="math inline">\(\left&lt;1-2(0),1+0\right&gt; = \left&lt;1,1\right&gt;\)</span>. To construct a vector field plot, we draw the vector <span class="math inline">\(\left&lt;1,1\right&gt;\)</span> with its base located at the input <span class="math inline">\((1,0)\)</span>. In the picture below, based at <span class="math inline">\((1,0)\)</span> we draw a vector that points right 1 and up 1.</p>
+<ol type="1">
+<li><p>Complete the table below and add the other 7 vectors to the graph.</p>
+<table class="caption-top table">
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\((x,y)\)</span></td>
+<td><span class="math inline">\(\left&lt; x-2y, x+y \right&gt;\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\((1,0)\)</span></td>
+<td><span class="math inline">\(\left&lt;1,1\right&gt;\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\((1,1)\)</span></td>
+<td></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\((1,-1)\)</span></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\((0,1)\)</span></td>
+<td></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\((0,-1)\)</span></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\((-1,0)\)</span></td>
+<td></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\((-1,1)\)</span></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\((-1,-1)\)</span></td>
+<td></td>
+</tr>
+</tbody>
+</table></li>
+</ol>
+
+<div class="no-row-height column-margin column-container"><div class="">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="support/SectionOneGraphOne.png" class="img-fluid figure-img" width="300"></p>
+<figcaption>Graph</figcaption>
+</figure>
+</div>
+</div></div><ol start="2" type="1">
+<li>Repeat the above for the vector field <span class="math inline">\(\vec F(x,y)=(-2y,3x)\)</span>, constructing a vector field plot consisting of 8 vectors.</li>
+</ol>
+</div>
+<hr>
+<div id="exr-" class="theorem exercise">
+<p><span class="theorem-title"><strong>Problem 1.26</strong></span> Suppose a rover is currently moving and has a velocity vector <span class="math inline">\(\vec v = (3,4)\)</span>. A force acts on the rover causing an acceleration of <span class="math inline">\(\vec a = (-1,5)\)</span>. The rover is currently at the location <span class="math inline">\((2,-3)\)</span>. Start by drawing a picture that shows the rover’s location along with the velocity and acceleration vectors drawn with the base at the rover’s location.</p>
+<ol type="1">
+<li><p>Find the vector component of the acceleration that is parallel to the velocity (so find <span class="math inline">\(\vec a_{\parallel \vec v}\)</span>).</p></li>
+<li><p>Find the vector component of the acceleration that is orthogonal to the velocity (so find <span class="math inline">\(\vec a_{\perp \vec v}\)</span>).</p></li>
+<li><p>Will this acceleration cause the rover to speed up or slow down? Explain.</p></li>
+<li><p>Will this acceleration cause the rover to turn left or right? Explain.</p></li>
+</ol>
+</div>
+<hr>
+<div id="exr-" class="theorem exercise">
+<p><span class="theorem-title"><strong>Problem 1.27</strong></span> A probe above Mars is currently moving and has a velocity vector <span class="math inline">\(\vec v = (-2,1,2)\)</span>. The onboard thrusters apply a force that causes an acceleration of <span class="math inline">\(\vec a = (0,2,-3)\)</span>.</p>
+<ol type="1">
+<li><p>Find the vector component of the acceleration that is parallel to the velocity (so find <span class="math inline">\(\vec a_{\parallel \vec v}\)</span>).</p></li>
+<li><p>Find the vector component of the acceleration that is orthogonal to the velocity (so find <span class="math inline">\(\vec a_{\perp \vec v}\)</span>).</p></li>
+<li><p>Will this acceleration cause the satellite to speed up or slow down? Explain.</p></li>
+<li><p>How would you interpret <span class="math inline">\(\vec a_{\perp \vec v}\)</span>?</p></li>
+</ol>
+</div>
+<hr>
+<p>This final problem has you practice using the new words we developed.</p>
+<div id="exr-" class="theorem exercise">
+<p><span class="theorem-title"><strong>Problem 1.28</strong></span> Let <span class="math inline">\(P = (2,5)\)</span> and <span class="math inline">\(Q = (3,-4)\)</span>.</p>
+<ol type="1">
+<li><p>Give a vector equation of the line through <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span>.</p></li>
+<li><p>Compute both <span class="math inline">\(\vec P_{\parallel \vec Q}\)</span>, and <span class="math inline">\(\vec P_{\perp \vec Q}\)</span>. Construct a picture that shows these two vectors and their relationship to <span class="math inline">\(\vec P\)</span> and <span class="math inline">\(\vec Q\)</span>.</p></li>
+<li><p>Compute the work done by <span class="math inline">\(\vec P\)</span> through a displacement <span class="math inline">\(\vec Q\)</span>.</p></li>
+<li><p>What is the angle between <span class="math inline">\(\vec P\)</span> and <span class="math inline">\(\vec Q\)</span>.</p></li>
+</ol>
+</div>
+
+
+</section>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p>When the dot product is zero, we know that the two vectors meet at a 90<span class="math inline">\(^\circ\)</span> angle. Thinking about this in terms of work, this means that the force has no portion in the direction of the displacement, hence there is no work done. If the dot product is positive, then the force has a portion acting in the direction of the displacement. This means that the angle between the two vectors is acute. Similarly if the dot product is negative then the angle must be obtuse (greater than 90<span class="math inline">\(^\circ\)</span>.)<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./intro.html" class="pagination-link" aria-label="Introduction">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Introduction</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./chapter2.html" class="pagination-link" aria-label="Curved Motion">
+        <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Curved Motion</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

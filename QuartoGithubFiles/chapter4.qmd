@@ -1,0 +1,2056 @@
+---
+title: Optimization
+---
+
+This unit covers the following learning objectives.
+
+1.  For a function of the form $f(x,y)$ or $f(x,y,z)$, construct (by
+    hand and with software) contour plots, surface plots, and gradient
+    field plots.
+
+2.  Compute differentials, partial derivatives, and gradients.
+
+3.  Compute slopes (directional derivatives), tolerances
+    (differentials), and equations of tangent planes.
+
+4.  Obtain and use the chain rule to analyze a function $f$ along a
+    parametrized path $\vec r(t)$. In particular, calculate slopes and
+    locate maximums and minimums of $f$ along $\vec r$.
+
+5.  Use Lagrange multipliers to locate and compute extreme values of a
+    function $f$ subject to a constraint $g=c$.
+
+6.  Apply the second derivative test, using eigenvalues, to locate local
+    maximum and local minimum values of a function $f$ over a region
+    $R$.
+
+These are the objectives you will be tested on in mastery-based quizzes.
+
+In this chapter, we'll also be utilizing technology to help us construct
+contour plots in 2D and 3D, surface plots in 3D, and vector fields plots
+in 2D and 3D. Use the following Mathematica notebook to help you
+throughout the chapter.
+
+- [ContourSurfaceGradient.nb](https://www.dropbox.com/s/6hde17k64xd4h18/ContourSurfaceGradient.nb?dl=1)
+
+The commands in Mathematica we'll be using are
+
+- ContourPlot\[ \] - Constructs a 2D contour plot of $f(x,y)$ which
+  shows several level curves of $f$.
+
+- Plot3D\[ \] - Constructs a 3D surface plot of $f(x,y)$.
+
+- VectorPlot\[ \] - Constructs a 2D vector field plot of
+  $\vec \nabla f(x,y)$.
+
+- ContourPlot3D\[ \] - Constructs a 3D contour plot of $f(x,y,z)$ which
+  shows several level surfaces of $f$.
+
+- VectorPlot3D\[ \] - Constructs a 3D vector field plot of
+  $\vec \nabla f(x,y,z)$.
+
+## Problems
+
+
+---
+
+
+:::: {#exr-}
+The contour plot below shows some terrain near Curiosity. The rover will
+follow the linear path shown.
+
+![](support/HillsAndValleysWithPath.png)
+
+::: center
+:::
+
+1.  Mark every local maximum with $\times$ and every minimum with $+$.
+    Explain.
+
+2.  The rover's path does not cross any of the points you just marked.
+    However, as the rover moves, it does reach its own local maximums
+    and minimums. Circle each of these points on the path. Explain.
+
+3.  At points where the rover hits a local maximum or local minimum
+    value on its path, what's the relationship between the contours and
+    the path?
+
+4.  As curiosity moves along the path, estimate the most extreme slope
+    encountered. Use a ruler to approximate distances and compare them
+    to the scale. You may assume that $x$, $y$, and $z$ all have the
+    same units, so units can be ignored. Explain how you got your
+    answer.
+::::
+
+
+---
+
+
+We answered all the questions above by visual inspection. The goal of
+this unit is to gain the tools needed to answer all the questions above
+without needing a human to do a visual inspection. Once we're done,
+we'll know the tools needed to program a rover to answer all these
+questions itself.
+
+
+---
+
+
+::: {#exr-}
+Curiosity is currently on a hill, and its position is at the center of
+the map on the left below. Zooming in on the rover's position yields the
+map on the right below (the color legend applies to the graph on the
+right).
+
+::: {layout-ncol=2}
+
+![](support/LinearContourPlotZoomOut.png){width=50%}
+
+![](support/LinearContourPlot.png){width=50%}
+
+:::
+
+
+
+The contours in the graph to the right each represent a change in height
+of 0.2 units. The bounds for the graph are $1.9\leq x\leq 2.1$ and
+$-1.1\leq y\leq -0.9$. For simplicity of computations, let's assume the
+$x$, $y$ and $z$ axes use the same units. The rover is currently located
+at the point $(2,-1)$, shown as a dot.
+
+The rover can head in many directions. In this problem we'll estimate
+the slope in several directions. For example, if the rover follows the
+vector $(0,1)$, heads north, then it has to move a distance (run) of
+$0.1$ units to hit the next contour, resulting in a change in height of
+$\Delta z = +0.2$ units. This means the slope in the $(0,1)$ direction
+is
+$$
+\displaystyle\frac{\text{rise}}{\text{run}} = \frac{\Delta z}{\text{distance moved in $xy$ plane}} = \frac{+0.2}{0.1} = 2.
+$$
+
+1.  Estimate the slope if the rover heads east, following $(1,0)$.
+
+2.  If the rover head south, following $(0,-1)$, estimate the slope.
+
+3.  If the rover follows the direction $(1,1)$ (so northeast), what
+    distance must the rover travel to hit the next contour? Use this to
+    estimate the slope in the $(1,1)$ direction.
+
+4.  Estimate the slope in the $(1,2)$ direction. Then repeat with
+    $(-1,2)$.
+
+5.  What direction yields the greatest uphill slope? greatest downhill
+    slope?
+
+6.  Why did we zoom in on the surface, instead of estimating the slope
+    from the graph on the left?
+:::
+
+
+---
+
+
+Rather than start with a contour plot and use it to visually estimate
+slopes, let's start with a function of the form $z=f(x,y)$ and use it to
+compute slopes.
+
+
+---
+
+
+::: {#exr-}
+Suppose the elevation $z$ of terrain near the rover is given by the
+formula $z=f(x,y) = x^2+3xy$, and the rover is currently at $P=(2,-1)$.
+
+1.  Compute the differential $dz$ and write it in the form
+    $dz = (?)dx+(?)dy$.
+
+2.  Evaluate $dz$ at the rover's location $P=(2,-1)$.
+
+
+::: {.column-margin}
+
+Did you get $dz=(1)dx +(6)dy$?
+
+:::
+
+
+3.  If the rover follows the direction $(dx,dy)$, explain why the slope
+    is $\frac{dz}{\sqrt{(dx)^2+(dy)^2}}$.
+
+4.  Estimate the slope if the rover heads east, following
+    $(dx,dy)=(1,0)$.
+
+5.  Estimate the slope if the rover heads north, following
+    $(dx,dy)=(0,1)$.
+
+6.  Estimate the slope in the $(1,1)$ direction. Then repeat with
+    $(1,2)$.
+
+7.  What direction yields the greatest uphill slope? greatest downhill
+    slope?
+:::
+
+
+---
+
+
+The slope questions above are similar to estimating tolerances, though
+with tolerances there is no need to divide by $\sqrt{(dx)^2+(dy)^2}$.
+The next few problems have you analyze this idea, as well as introduce
+partial derivatives (parts of the differential) and the gradient vector.
+
+
+---
+
+
+::: {#exr-differentialForVolumeOfACylinder}
+The volume of a right
+circular cylinder is $V(r,h)= \pi r^2 h$. Imagine that each of $V$, $r$,
+and $h$ depends on $t$ (we might be collecting rain water in a can, or
+crushing a cylindrical concentrated juice can, etc.).
+
+1.  Compute the differential $dV$ and write it in the form
+    $$
+    dV = (?)dr+(?)dh.
+    $$
+
+2.  Show that we can write $dV$ as the dot product
+    $$
+    dV = (2\pi rh, ?)\cdot (dr,dh).
+    $$
+
+
+::: {.column-margin}
+
+The vector $(2 \pi rh, \text{?})$ we call the gradient, or derivative, of $V$ . Each entry in the gradient we call a partial derivative. The partial derivatives make up the whole derivative.
+
+:::
+
+
+3.  If we know $r=3$ and $h=4$, and we know that $r$ could increase by
+    $dr=0.1$ and $h$ could increase by about $dh=0.2$, then use
+    differentials to estimate how much $V$ will increase.
+
+4.  If $h$ is constant (so $dh=0$), what is $\frac{dV}{dr}$? If $r$ is
+    constant, what is $\frac{dV}{dh}$?
+:::
+
+
+---
+
+
+When $h$ was held constant above, we got $\frac{dV}{dr}=2\pi rh$. We
+call this the partial derivative of $V$ with respect to $r$ and we write
+$\frac{\partial V}{\partial r} = 2\pi rh$. This is the part of the
+differential we multiply by $dr$. Similarly, the partial derivative of
+$V$ with respect to $h$, written $\frac{\partial V}{\partial h}$, is the
+part of the differential we multiply by $dh$. Using this partial
+derivative notation, we write the differential as 
+$$
+dV
+=\frac{\partial V}{\partial r}dr+\frac{\partial V}{\partial h}dh 
+\quad\text{or as the dot product}\quad
+dV= \left(\frac{\partial V}{\partial r},\frac{\partial V}{\partial h}\right)\cdot \left(dr,dh\right).
+$$
+
+The above vector
+$\left(\frac{\partial V}{\partial r},\frac{\partial V}{\partial h}\right)$
+we call the gradient of $V$ and write $\vec \nabla V(r,h)$.
+
+::: {#def-}
+Given a function $f(x,y)$, we can write the differential $df$ in the
+form $df=Mdx+Ndy$. The partial derivative of $f$ with respect to $x$,
+written $\frac{\partial f}{\partial x}$ or $f_x$, is the portion of this
+differential that we multiply by $dx$, so
+$\frac{\partial f}{\partial x}=M$. Similarly the partial derivative of
+$f$ with respect to $y$, written $\frac{\partial f}{\partial y}$ is the
+portion of this differential that we multiply by $dy$, so
+$\frac{\partial f}{\partial y}=N$. Symbolically, we can write the
+differential as
+$$
+df=\frac{\partial f}{\partial x}dx+\frac{\partial f}{\partial y}dy.
+$$
+Notice that $\frac{\partial f}{\partial x}$ is precisely the derivative
+of $f$ with respect to $x$ when we assume that the other variables are
+constant (so $dy=0$).
+
+
+::: {.column-margin}
+
+Different disciplines use different notations for the partial derivative. Four common uses are
+
+$$
+\dfrac{ \partial f}{ \partial x} = \dfrac{ \partial }{ \partial x} f = f_{x} = D_{x} f
+$$
+
+:::
+
+
+The gradient of $f$ at $(x,y)$, written $\vec \nabla f(x,y)$, is the
+vector
+$\vec \nabla f=\left(\frac{\partial f}{\partial x},\frac{\partial f}{\partial y}\right)$.
+The gradient of $f$ is a vector field that returns a vector
+$\vec \nabla f$ at each point $(x,y)$. Using this vector, we can write
+the differential of $f$ as the dot product
+$$
+df=\left(\frac{\partial f}{\partial x},\frac{\partial f}{\partial y}\right)\cdot (dx,dy) = \vec\nabla f\cdot(dx,dy).
+$$
+
+We can extend this definition to functions with any number of inputs.
+For example, for the function $f(x,y,z)$, we have 
+$$
+\begin{align*}
+  df
+  &=\frac{\partial f}{\partial x}dx+\frac{\partial f}{\partial y}dy+\frac{\partial f}{\partial z}dz \\
+  &=\left(\frac{\partial f}{\partial x},\frac{\partial f}{\partial y},\frac{\partial f}{\partial z}\right)\cdot (dx,dy,dz) \\
+  &= \vec\nabla f \cdot (dx,dy,dz)  
+ .
+\end{align*}
+$$
+:::
+
+
+---
+
+
+::: {#exr-}
+The volume of a box is $V(x,y,z)=xyz$.
+
+1.  Compute the differential $dV$ and write it in the form
+    $$
+    dV = (?)dx+(?)dy+(?)dz.
+    $$
+
+2.  Show that we can write $dV$ as the dot product (fill in the blanks)
+    $$
+    dV = (yz, ?,?)\cdot(dx,dy,dz).
+    $$
+
+
+::: {.column-margin}
+
+The vector $(yz, ?, ?)$ is the derivative, or gradient. The entries we call the partial derivatives. The partial derivatives make up the whole derivative.
+
+:::
+
+
+3.  If the current measurements are $x=2$, $y=3$, and $z=5$, and we know
+    that $dx=.01$, $dy=.02$, and $dz=.03$, then estimate the change in
+    volume.
+
+4.  Compute $\dfrac{\partial V}{\partial x}$. Then also state
+    $\dfrac{\partial V}{\partial y}$ and
+    $\dfrac{\partial V}{\partial z}$. Read the definition before this
+    problem if you need help with the notation.
+:::
+
+
+---
+
+
+::: {#exr-}
+Let's compute differentials, partial derivatives, and gradients.
+
+1.  Let $f(x,y)=3x^2+2xy$. Compute the differential $df$. Then give
+    $\frac{\partial f}{\partial x}$ and $f_y$, and finish by stating the
+    gradient $\vec \nabla f(x,y)$.
+
+2.  Let $f(x,y)=e^{-2x}\cos(3y)$. Compute the differential $df$. Then
+    give $\frac{\partial f}{\partial x}$ and $f_y$, and finish by
+    stating the gradient $\vec \nabla f(x,y)$.
+
+3.  Let $g(r,s,t)=r^2s^3+4rt^2$. Compute $dg$. State $D_rg$, then $g_s$,
+    and then $\frac{\partial g}{\partial t}$. Then give $\vec \nabla g$.
+:::
+
+
+---
+
+
+Let's now return to the topic of finding the slope of a function
+$z=f(x,y)$ at a point $P$ in a given direction $\vec u$.
+
+
+---
+
+
+::: {#exr-}
+Suppose that our rover is located at point $P=(x,y)$ on a hill whose
+elevation is given by $z=f(x,y)$. The rover will be moving in the
+direction parallel to $\vec u$. We have already shown that the slope of
+the hill at $P$ in the direction $\vec u = (dx,dy)$ is given by
+$$
+\frac{dz}{\sqrt{(dx)^2+(dy)^2}}.
+$$
+
+1.  Prove that this slope can be written, using gradients, as
+    $$
+    \vec \nabla f(P) \cdot \frac{\vec u}{|\vec u|}.
+    $$
+
+2.  Use the above fact to compute the slope of a hill given by
+    $f(x,y) = x^2+3xy$ at $P=(2,-1)$ in the direction $\vec u = (3,4)$.
+    (We call this the directional derivative of $f$ at $P$ in the
+    direction $\vec u$, written $D_{\vec u}f(P)$.
+:::
+
+
+---
+
+
+::: {#def-}
+The directional derivative of $f$ in the direction of the vector
+$\vec u$ at a point $P$ is defined to be
+$$
+D_{\vec u} f(P)=\vec \nabla f \cdot \frac{\vec u}{|\vec u|},\quad\text{or}\quad D_{\hat u} f(P)=\vec \nabla f \cdot \hat u
+$$
+if $\hat u$ is a unit vector. We dot the gradient of $f$ with a unit
+vector in the direction of $\vec u$. The partial derivative of $f$ with
+respect to $x$ is precisely the directional derivative of $f$ in the
+$(1,0)$ direction. Similarly, the partial derivative of $f$ with respect
+to $y$ is precisely the directional derivative of $f$ in the $(0,1)$
+direction. This definition extends to higher dimensions.
+:::
+
+
+---
+
+
+::: {#exr-}
+Suppose our rover is located at a point $P$ on a hill whose elevation is
+given by $z=f(x,y)$. Recall that the directional derivative of $\vec f$
+at $P$ in the direction $\vec u$ is the dot product
+$D_{\vec u} f(P)=\vec \nabla f(P)\cdot \frac{\vec u}{|\vec u|}.$ Also
+recall that we can compute dot products using the law of cosines
+$\vec \nabla f(P)\cdot \vec u= |\vec \nabla f(P)| |\vec u|\cos\theta,$
+where $\theta$ is the angle between $\vec \nabla f(P)$ and $\vec u$.
+
+1.  What angle should $\theta$ be to obtain the largest slope
+    (directional derivative)?
+
+2.  State a vector $\vec u$ that yields the largest directional
+    derivative.
+
+3.  When $\vec u$ is parallel to $\vec \nabla f(P)$, show that
+    $D_{\vec u}f(P) = |\vec \nabla f(P)|$.
+
+4.  Which direction points in the direction of greatest decrease?
+:::
+
+
+---
+
+
+:::: {#exr-}
+Match each contour plot with the appropriate surface plot. Some will be
+easy to pair up, while others a little more difficult. Record which
+pairings took you more time, and then come ready to explain how you made
+the final decisions, without needing software. It's perfectly fine to
+use the Mathematica notebook provided to the right to help you graph
+things, but your goal on this problem is make the pairings without
+needing software.
+
+
+::: {.column-margin}
+
+You can use Mathematica to check
+if you are correct. Download
+[ContourSurfaceGradient.nb.](https://www.dropbox.com/s/6hde17k64xd4h18/ContourSurfaceGradient.nb?dl=1) The
+functions used to create the plots
+to the left are as follows:
+
+1. $f = x2 − y 2$
+2. $f = x2 + y$
+3. $f = x3 + x2 − y2$
+4. $f = xy$
+5. $f = 4 − y2$
+6. $f = |x|$
+7. $f = x2 + y 2$
+8. $f = 4 − 4x2 − y 2$
+
+:::
+
+
+::: center
+  ---------------------------------------- ---------------------------------------- ---------------------------------------- ----------------------------------------
+   ![image](support/cp1.png){width="1in"}   ![image](support/cp2.png){width="1in"}   ![image](support/cp3.png){width="1in"}   ![image](support/cp4.png){width="1in"}
+                   \(1\)                                    \(2\)                                    \(3\)                                    \(4\)
+   ![image](support/cp5.png){width="1in"}   ![image](support/cp6.png){width="1in"}   ![image](support/cp7.png){width="1in"}   ![image](support/cp8.png){width="1in"}
+                   \(5\)                                    \(6\)                                    \(7\)                                    \(8\)
+   ![image](support/p7.png){width="1in"}    ![image](support/p5.png){width="1in"}    ![image](support/p4.png){width="1in"}    ![image](support/p1.png){width="1in"}
+                   \(a\)                                    \(b\)                                    \(c\)                                    \(d\)
+   ![image](support/p8.png){width="1in"}    ![image](support/p3.png){width="1in"}    ![image](support/p6.png){width="1in"}    ![image](support/p2.png){width="1in"}
+                   \(e\)                                    \(f\)                                    \(g\)                                    \(h\)
+  ---------------------------------------- ---------------------------------------- ---------------------------------------- ----------------------------------------
+:::
+::::
+
+
+---
+
+
+::: {#exr-SurfaceGraphForAFunctionOfTwoVaraibles}
+A computer chip
+has been disconnected from electricity and sitting in cold storage for
+quite some time. The chip is connected to power, and a few moments later
+the temperature (in Celsius) at various points $(x,y)$ on the chip is
+measured. From these measurements, statistics is used to create a
+temperature function $z=f(x,y)$ to model the temperature at any point on
+the chip. Suppose that this chip's temperature function is given by the
+equation $z=f(x,y)=9-x^2-y^2$. (This could just as easily have been the
+elevation of a rover at a point $(x,y)$ on a hill.) We'll be creating a
+3D model of this function in this problem, so you'll want to place all
+your graphs on the same $x,y,z$ axes. The points in the plane with
+temperature $f(x,y)=0$ satisfy $0=9-x^2-y^2$, or equivalently
+$x^2+y^2=9$. These points lie on a circle of radius 3, so we'll draw
+that circle in the $xy$ plane (the start of our contour plot) and also
+in 3D by plotting a circle of radius 3 at height $z=0$ (the start of our
+surface plot). These two plots are shown to the right.
+
+
+::: {.column-margin}
+
+![Contour Plot](support/ContourToSurface.png)
+
+![Surface Plot](support/ContourToSurface2.png)
+
+You can use Mathematica to check if you are correct. Download [ContourSurfaceGradient.nb.](https://www.dropbox.com/s/6hde17k64xd4h18/ContourSurfaceGradient.nb?dl=1)
+
+:::
+
+
+1.  What is the temperature at $(0,0)$, $(1,2)$, and $(-4,3)$?
+
+2.  Which points in the plane have temperature $z=5$? Add this contour
+    (level curve) to your 2D contour plot. Then at height $z=5$, add the
+    same curve to the surface plot.
+
+3.  Repeat the above for $z=8$, $z=9$, and $z=1$. What's wrong with
+    letting $z=10$?
+
+4.  Describe the 3D surface that you created with your plot. Add any
+    extra features to your 3D surface plot to convey the 3D image you
+    constructed.
+:::
+
+
+---
+
+
+In the previous problem we started by constructing a contour plot. We
+picked a value for the output and then constructed the curve in the
+plane that gave all the points with this height. We call such a curve a
+level curve.
+
+::: {#def-}
+The level curve of a function $f(x,y)$, corresponding to the constant
+$c$, is the set of points in the $xy$-plane such that $f(x,y)=c$, the
+output is constant. Level curves provide a cross section of the surface
+plot with the plane $z=c$. Many names are given to level curves, such as
+contours, isotherms (constant temperature), isobars (constant pressure),
+and more. The key idea is that the output of the function should stay at
+the same level (be constant, same, iso, equal, etc.).
+:::
+
+
+---
+
+
+::: {#exr-}
+Consider the function $z=f(x,y)=x^2-4$.
+
+1.  Construct a contour plot by graphing several level curves. If you
+    end up with several lines parallel to an axes, you are doing this
+    correctly.
+
+2.  We now construct the 3D surface plot. Let $y=0$ and then graph the
+    curve $z=x^2-4$ on a 3D axes. Now let $y=1$ and add to your plot the
+    resulting curve. Then let $y$ equal some other constant, and add to
+    your plot the graph of the resulting object. If you find yourself
+    drawing the same object, just shifted left or right along the
+    $y$-axis, then you are doing this correctly.
+
+3.  Now let $x=0$ and add to your graph the curve $z=-4$ (it should be a
+    line in the $yz$-plane). Then let $x=2$ and plot the corresponding
+    curve. Repeat this for several values of $x$ until you have made a
+    3D surface plot that you are happy with.
+
+
+::: {.column-margin}
+
+You can use Mathematica to check if you are correct. Download [ContourSurfaceGradient.nb.](https://www.dropbox.com/s/6hde17k64xd4h18/ContourSurfaceGradient.nb?dl=1)
+
+:::
+
+
+:::
+
+
+---
+
+
+The elevation encountered by a rover is given by one function
+$z=f(x,y)$. The path the rover follows is given by a parameterization
+$\vec r(t)=(x(t),y(t))$. As the rover moves around, the height changes.
+The function $f$ tells us the height based on position, while the other
+function $\vec r$ tells us position based on time. Using function
+composition, we can combine these two functions to get a new function
+$f(\vec r(t))$ that gives us the height based on time. These functions
+are like a chain of events. Changing $t$ causes position $(x,y)$ to
+change, which in turn causes the height $z$ to change. The chain rule
+helps us see how to compute the derivative of a function that is
+composed of several smaller pieces. We'll see below that the chain rule,
+when written in differential form, is just direct substitution.
+
+
+---
+
+
+::: {#exr-horseTrackChainRuleIntroduction}
+A rover moves on a hill
+where elevation is given by $z=f(x,y)=9-x^2-y^2$. The rover's path is
+parametrized by $\vec r(t)=(2\cos t, 3\sin t)$.
+
+1. [At time  $t=0$, what is the rover's
+    position $\vec r(0)$, and what is the elevation $f(\vec r(0))$ at
+    that position? Then find the positions and elevations at $t=\pi/2$,
+    $t=\pi$, and $t=3\pi/2$ as well.]{#item1}
+
+2.  In the plane, draw the rover's path for $t\in [0,2\pi]$. [Then, on
+    the same 2D graph, include a contour plot of the elevation function
+    $f$. Include the level curves that pass through the points in
+    part [\ 1 \ ](#item1).
+    Along each level curve drawn, state the elevation of the curve.]{#item2}
+
+
+::: {.column-margin}
+
+If you end up with an ellipse and several concentric circles, then you’ve done this right.
+
+:::
+
+
+3.  As the rover follows its elliptical path, the elevation is rising
+    and falling. At which $t$ does the elevation reach a maximum? A
+    minimum? Explain, using your graph.
+
+4. As the rover moves past the point at
+    $t=\pi/4$, is the elevation increasing or decreasing? In other
+    words, is $\dfrac{df}{dt}$ positive or negative? Use your graph to
+    explain. [\ 2\ ](#item2)
+:::
+
+
+---
+
+
+Notice above that we wanted $\frac{df}{dt}$, the rate of change of
+elevation with respect to time, even though the function $f(x,y)$ does
+not explicitly have $t$ as an input. The proper notation would be
+$\frac{d(f\circ r)}{dt}$, but this is so cumbersome that it's generally
+avoided.
+
+
+---
+
+
+::: {#exr-}
+Consider again $f(x,y)=9-x^2-y^2$ and $\vec r(t)=(2\cos t, 3\sin t)$,
+which means $x=2\cos t$ and $y=3\sin t$.
+
+1.  At the point $\vec r(t)$, we'd like a formula for the elevation
+    $f(\vec r(t))$. What is the elevation of the rover at any time $t$?
+    \[In $f(x,y)$, replace $x$ and $y$ with what they are in terms of
+    $t$.\]
+
+2.  Compute $df/dt$ (the derivative as you did in first-semester
+    calculus).
+
+3.  Construct a graph of $z=f(\vec r(t))$ (so $t$ on the horizontal
+    axis, and $z$ on the vertical axis). From your graph, at what time
+    values do the maxima and minima occur?
+
+4.  Compute $\frac{df}{dt}$ at $t=\pi/4$?
+:::
+
+
+---
+
+
+Let's repeat the above, but first compute differentials before
+substitution.
+
+
+---
+
+
+::: {#exr-}
+Let $f(x,y)=9-x^2-y^2$ and $(x,y)=\vec r(t)=(2\cos t, 3\sin t)$.
+
+1.  Compute the differential $df$ in terms of $x$, $y$, $dx$, and $dy$.
+
+2.  Compute $dx$ and $dy$ in terms of $t$ and $dt$.
+
+3.  Use substitution to write $df$ in terms of $t$ and $dt$. Then divide
+    by $dt$ to obtain $\frac{df}{dt}$. Did you get the same answer as
+    the previous problem?
+
+4.  Use your work above to state both $\vec\nabla f(x,y)$ and
+    $\frac{d\vec r}{dt}$. How could you combine these two vectors to get
+    $\frac{df}{dt}$?
+:::
+
+
+---
+
+
+::: {#exr-}
+Suppose that $f(x,y)$ represents an arbitrary differentiable function
+and $\vec r(t)=(x,y)$ is a parametrization of a differentiable curve.
+Explain why
+$$
+\frac{df}{dt} = f_x\frac{dx}{dt}+f_y\frac{dy}{dt}\quad \text{and}\quad \frac{df}{dt} = \vec \nabla f\cdot \frac{d\vec r}{dt}.
+$$
+Then obtain similar formulas for functions of the form $f(x,y,z)$ and
+curves parametrized by $\vec r(t) = (x,y,z)$.
+:::
+
+
+---
+
+
+::: {#exr-}
+Suppose a rover moves along the level curve of a function $f(x,y)$
+following the path $\vec r(t)=(x,y)$. An example of such a scenario is
+shown to the right. Label the dots $A$ and $B$ (it doesn't matter which
+you label $A$ or $B$). Our goal is to prove that the gradient of $f$ is
+normal to level curves.
+
+
+::: {.column-margin}
+
+A rover moves along the solid level curve below, stopping at the two places marked by a dot.
+
+![](support/NormalLevelCurves.png)
+
+:::
+
+
+1.  At each dot in the picture on the right, draw a vector that
+    represents a possible option for
+    $\displaystyle\frac{d\vec r}{dt} = \left(\frac{dx}{dt},\frac{dy}{dt}\right)$.
+
+2.  Suppose $\vec r(0)=A$ and $\vec r(1)=B$. If we know that
+    $f(\vec r(0)) = 7$, then what is $f(\vec r(1))$? Explain.
+
+3.  As the rover moves along $\vec r(t)$, how much does $f$ change? Use
+    this to give a value for $\displaystyle\frac{df}{dt}$?
+
+4.  Explain why $\vec \nabla f$ and $\displaystyle\frac{d\vec r}{dt}$ are
+    orthogonal at any point along the level curve. (Hint: Look at the
+    result of the previous problem, namely that
+    $\frac{df}{dt} = \vec \nabla f\cdot \frac{d\vec r}{dt}$, together
+    with the definition of orthogonal.)
+
+5.  Draw a vector that points in the same direction as $\vec \nabla f$,
+    and use your work above to explain why the gradient of $f$ must be
+    normal to the level curve.
+:::
+
+
+---
+
+
+We've obtained two important facts, namely
+
+- the chain rule which states
+  $\displaystyle\frac{df}{dt} = f_x\frac{dx}{dt}+f_y\frac{dy}{dt}= \vec \nabla f\cdot \frac{d\vec r}{dt}$,
+  and
+
+- gradients are normal to level curves.
+
+Let's use all our knowledge up to now to draw gradients on a given
+contour plot, and vice versa to construct a contour plot from a given
+gradient field plot.
+
+
+---
+
+
+:::: {#exr-}
+Consider the contour plots below. Print this page.
+
+::: center
+![image](support/ContoursAddGradient.png){width="2.1in"}
+![image](support/ContoursAddGradient2.png){width="2.1in"}
+:::
+
+1.  On both plots, add lots of vectors to the plot, illustrating the
+    direction in which the gradient points (it's fine to keep all the
+    vectors quite short so they don't overlap).
+
+2.  In each plot, label a spot using the letter $A$ where the gradient
+    will be quite long, and a spot $B$ where the gradient will be quite
+    short.
+
+3.  In each plot, locate all the points where the gradient is zero.
+    Explain.
+
+4.  Where are the local maximums and local minimums? Explain.
+::::
+
+
+---
+
+
+:::: {#exr-}
+The gradient field of a function $f(x,y)$ is shown below on the left.
+Note that this plot shows the relative sizes of the gradients. Since the
+directions attached to the smaller vectors can be difficult to see, The
+plot on the right shows just the directions (all vectors have the same
+size). This second plot we call a direction field plot. Print this page.
+
+::: center
+![image](support/GradientToContour.png){width="2.1in"}
+![image](support/GradientToContour2.png){width="2.1in"}
+:::
+
+1.  Mark two points on the plot where the gradient is zero.
+
+2.  For each point you marked, classify it as either a local maximum, a
+    local minimum, or neither. Explain.
+
+3.  Now add a few level curves of $f(x,y)$ to the map above. When you're
+    done, you'll have constructed a contour plot of $f$ from the
+    gradient field.
+::::
+
+
+---
+
+
+::: {#def-}
+**Critical Point**
+Our work above showed the following must hold for differentiable
+functions:
+
+
+::: {.column-margin}
+
+The function $f (x, y) = x_{2} − y_{2}$ has a saddle point at $(x, y) = (0, 0)$.
+
+![](support/saddle.png)
+
+Letting $y = 0$ produces $z = x_{2}$, and letting $x = 0$ produces $z = −y_{2}$ . Both are parabolas, but $(x, y) = (0, 0)$ is the location of a minimum for the first, but maximum for the second.
+
+:::
+
+
+- A local maximum or local minimum must occur at a critical point.
+
+- Near a local maximum, gradient vectors point towards the critical
+  point.
+
+- Near a local minimum, gradient vectors point away from the critical
+  point.
+
+- Some critical points are neither a local maximum nor local minimum.
+
+A saddle point $(x,y)$ is a critical point that corresponds to a maximum
+in one direction, but a minimum in another direction. The surface plot
+to the right provides an example of a saddle point.
+
+We now introduce a way to determine, without having to construct a
+gradient field plot, whether or not a critical point corresponds to a
+local maximum, local minimum, or saddle point. At every critical point
+there are two numbers, called eigenvalues, that answer this question for
+us. We'll learn how to compute these eigenvalues very soon, and they'll
+start appearing in your upper division courses. First, let's tackle a
+problem that helps us see how these numbers are useful.
+
+:::
+
+
+---
+
+
+:::: {#exr-}
+Below are several gradient field plots. Each plot is centered at a
+critical point of a function. The viewing window has been zoomed in to
+analyze the gradient near the critical point. Below each plot are two
+numbers, the eigenvalues, that correspond to the critical point.
+
+| | | |
+|:----:|:----:|:----:|:----:|
+| ![image](support/vfpp1.png){width="2.5in"}|![image](support/vfpp2.png){width="2.5in"}|![image](support/vfnn1.png){width="2.5in"}|![image](support/vfnn2.png){width="2.5in"}|
+|Eigenvalues: $4$, $2$|Eigenvalues: $2$, $1$|Eigenvalues: $-3$, $-1$|Eigenvalues: $-4$, $-3$|
+| ![image](support/vfpn1.png){width="2.5in"}|![image](support/vfpn2.png){width="2.5in"}|![image](support/vfpn3.png){width="2.5in"}|![image](support/vfcc1.png){width="2.5in"}|
+|Eigenvalues: $5$, $-4$|Eigenvalues: $2$, $-1$|Eigenvalues: $3$, $-2$|Eigenvalues: $-1\pm i$|
+| ![image](support/vfcc2.png){width="2.5in"}|![image](support/vfzp.png){width="2.5in"}|![image](support/vfzn.png){width="2.5in"}|![image](support/vfii.png){width="2.5in"}
+|Eigenvalues: $2\pm 3i$|Eigenvalues: $1$, $0$|Eigenvalues: $-2$, $0$|Eigenvalues: $0\pm i$|
+
+
+
+Analyze the vector fields above and look for patterns between the
+behavior of the field and the eigenvalues. Look for ways you can use the
+eigenvalues to help you determine if the critical points corresponds to
+a maximum, minimum, or saddle point. List any and all patterns you see.
+Make as many conjectures as you can. Write these conjectures down, using
+complete sentences.
+
+If you need some questions to help get you started, here are some things
+you might consider. You do not need to answer all of these questions.
+Your goal is to make lots of conjectures, as many as you can. The
+questions below all have a definite answer. There are more questions
+that could be asked. We've only touched the tip of an iceberg when it
+comes to eigenvalues.
+
+- If the vectors all point towards the center, what can I tell about the
+  eigenvalues? What if instead the vectors all point away from the
+  center?
+
+- What does a positive eigenvalue mean? What does a negative eigenvalue
+  mean? What does a zero eigenvalue mean? What does a complex eigenvalue
+  mean?
+
+- What happens if one eigenvalue is positive, and the other is negative?
+  What if they are both positive? What if they are both negative?
+
+- If I want to find maxes, what do I look for? How do I find mins? How
+  do I find saddle points?
+
+- If a vector field involves rotation of some kind, what does that mean
+  about the eigenvalues?
+
+- Are there situations where it might be impossible, from the gradient
+  field picture alone, to determine if the center point (the critical
+  point) corresponds to a maximum, minimum, or saddle? Are the
+  eigenvalues enough?
+::::
+
+
+---
+
+
+Many of the previous problems focused on finding maximum and minimum
+values in an entire region. The solution technique changes, however,
+when we restrict ourselves to a specific path, called a constraint. The
+next few problems examine how we optimize (find maxes and mins) of a
+function (elevation, profit, force, density, etc.) subject to a
+constraint (path followed, budget, limited resources, limited space,
+etc.). If you are economics student, this topic may be the key reason
+why you were asked to take multivariate calculus. In the business world,
+we often want to optimize something (profit, revenue, cost, utility,
+etc.) subject to some constraint (a limited budget, a demand curve,
+warehouse space, employee hours, etc.). An aerospace engineer will build
+the best wing that can withstand given forces. Everywhere in the
+engineering world, we often seek to create the "best" thing possible,
+subject to some outside constraints. Lagrange discovered an extremely
+useful method for answering this question. Today we call his method
+"Lagrange Multipliers."
+
+Rather than introduce Cobb-Douglass production functions (from
+economics) or sheer-stress calculations (from engineering), we'll work
+with simple examples that illustrate the key points. We'll look for the
+extreme elevations (optimize elevation) of a Mars rover moving along a
+specific path (the constraint).
+
+
+---
+
+
+:::: {#exr-}
+Print this page. Suppose a rover travels around the circle
+$g(x,y)=x^2+y^2=1$. The elevation of the surrounding terrain is
+$f(x,y) = x^2+y+4$. The plot below shows the rover's path (the
+constraint $g(x,y)=1$), placed on the same grid as a contour plot of the
+elevation (the function $f(x,y)$ we wish to optimize).
+
+::: center
+![](support/LagrangeMultiplierIntro.pdf){width=100%}
+:::
+
+Each level curve above represents a difference in elevation of 0.25 m.
+Our goal is to find the maximum and minimum elevation reached by the
+rover as it travels around the circle. We will optimize $f(x,y)$ subject
+to the constraint $g(x,y)=1$.
+
+
+::: {.column-margin}
+
+Lagrange Multiplier problems will appear as “Optimize $f (x, y)$ subject to the constraint $g(x, y) = c$ for some constant $c$.
+
+:::
+
+
+1.  Label each level curve with its elevation. Print this page if you
+    have not.
+
+2.  At which $(x,y)$ point does the rover encounter the minimum
+    elevation? What is the minimum elevation?
+
+3.  Suppose the rover is currently at the point $(0,1)$ on its circular
+    path. As the rover moves left, will the elevation rise or fall? What
+    if the rover moves right? Is $(0,1)$ the location of a local maximum
+    or local minimum?
+
+4.  On your graph, place a dot(s) where the rover reaches a maximum
+    elevation. What is the maximum elevation? Explain.
+
+5.  Rather than visually inspecting level curves, let's examine the
+    gradients $\vec \nabla f$ and $\vec \nabla g$ to see how these
+    gradients compare at maximums and minimums. On the graph above, draw
+    $\vec \nabla f$ at lots of places on your contour plot. At lots of
+    points on the circle, with a different color, draw $\vec \nabla g$.
+    Make sure you draw both gradients at all the points corresponding to
+    local maxes and mins. Make a conjecture about the relationship
+    between $\vec \nabla f$ and $\vec \nabla g$ at the local maximums
+    and local minimums?
+::::
+
+
+---
+
+
+::: {#thm-}
+
+**(Lagrange Multipliers)**
+
+Suppose $f$ and $g$ are continuously differentiable functions. Suppose
+that we want to find the maximum and minimum values of $f(x,y)$ subject
+to the constraint $g(x,y)=c$ (where $c$ is some constant). If a local
+maximum or minimum occurs, it must occur at a spot where the gradient of
+$f$ and the gradient of $g$ point in the same, or opposite, directions.
+This means the gradient of $g$ must be a multiple of the gradient of
+$f$. To find the $(x,y)$ locations of the maximum and minimum values (if
+they exist), we solve the system of equations that result from
+$$
+\vec \nabla f = \lambda \vec \nabla g,\quad \text{and}\quad g(x,y)=c
+$$
+where $\lambda$ is the proportionality constant. The locations of
+maximum and minimum values of $f$ will be among the solutions of this
+system of equations.
+:::
+
+Let's redo the previous problem, this time using gradients and the
+system
+$$
+\vec \nabla f = \lambda \vec \nabla g,\quad \text{and}\quad g(x,y)=c.
+$$
+
+
+---
+
+
+::: {#exr-}
+A rover travels around the circle $x^2+y^2=1$ where the elevation of the
+region nearby is given by $z = x^2+y+4$. Our goal is to find the maximum
+and minimum elevations reached by the rover on its circular path.
+
+1.  What function $f(x,y)$ do we wish to optimize? What is the
+    constraint $g(x,y)=c$ (state both $g(x,y)$ and the constant $c$)?
+
+
+::: {.column-margin}
+
+The most common error on this problem is to divide both sides of $2x = \lambda 2x$ by $x$ (which could be zero). If you did this, you’ll only get 2 ordered pairs. Instead, subtract all variables to one side, and then factor out an $x$. NEVER DIVIDE BY ZERO or something that could be zero.
+
+---
+
+Use the following Mathematica notebook to check your work: [LagrangeMultipliers.nb.](https://www.dropbox.com/s/frflpfkgf02xnpj/LagrangeMultipliers.nb?dl=1)
+
+:::
+
+
+2.  Compute $\vec \nabla f$ and $\vec \nabla g$. Explain why the system
+    of equations $\vec \nabla f = \lambda \vec \nabla g$ and $g(x,y)=c$
+    is equivalent to the system of equations
+    $$
+    2x = \lambda 2x,\quad 1=\lambda 2y,\quad x^2+y^2=1.
+    $$
+
+3.  Solve the system of equations above to obtain 4 ordered pairs
+    $(x,y)$.
+
+4.  At each ordered pair, find the elevation. What is the maximum
+    elevation obtained, and where does it occur? What is the minimum
+    elevation obtained, and where does it occur?
+
+:::
+
+
+---
+
+
+The above example used a function of the form
+$f:\mathbb{R}^2\to \mathbb{R}$, where the domain consisted of points in
+the plane $\mathbb{R}^2$. The exact same process can be used on
+functions of the form $f:\mathbb{R}^n\to \mathbb{R}$, where the domain
+can consist of several variables (such as space $(x,y,z)$, time $t$,
+pressure $p$, density $\delta$, velocity, acceleration, cost, etc.).
+Once the number of variables gets too large, visualizing the solution
+becomes more difficult. The next two problems focus on visualizing the
+level surfaces of a function of the form $f:\mathbb{R}^3\to \mathbb{R}$.
+
+::: {#def-}
+Given a function $f(x,y,z)$, the level surface of $f$ corresponding to a
+constant $c$ is the set of points $(x,y,z)$ in space $\mathbb{R}^3$ such
+that $f(x,y,z)=c$. This is the collection of inputs $(x,y,z)$ that
+return the same, or level, output.
+:::
+
+
+---
+
+
+::: {#exr-}
+Suppose that an explosion occurs at the origin $(0,0,0)$. Heat from the
+explosion starts to radiate outwards. Suppose that a few moments after
+the explosion, the temperature at any point in space is given by
+$w=T(x,y,z)=100-x^2-y^2-z^2.$
+
+
+::: {.column-margin}
+
+Use the Mathematica notebook below to check your work: [ContourSurfaceGradient.nb.](https://www.dropbox.com/s/6hde17k64xd4h18/ContourSurfaceGradient.nb?dl=1)
+
+:::
+
+
+1.  Which points in space have a temperature of 99? To answer this,
+    replace $T(x,y,z)$ by $99$ to get $99=100-x^2-y^2-z^2$. Use algebra
+    to simplify this to $x^2+y^2+z^2=1$. Draw this object.
+
+2.  Which points in space have a temperature of 96? of 84? Draw the
+    surfaces.
+
+
+::: {.column-margin}
+
+![](support/GradientField3D.png)
+
+Above is a picture of the 3D gradient field of $f(x,y,z)$. All the vectors point towards the origin.
+
+:::
+
+
+
+3.  What is the temperature at $(3,0,-4)$? Draw the set of points that
+    have this same temperature.
+
+4.  The 4 surfaces you drew above are called level surfaces. If you walk
+    along a level surface, what happens to your temperature?
+
+5.  To the right is a picture of the gradient field $\vec \nabla f$.
+    From the gradient field plot alone, explain what happens to the
+    temperature as you move away from origin.
+:::
+
+
+---
+
+
+::: {#exr-}
+Consider the function $w=f(x,y,z)=x^2+z^2$. This function has an input
+$y$, but notice that changing the input $y$ does not change the output
+of the function.
+
+1.  Draw a graph of the level surface $w=4$. \[When $y=0$ you can draw
+    one curve. When $y=1$, you draw the same curve. When $y=2$, again
+    you draw the same curve. This kind of graph we call a cylinder, and
+    is important in manufacturing where you extrude an object through a
+    hole.\]
+
+2.  Graph the surface $9=x^2+z^2$ (so the level surface $w=9$).
+
+3.  Graph the surface $16=x^2+z^2$.
+
+4.  Use the Mathematica notebook
+    [ContourSurfaceGradient.nb](https://www.dropbox.com/s/6hde17k64xd4h18/ContourSurfaceGradient.nb?dl=1)
+    to construct a plot of the 3D gradient field of $f$. Add to that
+    plot the level surfaces you drew above. What relationships hold
+    between the gradient vectors and the level surfaces?
+:::
+
+
+---
+
+
+For Lagrange multipliers, the fact that the level curves of $f$ and $g$
+meet tangentially at maximums and minimums was crucial. Because
+gradients are normal to level curves, we located maxes and mins by
+comparing the two gradients. In higher dimensions, we need level
+surfaces to meet tangentially, which means we need to compare tangent
+planes.
+
+The next few problems focus on using differentials and the gradient to
+obtain equations of tangent lines and tangent planes to curves and
+surfaces. Let's first review how differential notation gives an equation
+of the tangent line to $y=f(x)$ at a point $x=c$, and then generalize.
+
+
+---
+
+
+::: example
+
+**Example 4.7: Tangent Lines.**
+
+Consider the function $y=f(x)=x^2$.
+
+1.  The derivative is $f'(x) = 2x$. When $x=3$ this means the derivative
+    is $f'(3)=6$ and the output $y$ is $y=f(3)=9$.
+
+2.  The tangent line passes through the point $P=(3,9)$. Let $Q=(x,y)$
+    be any other point on the tangent line. The vector from $P$ to $Q$
+    gives us differentials as
+    $$
+    (dx,dy)  = \vec{PQ} = \underbrace{(x,y)}_{\vec Q}-\underbrace{(3,9)}_{\vec P} = (\underbrace{x-3}_{dx},\underbrace{y-9}_{dy}).
+    $$
+    This vector tells us that on our tangent line, for a change in $x$
+    of $dx=x-3$, we know the change in $y$ is $dy=y-9$.
+
+3.  Differential notation states that a change in the output $dy$ equals
+    the derivative times a change in the input $dx$. In symbols, we have
+    the equation $dy=f'(3)dx$. We then replace $dx$, $dy$, and $f'(3)$
+    with what we know they equal from the parts above to obtain the
+    tangent line's equation
+    $$
+    \underbrace{y-9}_{dy}=\underbrace{6}_{f'(3)}\underbrace{(x-3)}_{dx}.
+    $$
+
+
+::: {.column-margin}
+
+![](support/slope.png)
+
+:::
+
+
+:::
+
+
+---
+
+
+In first semester calculus, differential notation is $dy=f' dx$. At
+$x=c$, the line passes through the point $P=(c,f(c))$. If $Q=(x,y)$ is
+any other point on the line, then the vector $\vec {PQ} = (x-c,y-f(c))$
+tells us that when $dx=x-c$ we have $dy=y-f(c)$. Substitution give us an
+equation for the tangent line tangent line as
+$$
+\underbrace{y-f(c)}_{dy}={f'(c)}\underbrace{(x-c)}_{dx}.
+$$ 
+This equation tells us that a change in the output ($y-f(c)$) equals the
+derivative times a change in the input ($x-c$). We now repeat this for
+the next problem, where the output is $z$ and input is $(x,y)$, where
+differential notation gives
+$$
+dz = \vec \nabla f\cdot (dx,dy) = \frac{\partial f}{\partial x}dx+\frac{\partial f}{\partial y}dy.
+$$
+
+
+---
+
+
+::: {#exr-tangentPlane}
+Consider the function $z=f(x,y)=9-x^2-y^2$. If you haven't yet, read the example
+above. We'll be finding an equation of the tangent plane to $f$ at
+$(x,y)=(2,1)$
+
+
+::: {.column-margin}
+
+Here is the surface with the tangent plane at $(2,1,f(1,2))$.
+
+![](support/TangentPlane0.png)
+
+---
+
+Here is the contour plot with the tangent line at $(2,1)$
+
+![](support/TangentLine0.png)
+
+
+:::
+
+
+1.  Compute the partial derivatives $f_x$ and $f_y$, and the
+    differential $dz$. At the point $(x,y) = (2,1)$, evaluate the
+    partial derivatives and the function $z=f(x,y)$.
+
+2.  One point on the tangent plane to the surface at $(2,1)$ is the
+    point $P=(2,1,f(2,1))$. Let $Q=(x,y,z)$ be another point on this
+    plane. Use the vector $\vec{PQ}$ obtain $dz$ when $dx = x-2$ and
+    $dy = y-1$.
+
+3.  We'd like an equation of the tangent plane to $f(x,y)$ when $x=2$
+    and $y=1$. Differential notation tells us that
+    $$
+    \underbrace{z-?}_{dz}=(-4)\underbrace{(x-?)}_{dx}+(?)\underbrace{(y-?)}_{dy}
+    $$
+    Fill in the blanks to get an equation of the tangent plane.
+
+4.  The level curve of $f$ that passes through $(2,1)$ has no change in
+    height, so $dz=0$. Use this fact to give an equation of the tangent
+    line to this level curve at $(2,1)$.
+:::
+
+
+---
+
+
+
+::: {#exr-}
+Let $z=f(x,y)=x^2+4xy+y^2$. At the point $P=(x,y)=(3,-1)$, we'll give an
+equation of the tangent plane to the surface and an equation of the
+tangent line to the level curve of $f$ that passes through this point.
+
+
+1.  Give an equation of the tangent plane at $P=(x,y)=(3,-1)$. \[Hint:
+    Find $f_x$, $f_y$, $dx$, $dy$, and then $dz$, all at $(x,y)=(3,-1)$.
+    Then substitute, as done in the previous problem.\]
+
+2.  The level curve of $f$ that passes through $P$ is a curve in the
+    plane. Give an equation of the tangent line to this curve at $P$.
+    \[Hint: Since we're on a level curve, what does $dz$ equal? The
+    equation is almost identical to the previous part, with one minor
+    change based on what $dz$ equals.\]
+
+The tangent plane and tangent line you just found are shown below.
+
+::: center
+![image](support/TangentPlane.png){height="2in"}
+![image](support/TangentLine.png){height="2in"}
+:::
+
+
+::: {.column-margin}
+
+The surface $-4=-x^{2}+y^{2} +z^{2}$ and tangent to the plane at $(3,2,-1)$ are shown below.
+
+![](support/TangentPlane2.png)
+
+We call this surface a hyperboloid of two sheet.
+
+:::
+
+
+:::
+
+
+---
+
+
+::: {#exr-}
+Consider the function $f(x,y,z) = -x^2+y^2+z^2$, and the level surface
+which passes through the point $(3,2,-1)$. This level surface is shown
+to the right, along with the tangent plane to the surface through the
+point $(3,2,-1)$. Use the differential 
+$$
+df = f_xdx+f_ydy+f_zdz
+ \quad\text{or}\quad 
+df=\vec\nabla f(a,b,c)\cdot(dx,dy,dz)
+.
+$$
+to give an equation of the tangent plane to this surface at the
+point $(3,2,-1)$. \[Hint: Start by explaining why $df=0$. Then we have
+$dx=x-3$, $dy=y-?$, and $dz =?$. Don't forget to evaluate the partials
+at the correct point.\]
+:::
+
+
+---
+
+
+::: review*
+**Review**
+
+Joe wants to to find the tangent line to $y=x^3$ at $x=2$. He knows the
+derivative is $y=3x^2$, and when $x=2$ the curve passes through $8$. So
+he writes an equation of the tangent line as $y-8=3x^2(x-2)$. What's
+wrong? What part of the general formula $y-f(c) = f'(c) (x-c)$ did Joe
+forget? See [^1] for an answer.
+
+:::
+
+
+---
+
+
+We can summarize our work above with tangent lines and planes as
+follows:
+
+- The tangent plane to $f(x,y)$ at $(a,b,f(a,b))$ has equation
+  $$
+  z-f(a,b) = \frac{\partial f}{\partial x}(a,b) (x-a) +  \frac{\partial f}{\partial y}(a,b) (y-b)
+   \quad\text{or}\quad 
+   z-f(a,b)=\vec\nabla f(a,b)\cdot(x-a,y-b)
+   .
+   $$
+
+- The tangent line to the level curve of $f(x,y)$ at $(a,b)$ has
+  equation
+  $$
+  0 = \frac{\partial f}{\partial x}(a,b) (x-a) +  \frac{\partial f}{\partial y}(a,b) (y-b)\
+    \quad\text{or}\quad 
+   0=\vec\nabla f(a,b)\cdot(x-a,y-b)
+   .
+   $$
+
+- The tangent plane to the level surface of $f(x,y,z)$ at $(a,b,c)$ has
+  equation
+  $$
+  0 = \frac{\partial f}{\partial x}(a,b,c) (x-a) +  \frac{\partial f}{\partial y}(a,b,c) (y-b)+  \frac{\partial f}{\partial z}(a,b,c) (z-c)
+    \quad\text{or}\quad 
+   0=\vec\nabla f(a,b,c)\cdot(x-a,y-b,z-c)
+   .
+   $$
+
+Have you noticed since the semester started, when we compute a
+differential we are really just taking partial derivatives, multiplying
+them by scalars, and then summing the results. The tangent plane
+problems are exactly this as well, where we compute each of the partial
+derivatives, multiply them by a differential (such as $dx=x-3$), and
+then sum results. This process occurs so often, in so many different
+settings, that mathematicians gave it a name. We could keep saying,
+"Take the things you have, multiply each by a scalar, and then sum the
+result," or we could invent a word that says to do all this.
+
+::: {#def-linearCombination}
+Given $n$
+vectors $\vec v_1, \vec v_2,\cdots,\vec v_n$ and $n$ scalars
+$c_1, c_2, \cdots, c_n$ the linear combination of these vectors using
+these scalars is the sum
+$$
+\sum_{i=1}^n c_1 \vec v_i = c_1\vec v_1+c_2\vec v_2+\cdots+c_n\vec v_n.
+$$
+Matrix notation and products were invented to organize linear
+combinations into a visually appealing compact form. We place each
+vector in the column of a matrix, and then place the corresponding
+scalars into a single column vector after the matrix. The linear
+combination above, in matrix form, becomes the matrix product
+$$
+c_1\vec v_1+c_2\vec v_2+\cdots+c_n\vec v_n 
+ = \begin{bmatrix}
+ \begin{pmatrix}\\\vec v_1\\ \ \end{pmatrix}
+ &\begin{pmatrix}\\\vec v_2\\ \ \end{pmatrix}
+ &\cdots
+ &\begin{pmatrix}\\\vec v_n\\ \ \end{pmatrix}
+ \end{bmatrix}
+ \begin{pmatrix}c_1\\c_2\\\vdots\\c_n\end{pmatrix}.
+ $$
+
+------------------------------------------------------------------------
+:::
+
+The differential of a function is always a linear combination of the
+partial derivatives of the function (using the differentials of the
+input variables as the scalars). The table below shows the differential
+of several types of functions, written as a linear combination of the
+partials, and also written as a matrix product. 
+$$
+\begin{array}{l|l|l}
+ \text{Function}&\text{Linear Combination}&\text{Matrix Product}\\\hline
+ y=f(x)&dy = \left(\frac{df}{dx}\right)dx & dy = \begin{bmatrix}\frac{df}{dx}\end{bmatrix}\begin{pmatrix}dx\end{pmatrix}\\
+ \vec r(t)=(x,y)&d\vec r = \frac{d\vec r}{dt}dt = \begin{pmatrix}dx/dt\\dy/dt\end{pmatrix}dt &d\vec r = \begin{bmatrix}\frac{d\vec r}{dt}\end{bmatrix}\begin{pmatrix}dt\end{pmatrix} = \begin{bmatrix}dx/dt\\dy/dt\end{bmatrix} \begin{pmatrix}dt\end{pmatrix}\\
+ f(x,y)&df = f_xdx+f_ydy& df = \begin{bmatrix}f_x&f_y\end{bmatrix}\begin{pmatrix}dx\\dy\end{pmatrix}\\
+ f(x,y,z)&df = \frac{\partial f}{\partial x}dx+\frac{\partial f}{\partial y}dy+\frac{\partial f}{\partial z}dz & df = \begin{bmatrix}f_x&f_y&f_z\end{bmatrix}\begin{pmatrix}dx\\dy\\dz\end{pmatrix}\\
+ \begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}r\cos\theta\\r\sin\theta\end{pmatrix}
+ & \begin{pmatrix}dx\\dy\end{pmatrix} = \begin{pmatrix}\cos\theta \\\sin\theta \end{pmatrix}dr+\begin{pmatrix}-r\sin\theta\\r\cos\theta\end{pmatrix}d\theta
+ & \begin{pmatrix}dx\\dy\end{pmatrix} = \begin{bmatrix}\begin{pmatrix}\cos\theta \\\sin\theta \end{pmatrix}&\begin{pmatrix}-r\sin\theta\\r\cos\theta\end{pmatrix}\end{bmatrix}\begin{pmatrix}dr\\d\theta\end{pmatrix}
+\end{array}
+$$
+Notice that the partial derivatives are the columns of the
+first matrix, and the second matrix is just a column vector of
+differentials. The matrix of partials, we call the derivative, or total
+derivative, of the function.
+
+::: {#def-}
+The derivative (or total derivative) of a function is a matrix whose
+columns are the partial derivatives of the function. The partial
+derivatives we insert into the columns of the matrix in the same order
+in which the variables are listed for the function. Some examples
+follow.
+
+- For the function $f(x)$, the derivative is
+  $Df(x) =  \begin{bmatrix}f_x\end{bmatrix} =\begin{bmatrix}\frac{df}{dx}\end{bmatrix}$.
+
+- For the function $f(x,y)$, the derivative is
+  $Df(x,y) =  \begin{bmatrix}f_x&f_y\end{bmatrix}$.
+
+- For the function $f(r,s,t)$, the derivative is
+  $Df(r,s,t) =  \begin{bmatrix}f_r&f_s&f_t\end{bmatrix}$.
+
+- For the function $\vec r(u,v)$, the derivative is
+  $D\vec r(u,v) =  \begin{bmatrix}\vec r_u&\vec r_v\end{bmatrix}$.
+:::
+
+We've added some new definitions, so let's practice.
+
+
+---
+
+
+::: {#exr-}
+For each function below, (a) compute and label all relevant partial
+derivatives. Then (b) write the differential $df$ as a linear
+combination of the partial derivatives, and then (c) write $df$ as a
+matrix product. Finish by (d) stating the total derivative $Df$ of the
+function.
+
+1.  $f(x,y)=x^2y$ \[Clearly label all 4 things you were asked to find,
+    namely (a) all partials, (b) $df$ as a linear combination, (c) $df$
+    as a matrix product, and (d) the derivative $Df$.\]
+
+2.  $f(x,y)=x^2+2xy+3y^2$
+
+3.  $f(x,y,z)=3xz-x^2y$
+:::
+
+Your textbook has lots of examples to help you with partial derivatives.
+However, the textbook leaves out the actual derivative (putting the
+parts into a single matrix). The exercise below has 6 problems, with
+solutions, that you can use as extra practice for total derivatives.
+Complete the exercise below before moving on.
+
+
+---
+
+
+:::: exercise*
+**Exercise**
+For each function, compute the total derivative. See [^longnote] for answers.
+
+::: multicols
+2
+
+1.  $f(x,y) = 9-x^2+3y^2$
+
+2.  $\vec r(t) = (t,\cos t, \sin t)$
+
+3.  $f(x,y,z) = xy^2z^3$
+
+4.  $\vec r(u,v) = (u^2, v^2, u-v)$
+
+5.  $\vec F(x,y) = (-y+3x,x+4y)$
+
+6.  $\vec T(r,\theta,z) = (r\cos\theta, r\sin\theta,z)$.
+:::
+::::
+
+
+---
+
+
+The gradient of a function $f(x,y)$ is itself a function. When we
+compute the partial derivatives of the gradient, we obtain vectors
+instead of numbers. The next problem has you examine the differential,
+partials, and derivative of the gradient of a function. We'll soon see
+that the derivative of the gradient is precisely the key to classifying
+maximums and minimums of a function.
+
+
+---
+
+
+::: {#exr-}
+The function $f(x,y) = x^2+3xy+2y^2$ has the gradient
+$\vec \nabla f =  (2x+3y,3x+4y)$. This is the vector field
+$$
+\vec F = (2x+3y,3x+4y).
+$$
+
+1.  Find the differential $d\vec F$ and write it as the linear
+    combination
+    $$
+    d\vec F = \begin{pmatrix}?\\?\end{pmatrix}dx+\begin{pmatrix}?\\?\end{pmatrix}dy.
+    $$
+
+2.  Rewrite the above differential as a matrix product.
+
+3.  Clearly label the two partial derivatives
+    $\frac{\partial \vec F}{\partial x}$ and $\vec F_y$.
+
+4.  State the total derivative $D\vec F(x,y)$.
+
+
+::: {.column-margin}
+
+We also write the derivative of the gradient as $D^{2} f (x, y)$, or $D \overrightarrow{\nabla}f(x, y)$, and call the resulting matrix the Hessian of $f$. Some people use the notation $\overrightarrow{\nabla}^{2}f$ for the Hessian, though this notation also gets use for the Laplacian $\overrightarrow{ \nabla} \cdot \left( \overrightarrow{ \nabla}f \right)$, which is a very different quantity.
+
+:::
+
+
+5.  The function $f(x,y) = xy^2$ has gradient $\vec F = (y^2, 2xy)$.
+    Repeat the above to obtain the differential of $\vec F$ (as a linear
+    combination, and in matrix form), the partials of $\vec F$, and the
+    derivative $D\vec F(x,y)$.
+:::
+
+
+---
+
+
+In the previous problem we were computing partial derivatives of partial
+derivatives. Informally, we call these second partials, or second-order
+partial derivatives. Here is a formal definition of the notation.
+
+::: {#def-}
+**Second-Order Partial Derivatives**
+
+A second-order partial derivative of $f$ is a partial derivative of one
+of the partial derivatives of $f$. The second-order partial of $f$ with
+respect to $x$ and then $y$ is the quantity
+$\frac{\partial}{\partial y}\left[\frac{\partial f}{\partial x}\right]$,
+so we first compute the partial of $f$ with respect to $x$, and then
+compute the partial of the result with respect to $y$. Alternate
+notations exist, for example the same second-order partial above we can
+write as
+
+
+::: {.column-margin}
+
+Did you notice the swap in order between the fractional notation and the subscript notation? Remember $f_{xy}=\dfrac{\partial^{2}f}{\partial y \partial x}$
+
+:::
+
+
+$$
+\frac{\partial}{\partial y}\left[\frac{\partial f}{\partial x}\right]=\left(f_{x}\right)_y=f_{xy}=\displaystyle\frac{\partial}{\partial y}\frac{\partial}{\partial x}f = \frac{\partial}{\partial y}\frac{\partial f}{\partial x} = \frac{\partial^2 f}{\partial y \partial x}.
+$$
+The subscript notation $f_{xy}$ is easiest to write. Sometimes we'll use
+subscript notation to mean something other than a partial derivative
+(like the $x$ or $y$ component of a vector), at which point we use the
+fractional partial derivative notation to avoid confusion.
+:::
+
+
+---
+
+
+::: {#exr-}
+Consider $f(x,y,z) = xy^2z^3$ and $g(x,y)=x\cos(xy)$.
+
+1.  First compute $\vec \nabla f$. Then compute $f_{xy}$ and
+    $\frac{\partial^2 f}{\partial z\partial y}$. Explain how you got
+    these. End by computing the entire second derivative
+    $D\vec\nabla f(x,y,z)$ (it is a 3 by 3 matrix with all 9 second
+    partials placed inside).
+
+2.  Compute $g_x$ and then $g_{xy}$. Then compute $g_y$ followed by
+    $g_{yx}$.
+:::
+
+
+---
+
+
+::: {#exr-secondPartialsAgree}
+Complete the
+following:
+
+1.  Let $f(x,y)=3xy^3+e^{x}.$ Compute the four second partials
+    $$
+    \displaystyle \frac{\partial^2 f}{ \partial x^2},\quad \displaystyle\frac{\partial^2 f}{\partial y \partial x},\quad \displaystyle\frac{\partial^2 f}{\partial y^2}, \quad \text{ and }\displaystyle\frac{\partial^2 f}{\partial x \partial y}.
+    $$
+
+2.  For $f(x,y)=x^2\sin(y)+y^3$, compute both $f_{xy}$ and $f_{yx}$.
+
+3.  Make a conjecture about a relationship between $f_{xy}$ and
+    $f_{yx}$. Then use your conjecture to quickly compute $f_{xy}$ if
+    $$
+    f(x,y)=3xy^2+\tan^{2}(\cos(x)) (x^{49}+x)^{1000}.
+    $$
+:::
+
+
+---
+
+
+We're finally prepared to return to the topic of eigenvalues, which we
+found let us classify extreme values as the location of local maximums
+or local minimums.
+
+::: {#def-}
+Let $A$ be a square matrix, as
+$A=\begin{bmatrix} \begin{pmatrix}a\\b\end{pmatrix}& \begin{pmatrix}c\\d\end{pmatrix}\end{bmatrix} = \begin{bmatrix}a&c\\b&d\end{bmatrix}$.
+The eigenvalues $\lambda$ and eigenvectors $\vec x$ of $A$ are solutions
+$\lambda$ and $\vec x\neq \vec 0$ to the equation
+$A\vec c=\lambda \vec c$, effectively replacing the matrix product
+(linear combination) with scalar multiplication.
+:::
+
+The identity matrix $I$ is a square matrix with 1's on the diagonal and
+zeros everywhere else, so in 2D we have
+$I = \begin{pmatrix} 1&0\\0&1 \end{pmatrix}$. To find the eigenvalues,
+we rewrite $A\vec x = c\vec x$ in the form $A\vec x -c\vec x=\vec 0$ or
+$A\vec x -\lambda I \vec x=\vec 0$, which becomes
+$$
+(A-\lambda I) =\vec 0.
+$$
+
+We need to find the values $\lambda$ so that
+
+
+::: {.column-margin}
+
+The matrix $\begin{bmatrix} a-\lambda &c\\b&d-\lambda \end{bmatrix}$ contains the two vectors $(a-\lambda, b)$ and $(c,d)$. Where does the area of the parallelogram formed by these two vectors show up in the formula $(a − \lambda)(d − \lambda) − bc = 0$ ?
+
+:::
+
+
+$$
+\left(\begin{bmatrix} a&c\\b&d\end{bmatrix}-\lambda  \begin{bmatrix} 1&0\\0&1 \end{bmatrix} \right)\begin{pmatrix}x\\y\end{pmatrix} =\begin{pmatrix}0\\0\end{pmatrix}
+ \quad\text{or}\quad \begin{bmatrix} a-\lambda &c\\b&d-\lambda \end{bmatrix}\begin{pmatrix}x\\y\end{pmatrix} =\begin{pmatrix}0\\0\end{pmatrix}.
+$$
+A linear algebra course will show that $\lambda$ satisfies
+$$
+(a-\lambda)(d-\lambda)-bc=0,
+$$
+ and the proof of this fact is directly
+connected to the area of the parallelogram formed by the vectors
+$(a-\lambda, b)$ and $(c,d-\lambda)$.
+
+::: {#thm-}
+
+(The Second Derivative Test)
+
+Let $f(x,y)$ be a function so that all the second partial derivatives
+exist and are continuous. The second derivative of $f$, written $D^2f$
+and sometimes called the Hessian of $f$, is a square matrix. Suppose
+$P=(a,b)$ is a critical point of $f$, meaning
+$\vec\nabla f(a,b) = (0,0)$.
+
+
+::: {.column-margin}
+
+Because the second derivative is always symmetric (why is it?), in a linear algebra course we can prove that the eigenvalues of $D^2f$ must always be real numbers.
+
+Once you have the eigenvalues of the second derivatives, the following chart is a simple visual aid to help you remember the second derivative test.
+
+![](support/EigenValuesGraphic.png)
+
+:::
+
+
+- Suppose all the eigenvalues of $D^2f(a,b)$ are positive. Then at all
+  points $(x,y)$ sufficiently near $P$, the gradient
+  $\vec \nabla f(x,y)$ points away from $P$. The function has a local
+  minimum at $P$.
+
+- Suppose all the eigenvalues of $D^2f(a,b)$ are negative. Then at all
+  points $(x,y)$ sufficiently near $P$, the gradient
+  $\vec \nabla f(x,y)$ points inwards towards $P$. The function has a
+  local maximum at $P$.
+
+- Suppose the eigenvalues of $D^2f(a,b)$ differ in sign. Then at some
+  points $(x,y)$ near $P$, the gradient $\vec \nabla f(x,y)$ points
+  inwards towards $P$. However, at other points $(x,y)$ near $P$, the
+  gradient $\vec \nabla f(x,y)$ points away from $P$. The function has a
+  saddle point at $P$.
+
+- If the largest or smallest eigenvalue of $f$ equals 0, then the second
+  derivative tests yields no information.
+:::
+
+
+---
+
+
+::: {#example}
+**Example** Consider $f(x,y)=x^2-2x+xy+y^2$. The gradient is
+$\vec \nabla f(x,y)=(2x-2+y,x+2y)$. The critical points of $f$ occur
+where the gradient is zero. We need to solve the system $2x-2+y=0$ and
+$x+2y=0$, which is equivalent to solving $2x+y=2$ and $x+2y=0$. Double
+the second equation, and then subtract it from the first to obtain
+$0x-3y=2$, or $y=-2/3$. The second equation says that $x=-2y$, or that
+$x=4/3$. So the only critical point is $(4/3,-2/3)$.
+
+
+::: {.column-margin}
+
+In this example, the second derivative is constant, so the point $(4/3,-2/3)$ does not change the matrix. In general, the critical point will affect your matrix.
+
+:::
+
+
+The second derivatives is
+$D^2f = \begin{bmatrix}2&1 \\1&2\end{bmatrix}.$ The second derivative is
+constant, so $D^2 f(4/3,-2/3)$ is the same as $D^2f(x,y)$. To find the
+eigenvalues we solve 
+$$
+(2-\lambda)(2-\lambda)-(1)(1)=0.
+$$ Expanding the
+left hand side gives $4-4\lambda + \lambda^2 -1 = 0$. Simplifying and
+factoring gives us
+$\lambda^2-4\lambda +3 = (\lambda-3)(\lambda -1) = 0$. The eigenvalues
+are $\lambda = 1$ and $\lambda=3$. Since both numbers are positive, we
+know the gradient points outwards away from the critical point. The
+critical point $(4/3,-2/3)$ corresponds to a local minimum of the
+function. The local minimum is the output
+$f(4/3,-2/3) = (4/3)^2-2(4/3)+(4/3)(-2/3)+(-2/3)^2$.
+:::
+
+
+---
+
+
+::: {#exr-}
+Consider the function $f(x,y)=x^2+4xy+y^2$. If you have not yet read the
+example above, do so now.
+
+1.  Find the critical points of $f$ by finding when $Df(x,y)$ is the
+    zero matrix.
+
+2.  Find the eigenvalues of $D^2f$ at any critical points.
+
+3.  Label each critical point as a local maximum, local minimum, or
+    saddle point, and state the value of $f$ at the critical point.
+:::
+
+Let's now return to a Lagrange multiplier problem, where we have a
+constraint that limits the values over which we want to optimize the
+function.
+
+
+---
+
+
+::: {#exr-}
+Consider the curve $xy^2=54$ (draw it). The distance from each point on
+this curve to the origin is a function that must have a minimum value.
+Find a point $(a,b)$ on the curve that is closest to the origin.
+
+\[Hint: The distance from $(x,y)$ to the origin is $\sqrt{x^2+y^2}.$
+This distance is minimized when $f(x,y) = x^2+y^2$ is minimized. We'll
+use $f(x,y)=x^2+y^2$ as the function we wish to minimize. What's the
+constant $c$ and function $g$ so that our constraint is $g(x,y)=c$?
+Remember to solve the system $\vec \nabla f = \lambda \vec \nabla g$ and
+$g=c$, but realize that here the value $\lambda$ is not an eigenvalue.\]
+:::
+
+
+---
+
+
+The Lagrange multiplier process can all be automated with software. The
+key piece needing human intervention is the selection of the function
+$f$ and constraint $g=c$. The following problem has you practice
+selecting $f$, $g$, and $c$, and then using software to provide a quick
+solution to the problem.
+
+
+---
+
+
+::: {#exr-}
+For each scenario below, (1) identify the function $f(x,y)$ to be
+optimized along with the constant $c$ and function $g$ in the constraint
+$g(x,y)=c$, (2) write the system of equations that results from
+$\vec \nabla f = \lambda \vec \nabla g$ and $g(x,y)=c$, (3) give the
+solution to this system (use software), (4) determine which points
+correspond to maxes and which to mins, and (5) produce a relevant plot
+to verify your conclusions are accurate. Please use the Mathematica
+notebook
+[LagrangeMultipliers.nb](https://www.dropbox.com/s/frflpfkgf02xnpj/LagrangeMultipliers.nb?dl=1)
+to make this fast (look for the "All Code in One Block" section). To
+present in class, in addition to a list of the things mentioned above,
+be prepared to show us how you used Mathematica to perform the
+computations.
+
+1.  An rover travels along a circle of radius 5, centered at the origin.
+    The elevation of the surrounding hill is give by $z = 4x^2-4xy+y^2$.
+    What are the highest and lowest elevations reached by the rover.
+
+2.  Find the dimensions of the rectangle of largest possible area that
+    will fit inside of the ellipse $\frac{x^2}{9}+\frac{y^2}{25}=1$.
+    \[The constraint $g=c$ is sitting in the sentence, but the function
+    $f$ requires you to write a formula for area.\]
+
+3.  Find dimensions of the box of largest possible volume that lies
+    above the plane $z=0$ and below the paraboloid $z=9-x^2-y^2$. Note
+    that $V=lwh = (2x)(2y)z = 4xyz$ is the function we wish to optimize.
+    The Mathematica notebook has a section for functions of 3 variables.
+:::
+
+
+---
+
+
+We will finish the chapter by focusing on the second derivative test, so
+optimizing a function without a constraint.
+
+
+---
+
+
+::: {#exr-}
+Consider the function $f(x,y)=x^3-3x+y^2-4y$.
+
+1.  Find the critical points of $f$ by finding when $Df(x,y)$ is the
+    zero matrix.
+
+2.  Find the eigenvalues of $D^2f$ at any critical points. \[Hint: First
+    compute $D^2f$. Since there are two critical points, evaluate the
+    second derivative at each point to obtain 2 different matrices. Then
+    find the eigenvalues of each matrix.\]
+
+3.  Label each critical point as a local maximum, local minimum, or
+    saddle point, and state the value of $f$ at the critical point.
+:::
+
+
+---
+
+
+::: {#exr-}
+Consider the function $f(x,y) = 6x^2-2x^3+3y^2+6xy$. The function has
+two critical points $(0,0)$ and $(1,-1)$. At each of these points,
+evaluate the second derivative and then find the corresponding
+eigenvalues. Use these eigenvalues to classify each critical point as
+the location of a local maximum, local minimum, or saddle point.
+:::
+
+
+---
+
+
+The second derivative test process can also be automated with software.
+The key piece needing human intervention is (1) determining whether or
+not there is a constraint (if there is, then use Lagrange multipliers)
+and (2) the selection of the function $f$. The following problem has you
+use technology to rapidly answer several questions where the second
+derivative test is useful.
+
+
+---
+
+
+::: {#exr-}
+For each scenario below, (1) identify the function $f(x,y)$ to be
+optimized, (2) list all critical points, (3) state the second derivative
+at each critical point together with the corresponding eigenvalues, (4)
+determine if the function has a maximum, minimum, or saddle at each
+critical point, and (5) produce a relevant plot to verify your
+conclusions are accurate. Please use the Mathematica notebook
+[2ndDerTest.nb](https://www.dropbox.com/s/bscqi7db0nucgu9/2ndDerTest.nb?dl=1)
+to make this fast (look for the "All Code in One Block" section). To
+present in class, in addition to a list of the things mentioned above,
+be prepared to show us how you used Mathematica to perform the
+computations.
+
+1.  Let $f(x,y)=x^3 + 3xy +y^3$. Find all local extreme values of $f$.
+
+2.  Find the largest box in the first octant (all variables are
+    positive) that can fit under the paraboloid $z=9-x^2-y^2$. The
+    volume of such a box is given by $V=lwh = xyz = xy(9-x^2-y^2)$.
+    \[Hint: There are 9 critical points. Why can you ignore every single
+    one of the points except one?\]
+
+3.  Find three numbers whose sum is 9 and whose sum of squares is
+    minimized.
+:::
+
+
+---
+
+
+In this final optional problem, we'll derive the version of the second
+derivative test that is found in most multivariate calculus texts. The
+test given below only works for functions of the form
+$f:\mathbb{R}^2\to\mathbb{R}$. The eigenvalue test you have been
+practicing will work with a function of the form
+$f:\mathbb{R}^n\to\mathbb{R}$, for any natural number $n$.
+
+
+---
+
+
+::: problem*
+**Problem**
+Suppose that $f(x,y)$ has a critical point at $(a,b)$.
+
+1. We know that $D^2f(a,b) = \begin{bmatrix}f_{xx}&f_{xy}\\f_{yx}&f_{yy}\end{bmatrix}$, where all partials are evaluated at $(a,b)$. Prove that the eigenvalues of $D^2f(a,b)$ are given by
+    $$
+    \lambda = \frac{(f_{xx}+f_{yy})\pm \sqrt{(f_{xx}+f_{yy})^2 - 4(f_{xx}f_{yy}-f_{xy}^2)}}{2}.
+    $$
+
+
+::: {.column-margin}
+
+From the spectral theorem, we know that the eigenvalues will always be real numbers.
+
+:::
+
+
+2. Let $D=f_{xx}f_{yy}-f_{xy}^2$.
+
+ - If $D<0$, explain why the eigenvalues differ in sign.
+
+
+::: {.column-margin}
+
+Different signs $\Rightarrow$ saddle point
+
+:::
+
+
+   - If $D=0$, explain why zero is an eigenvalue.
+
+
+::: {.column-margin}
+
+$\lambda = 0$  $\Rightarrow$  test fails
+
+:::
+
+
+   - If $D>0$, explain why the eigenvalues must have the same sign.
+
+
+::: {.column-margin}
+
+Both positive $\Rightarrow$  minimum\\Both negative $\Rightarrow$  maximum
+
+:::
+
+
+   - If $D>0$, and $f_{xx}>0$, explain why $f$ has a local minimum at
+      $(a,b)$.
+
+   - If $D>0$, and $f_{xx}<0$, explain why $f$ has a local maximum at
+      $(a,b)$.
+
+
+::: {.column-margin}
+
+The sign of $f_{xx}$ determines the concavity of $f$ in the $x$ direction.
+
+:::
+
+
+3.  The only critical point of $f(x,y) = x^2+3xy+2y^2$ is at $(0,0)$.
+    Does this point correspond to a local maximum, local minimum, or
+    saddle point? Find $D$ from part 2 to answer the question.
+:::
+
+[^1]: Joe forgot to replace $x$ with $2$ in the derivative. The equation
+    should be $y-8=12(x-2)$. The notation $f'(c)$ is the part he forgot.
+    He used $f'(x)=3x^2$ instead of $f'(2)=12$.
+
+[^longnote]: The derivatives of each function are shown below.
+
+    1.  $Df(x,y) = \begin{bmatrix}-2x&6y\end{bmatrix}$
+
+    2.  $D\vec r(t) = \begin{bmatrix}1\\-\sin t\\\cos t\end{bmatrix}$
+
+    3.  $Df(x,y,z) = \begin{bmatrix}y^2z^3&2xyz^3&3xy^2z^2\end{bmatrix}$
+
+    4.  $D\vec r(u,v) = \begin{bmatrix}2u&0\\0&2v\\1&-1\end{bmatrix}$
+
+    5.  $D\vec F(x,y) = \begin{bmatrix}3&-1\\1&4\end{bmatrix}$
+
+    6.  $D\vec T(r,\theta,z) = \begin{bmatrix}\cos\theta&-r\sin\theta&0\\\sin\theta&r\cos\theta&0\\0&0&1\end{bmatrix}$.
+

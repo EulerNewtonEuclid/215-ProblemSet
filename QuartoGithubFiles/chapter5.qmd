@@ -1,0 +1,1616 @@
+---
+title: Integration
+---
+
+This unit covers the following learning objectives.
+
+1.  Set up and compute single, double, and triple integrals to obtain
+    lengths, areas, and volumes. Connect these to the differentials
+    $dx$, $ds$, $dA$, and $dV$.
+
+
+::: {.column-margin}
+
+Please use the Mathematica notebook [Integration.nb](https://www.dropbox.com/s/wd1mmy9q10hla8s/Integration.nb?dl=1) to help you visualize regions in 2D and 3D, as well as compute integrals throughout this chapter
+
+:::
+
+
+2.  Explain how to compute the mass of a wire, planar region, or solid
+    object, if the density is known. Connect this to the differential
+    $dm$.
+
+3.  Find the average value of a function over a region. Use this to
+    compute the center-of-mass and centroid of a wire, planar region, or
+    solid object.
+
+4.  Draw regions described by the bounds of an integral, and then use
+    this drawing to swap the order of integration.
+
+5.  Obtain the cross product and use it to find a vector orthogonal to
+    two given vectors, the area of a parallelogram, and the volume of a
+    parallelepiped.
+
+6.  Appropriately use polar coordinates $dA = |r| dr d\theta$,
+    cylindrical coordinates $dV = |r|drd\theta dz$, and spherical
+    coordinates $dV = |\rho^2\sin\phi|d\rho d\theta d\phi$.
+
+These are the objectives you will be tested on in mastery-based quizzes.
+
+## Problems
+
+In the previous chapter, we learned how to determine the slope of a hill along which our rover is moving. In this chapter, we will focus most of our efforts on answering the following question:
+
+> What's the largest slope the rover can encounter before it tips over?
+
+As the team in charge of moving the rover around, we need to make sure
+that the slope encountered never exceeds this number, and ideally stays
+quite far from it. The last chapter taught us that we can find the slope
+by computing the length of the gradient of the elevation function.
+
+The key to making sure the rover does not tip requires we know how to
+find the center-of-mass of the rover. This center-of-mass changes any
+time the rovers arms move, the rover picks up an object, the solar
+panels shift to capture more light, etc. In this chapter, we'll focus on
+looking at center-of-mass at one instant in time, rather than tracking
+it as time changes, to keep the problem simpler.
+
+The first problem connects the rover's center-of-mass to the maximum
+slope the rover can encounter. This maximum slope occurs precisely when
+the center-of-mass is directly above the point of the rover that is most
+downhill.
+
+
+---
+
+
+::: {#exr-}
+When sitting on flat ground, the rover has a center-of-mass that is $h$
+units above the ground. Assume this center-of-mass is $a$ units from
+each side of the rover. Currently the rover is traveling along a contour
+of the surface. One side of the rover is lower than the other side, and
+the slope on the mountain is $m$ (see the picture to the right). The
+tipping slope $m_c$ (critical slope) is the largest possible slope for
+which the rover will not tip over.
+
+
+::: {.column-margin}
+
+The rover (a box) is moving through the page as it travels along a hill with slope $m$.
+
+![](support/Chapter_five_box_CM.png)
+
+The distance from the center-of-mass to the hill is $h$ units. The distance from the edge of the rover to the spot directly below this center-of-mass (when the rover is on a flat plane) is $a$. The dots represent the center-of-mass and the point of the rover furthest downhill.
+
+:::
+
+
+
+1.  Draw several pictures using different slopes to illustrate (1) a
+    slope that would cause the rover to tip over, (2) a slope that would
+    not cause the rover to tip over, and (3) the tipping slope.
+
+2.  Find a formula to connect $m_c$, $h$, and $a$. \[Hint: Look for
+    similar triangles in your picture.\]
+
+3.  If you know $m_c$, what is $h$? If you know $h$, what is $m_c$?
+:::
+
+
+---
+
+
+The problem above completely solves the problem of tipping for a
+stationary rover, provided we know the center-of-mass of the rover. The
+rest of this chapter focuses on locating the center-of-mass. Let's start
+by analyzing several ways of computing an average, for example the
+average of a bunch of test scores.
+
+
+---
+
+
+::: {#exr-averageValueMethods}
+Suppose a class
+takes a test and there are three scores of 70, five scores of 85, one
+score of 90, and two scores of 95. We will calculate the average class
+score, $\bar s$, four different ways to emphasize four ways of thinking
+about the averages. We are emphasizing the pattern of the calculations
+in this problem, rather than the final answer, so it is important to
+write out each calculation completely, without doing any simplifying, in
+the form $\bar s = \rule{1cm}{1pt}$ before calculating the number $\bar s$.
+
+1.  Compute the average by adding 11 numbers together and dividing by
+    the number of scores. Write down the whole computation before doing
+    any arithmetic.
+
+
+::: {.column-margin}
+
+$\bar s=\dfrac{\sum \text{values}}{\text{number of values}}$
+
+:::
+
+
+2.  Compute the numerator of the fraction in the previous part by
+    multiplying each score by how many times it occurs, rather than
+    adding it in the sum that many times. Again, write down the
+    calculation for $\bar s$ before doing any arithmetic.
+
+
+::: {.column-margin}
+
+$\bar s=\frac{\sum (\text{value} \cdot \text{weight})}{\sum \text{weight}}$
+
+:::
+
+
+3.  Compute $\bar s$ by splitting up the fraction in the previous part
+    into the sum of four numbers. This is called a "weighted average"
+    because we are multiplying each score value by a weight.
+
+
+::: {.column-margin}
+
+$\bar s=\sum ( \text{value} \cdot \text{(\% of stuff)})$
+
+:::
+
+
+4.  Another way of thinking about the average $\bar s$ is that $\bar s$
+    is the number so that if all 11 scores were the same value $\bar s$,
+    you'd have the same sum of scores. Write this way of thinking about
+    these computations by taking the formulas for $\bar s$ in the first
+    two parts and multiplying both sides by the denominator.
+
+
+::: {.column-margin}
+
+$\text{(number of values)} \bar s = \sum \text{values}$\\ $(\sum \text{weight})\bar s = \sum (\text{value} \cdot \text{weight})$
+
+:::
+
+
+:::
+
+
+---
+
+
+In the next problem, we generalize the above ways of thinking about
+averages from a discrete situation to a continuous situation. We did
+this in first-semester calculus when we computed the average value of
+$f$ using integrals.
+
+
+---
+
+
+::: {#exr-}
+Suppose the price of a stock is \$10 for two days. Then the price of the
+stock jumps to \$20 for three days. Our goal is to determine the average
+price of the stock over the total 5 day period.
+
+1.  Why is the average stock price not \$15? Use any of the methods from
+    the previous problem to show that the average price is
+    $\bar f=\$16$.
+
+
+::: {.column-margin}
+
+![](support/AverageValuesGraph.png)
+
+The solid line shows the graph of $f$ while the dashed line shows the average price $\bar f$.
+
+---
+
+The quantity $\bar f$ we call the average value of $f$ over $[a,b]$. It was crucial to proving the Fundamental Theorem of Calculus from first-semester calculus.
+
+---
+
+Feel free to use software.
+
+
+:::
+
+
+2.  The function
+    $f(t) = \begin{cases}10 &0\leq t<2\\20&2\leq t\leq 5\end{cases}$
+    models the price of the stock for the 5-day period. The graph to the
+    right shows both $f$ and $\bar f$. Show that the area under $f$ for
+    $0\leq t\leq 5$ is 80. Then show that the area under $\bar f$ for
+    $0\leq t\leq 5$ is also 80.
+
+3.  The average value of a function over an interval $[a,b]$ is a
+    constant value $\bar f$ so that the areas under both $f$ and
+    $\bar f$ are equal, which means
+    $$
+    \int_a^b \bar f dx = \int_a^b f dx.
+    $$ Explain why the formula
+    above can be rewritten in the form
+    $$
+    \bar f = \dfrac{\displaystyle\int_a^b f dx}{\displaystyle\int_a^b  dx}
+      \quad\text{or}\quad 
+      \bar f=\int_a^b f \frac{dx}{\int_a^b dx}
+      .
+      $$
+
+
+4.  The formulas for $\bar f$ in the previous part resemble at least one
+    of the ways of calculating averages from
+    Problem @exr-averageValueMethods. Which ones and why?
+
+:::
+
+
+---
+
+
+Let's return to the rover. If we know the mass and center-of-mass of
+each part of the rover, we can use weighted averages to combine these
+values and obtain the center-of-mass of the the entire rover.
+
+
+---
+
+
+::: {#exr-}
+Consider a simplified rover with a bottom and a top.
+
+- The bottom part of the rover has a volume of $V_1$ m$^3$, a constant
+  density (mass per volume) of $\delta_1$ g/m$^3$, and a center-of-mass
+  located at $(\bar x_1,\bar y_1,\bar z_1)$.
+
+- The top part of the rover has a volume of $V_2$ m$^3$, a constant
+  density (mass per volume) of $\delta_2$ g/m$^3$, and a center-of-mass
+  located at $(\bar x_2,\bar y_2,\bar z_2)$.
+
+Complete the following:
+
+1.  Give the masses $m_1$ and $m_2$ of the bottom and top of the rover.
+    Explain.
+
+2.  What proportion of the total mass comes from the bottom of the
+    rover?
+
+3.  Explain why the center-of-mass of the entire rover is
+    $$
+    (\bar x_1,\bar y_1,\bar z_1)\frac{m_1}{m_1+m_2}+(\bar x_2,\bar y_2,\bar z_2)\frac{m_2}{m_1+m_2}
+    = \left(\frac{\bar x_1(m_1)+\bar x_2(m_2)}{m_1+m_2},\frac{\bar y_1(m_1)+\bar y_2(m_2)}{m_1+m_2}, \frac{\bar z_1(m_1)+\bar z_2(m_2)}{m_1+m_2}\right).
+    $$
+
+4.  The rover picks up an additional object. The object's mass is $m_3$
+    with center-of-mass $(\bar x_3, \bar y_3, \bar z_3)$. Modify the
+    formula above to give the center-of-mass of the rover, together with
+    the new object. Try writing the formula using summation notation.
+:::
+
+
+---
+
+
+Of course, a rover consists of many parts (not just a top and bottom).
+Each little part has a little mass $dm$ and a center-of-mass. We can
+predict these quantities prior to building the rover, before we can
+weigh anything. We just need the length $ds$, area $dA$, or volume $dV$
+of a small part, together with the material's density $\delta$ (mass per
+length, area, or volume, as appropriate).
+
+- For thin wires, we get little masses $dm$ by multiplying little
+  lengths $ds$ by a density $\delta$ with units of mass per length.
+
+- For thin plates, we get little masses $dm$ by multiplying little areas
+  $dA$ by a density $\delta$ with units of mass per area.
+
+- For solid objects, we get little masses $dm$ by multiplying little
+  volumes $dV$ by a density $\delta$ with units of mass per volume.
+
+In all three cases, we can obtain the total mass $m$ by adding up the
+little masses with an integral. The difference between the three cases
+will be whether we use a single, double, or triple integral. Often the
+density $\delta$ will be constant throughout an entire object. However,
+composite materials exist where density $\delta (x,y,z)$ can vary
+throughout an object. We can then compute the center-of-mass using the
+average value formulas from above. Let's look at some examples.
+
+
+---
+
+
+::: {#exr-}
+Consider a thin rod (like a drive shaft or thinner) that lies along the
+$z$-axis for $a\leq z\leq b$. The rod is made out of a single material
+whose density is given by the constant $\delta$ g/m (mass per length).
+
+1.  A small part of the rod has length $dz$. Compute $\int_a^b dz$, and
+    explain what physical quantity this integral computes.
+
+2.  A small bit of the rod has mass $dm = \delta dz$. Compute the total
+    mass by computing $\int_a^b \delta dz$. Remember that $\delta$ is a
+    constant.
+
+3.  Guess the location of the average $z$-value of the rod (the
+    center-of-mass).
+
+4.  Compute and simplify the integral formula below, to validate your
+    guess.
+    $$
+    \bar z = \frac{\displaystyle\int_a^b z dm}{\displaystyle\int_a^b dm} = \frac{\displaystyle\int_a^b z \delta dz}{\displaystyle\int_a^b \delta dz}.
+    $$
+    Then explain, if you can, why these integrals give $\bar z$.
+:::
+
+
+---
+
+
+::: {#exr-}
+Suppose again we have a thin rod lying on the $z$-axis for
+$a\leq z\leq b$. However, this time the rod is more like an antenna and
+the rod gets thinner as we move up the rod. This means the density
+$\delta(z)$ is now a function of $z$. Let's use, for simplicity, the
+linear density function $\delta(z)=b-z$.
+
+1.  What is the density of the rod at $a$? What is the density of the
+    rod at $b$? Construct a rough sketch of a rod that could have this
+    type of density function.
+
+2.  A small bit of the rod has mass $dm = \delta(z) dz$. Compute the
+    total mass by computing $\int_a^b \delta(z) dz = \int_a^b (b-z)dz$.
+
+3.  Is the location of $\bar z$ closer to $z=a$ or $z=b$? Explain.
+
+4.  We know that the $z$-coordinate of the center-of-mass is given by
+    $$
+    \bar z = \frac{\displaystyle\int_a^b z dm}{\displaystyle\int_a^b dm} = \frac{\displaystyle\int_a^b z \delta dz}{\displaystyle\int_a^b \delta dz}.
+    $$
+    Compute the integrals above by hand (show this). Then simplify your
+    answer (feel free to use software) and verify that
+    $\bar z = \frac{2a+b}{3}$.
+:::
+
+
+---
+
+
+The previous two problems showed the computations for a rod that lies on
+an axis. This works great for a drive shaft, or antenna, or any part of
+the rover that consists of a straight thin rod. The next problem repeats
+these computations for a portion of the rover that is a thin flat plate,
+such as a solar panel, an armored plate, or any object which is best
+described by thinking of the area, multiplied by some tiny thickness.
+
+
+---
+
+
+::: {#exr-}
+Consider the triangular region $R$ in the first quadrant that lies under
+the line $\displaystyle\frac{x}{a}+\frac{y}{b}=1$, shown to the right. If you
+would rather work with numbers instead of variables, feel free to let
+$a=5$ and $b=7$ in this problem.
+
+
+::: {.column-margin}
+
+A metal plate occupies the triangular region $R$ below.
+
+![](/support/TriangularRegion.png)
+
+:::
+
+
+1.  Compute the double integral
+    $\displaystyle\int_0^a\int_0^{b(1-\frac{x}{a})} dy dx$. What physical quantity
+    of the region $R$ does this integral give?
+
+2.  The density of the metal plate is $\delta$ g/m$^2$. Set up a double
+    integral formula to compute the mass of the region using this
+    density.
+
+3.  The center-of-mass in the $x$-direction is given by the formula
+    $$
+    \bar x = \frac{\displaystyle\iint_R xdm}{\displaystyle\iint_R dm}= \frac{\displaystyle\int_0^a\int_0^{b(1-\frac{x}{a})} x \delta dy dx}{\displaystyle\int_0^a\int_0^{b(1-\frac{x}{a})} \delta dy dx}.
+    $$
+    Assuming $\delta$ is constant, compute this integral and show that
+    $\bar x = \frac{a}{3}$.
+
+4.  Set up an integral formula, like the one above, to compute $\bar y$.
+    Show the integral formula you used, and then state the value
+    $\bar y$ obtained.
+:::
+
+
+---
+
+
+Recall that we have already shown for a region $R$ described in polar
+coordinates by $0\leq \theta\leq \alpha$ and $0\leq r\leq r_1(\theta)$,
+that we can compute the area of this region using the formula
+$$
+\iint_R dA = \int_0^\alpha\int_0^{r_1(\theta)} |r|drd\theta.
+$$ 
+The quantity $|r|$ is the stretch factor that tells us how much little areas
+$drd\theta$ in the polar plane need to multiplied by to obtain areas in
+the $xy$-plane (so $dA = |r| drd\theta$). This stretch factor we call
+the "Jacobian."
+
+
+---
+
+
+::: {#exr-}
+Consider the semicircular disc $R$ that lies above the $x$-axis and
+below the circle of radius $a$, shown to the right. If you would rather
+work with numbers instead of variables, feel free to let $a=5$ for this
+problem.
+
+
+::: {.column-margin}
+
+A metal plate occupies the semicircular region $R$ below.
+
+![](support/SemicircularRegion.png)
+
+---
+
+If you struggled on part 1, the formula for the area appears as part of the formula to the left.
+
+---
+
+Feel free to use software. You can find the correct answer on the back end cover of most engineering statics textbooks, or by searching the web for the centroid of a semicircular disc.
+
+:::
+
+
+1.  We know the area of $R$ is $\frac{1}{2}\pi a^2$. Set up a double
+    integral using polar coordinates to compute this area. Then compute
+    the integral by hand and simplify your work to obtain the correct
+    area.
+
+2.  Let's assume the density for this problem is $\delta = 1$, so that
+    $dm=dA$. When the density is constant, we use the word "centroid"
+    instead of "center-of-mass" to talk about the geometric center of
+    the object. The centroid in the $x$-direction is given by the
+    formula
+    $$
+    \bar x = \frac{\displaystyle\iint_R xdA}{\displaystyle\iint_R dA}= \frac{\displaystyle\int_0^\pi\int_0^{a} \overbrace{(r\cos\theta)}^{x} \overbrace{r dr d\theta}^{dA}}{\displaystyle\int_0^\pi\int_0^{a} \underbrace{r dr d\theta}_{dA}}.
+    $$
+    Compute the integrals above, by hand, to show that $\bar x=0$.
+
+3.  Set up an integral formula, like the one above, to compute $\bar y$.
+    Show the integral formula you used, and then compute it to obtain
+    $\bar y$.
+
+:::
+
+
+---
+
+
+Rods and wires along with thin metal plates are easily tackled using
+single and double integrals. Other parts of the rover we'll tackle using
+triple integrals.
+
+
+---
+
+
+::: {#exr-}
+The triple integral $\displaystyle\int_{0}^{5}\int_0^7\int_{0}^{10-2x}dzdydx$
+gives the volume of a solid domain $D$ in space.
+
+1.  Draw the solid domain $D$ described by the bounds of the integral
+    above. This is the solid satisfying the inequalities
+    $0\leq x\leq 5$, $0\leq y\leq 7$, and $0\leq z\leq 10-2x$.
+
+2.  Let $\delta =1$ so that $dm=\delta dV = 1dV$. The centroid of $D$
+    has three coordinates $(\bar x, \bar y, \bar z)$. The $x$-coordinate
+    is given by the integral formula
+    $$
+    \bar x = \frac{\displaystyle\iiint_R xdV}{\displaystyle\iiint_R dV}= \frac{\displaystyle\int_{0}^{5}\int_0^7\int_{0}^{10-2x}(x)dzdydx}{\displaystyle\int_{0}^{5}\int_0^7\int_{0}^{10-2x}1dzdydx}.
+    $$
+    Compute this triple integral and simplify to show that
+    $\bar x = \frac{5}{3}$.
+
+3.  Modify the above formula to obtain integral formulas for both
+    $\bar y$ and $\bar z$. Then state the values of $\bar y$ and
+    $\bar z$, either by using facts we've already proven or by computing
+    the integrals directly. Use software to check.
+:::
+
+
+---
+
+
+We'll be working with triple integrals quite a bit in this chapter. When
+we try to change coordinates in 3 dimensions, we will need to be able to
+compute the volume of a parallelepiped (a 3D parallelogram) if we have
+the three vectors that define the edges. To find this volume, we need to
+tackle a couple of problems. First, we will need to compute the area of
+one face of the parallelepiped. Second, we'll need to compute the
+distance between that face and the opposing side of the parallelepiped,
+which is easy to do by projecting any vector connecting the two edges
+onto a vector that is normal to the face. It turns out that both
+problems, are addressed with the same process. The second problem,
+finding a vector orthogonal to two given vectors, is the simpler of the
+two.
+
+
+::: {.column-margin}
+
+Here is a parallelepiped formed by the three vectors $\vec u$, $\vec v$, and $\vec w$.
+
+![](support/parallelepiped.png)
+
+The volume is found by obtaining the area $A$ of one face, multiplied by the distance $h$ between the base and the plane containing the opposing face.
+
+:::
+
+
+---
+
+
+::: {#exr-}
+Let $\vec u = (a,b,c)$ and $\vec v = (d,e,f)$. Our goal is to find a
+single nonzero vector $(x,y,z)$ that is orthogonal to both $\vec u$ and
+$\vec v$, preferably with as few fractions as possible in the final
+answer.
+
+1.  Explain why we need to solve the system of equations
+    $$
+    ax+by+cz=0\quad\text{and}\quad dx+ey+fz=0.
+    $$
+
+2.  To solve the system above, multiply the first equation by $d$ and
+    the second equation by $-a$ (assume for a moment that both $a$ and
+    $d$ are not zero). Then add the two equation together to eliminate
+    $x$. Solve for $y$ in terms of $z$, and then $x$ in terms of $z$, to
+    show that every solution to this system can be written in the form
+    $$
+    (x,y,z) = \left(\left(\frac{bf-ce}{ae-bd}\right)z,\left(\frac{cd-af}{ae-bd}\right)z,z\right).
+    $$
+
+3.  The above solution has some complicated fractions. Why is
+    $(x,y,z) = (bf-ce, cd-af, ae-bd)$ a solution to the system?
+:::
+
+
+---
+
+
+::: {#def-}
+The cross product of the two vectors $\vec u = (u_1,u_2,u_3)$ and
+$\vec v = (v_1,v_2,v_3)$ is the vector
+$$
+\vec u\times \vec v = (u_2v_3-u_3v_2, u_3v_1-u_1v_3, u_1v_2-u_2v_1).
+$$
+:::
+
+Let's tackle the problem of finding the area of a parallelogram in 3D.
+In 2D, recall that if we have the two vector $(u_1,u_2,0)$ and
+$(v_1,v_2,0)$, then the area of the parallelogram formed using these two
+vectors is $|u_1v_2-u_2v_1|$. Take a second and look at the cross
+product formula above. Do you notice any similarities?
+
+
+---
+
+
+::: {#exr-}
+Let $\vec u = (a,b,c)$ and $\vec v = (d,e,f)$. Our goal is to find the
+area of a parallelogram whose edges are formed from these two vectors.
+
+1.  Draw a picture that contains 2 vectors labeled $\vec u$ and
+    $\vec v$. In that picture, include $\vec u_{\parallel \vec v}$ and
+    $\vec u_{\perp\vec v}$. Explain why the area we seek is
+    $A = |\vec u_{\perp\vec v}||\vec v|$.
+
+2.  Compute the projection $\vec u_{\parallel \vec v}$ and then
+    $\vec u_{\perp\vec v}$.
+
+3.  Computing the magnitude of $\vec u_{\perp\vec v}$ can be quite
+    tedious by hand. Using software, we can quickly get
+    $$
+    A=|\vec u_{\perp\vec v}||\vec v|=\sqrt{a^2 \left(e^2+f^2\right)-2 b e (a d+c f)-2 a c d f+b^2 \left(d^2+f^2\right)+c^2
+       \left(d^2+e^2\right)}.
+    $$ 
+    The magnitude of the cross product is
+    $$
+    |\vec u\times \vec v|= |(bf-ce, cd-af, ae-bd)| = \sqrt{(bf-ce)^2+ (cd-af)^2+ (ae-bd)^2}.
+    $$
+    Show that the two quantities above are equal (so show
+    $A=|\vec u\times \vec v|$).
+
+4.  In summary, to find the area of the parallelogram formed by $\vec u$
+    and $\vec v$, compute the magnitude of
+
+    ------------------------------------------------------------------------
+
+    .
+:::
+
+
+---
+
+
+::: {#thm-}
+The cross product $\vec u\times\vec v$ of $\vec u$ and $\vec v$ is
+orthogonal to both $\vec u$ and $\vec v$. The magnitude
+$|\vec u\times \vec v|$ is the area of the parallelogram formed by
+$\vec u$ and $\vec v$.
+:::
+
+
+---
+
+
+::: {#exr-}
+Prove that for two vectors $\vec u$ and $\vec v$ in $\mathbb{R}^3$, we
+have 
+
+
+::: {.column-margin}
+
+Draw two vectors and the parallelogram they form. Add a right triangle where one of the angles is given by $\theta$. Basic trigonometry, along with the fact that $|\vec u\times \vec v|$ gives the area of the parallelogram, will complete the proof.
+
+:::
+
+
+$$
+\left|\vec u\times\vec v\right| = |\vec u||\vec v|\sin\theta,
+$$
+
+where $\theta$ is the angle between the two vectors.
+
+
+:::
+
+
+---
+
+
+::: observation
+Given two vectors $\vec u$ and $\vec v$ in $\mathbb{R}^3$, we have
+$$
+\vec u\cdot\vec v = |\vec u||\vec v|\cos\theta\quad \text{and}\quad
+|\vec u\times\vec v| = |\vec u||\vec v|\sin\theta.
+$$
+:::
+
+
+---
+
+
+We'll return to more problems with the cross product later in this
+chapter. The next problem interchanges the order of the bounds of a
+double integral.
+
+
+---
+
+
+::: {#exr-}
+Consider the region $R$ in the $xy$-plane that is below the line
+$y=x+2$, above the line $y=2$, and left of the line $x=5$. We can
+describe this region by saying for each $x$ with $0\leq x\leq 5$, we
+want $y$ to satisfy $2\leq y\leq x+2$. In set builder notation, we write
+$$
+R=\{(x,y)\in \mathbb{R}^2\mid 0\leq x\leq 5, 2\leq y\leq x+2\}.
+$$
+We use the symbols $\{$ and $\}$ to enclose sets and the symbol $\mid$ for
+"such that". We read the above line as "$R$ equals the set of $(x,y)$ in
+the plane such that zero is less than $x$ which is less than 5, and 2 is
+less than $y$ which is less than $x+2$." The iterated double integral
+$\int_0^5\int_2^{x+2} dy dx$ gives the area of this region.
+
+1.  Draw this region.
+
+2.  Describe the region $R$ by saying for each $y$ with $c\leq y\leq d$,
+    we want $x$ to satisfy $a(y)\leq x\leq b(y)$. In other words, find
+    constants $c$ and $d$, and functions $a(y)$ and $b(y)$, so that for
+    each $y$ between $c$ and $d$, the $x$ values must be between the
+    functions $a(y)$ and $b(y)$. Write your answer using the set builder
+    notation 
+    $$
+    R=\{(x,y)\ | \ c\leq y\leq d, a(y)\leq x\leq b(y)\}.
+    $$
+
+3.  Finish setting up the iterated double integral
+    $\int_?^?\int_?^? dx dy$.
+
+\[Hint: Draw the 4 curves given by $0=x$, $x= 5$, $2=y$ and $y= x+2$.
+Then appropriately shade above, below, left, or right of each curve.\]
+:::
+
+
+---
+
+
+::: {#def-}
+Given a region $R$, we write $\displaystyle \iint_R f(x,y)dA$ for the **double
+integral** of $f$ over $R$. We just have to state what the region $R$ is
+to talk about a double integral. The formal definition of a double
+integrals involves slicing the region $R$ up into tiny rectangles of
+area $dxdy$, multiplying each rectangle by a function $f$, and then
+summing over all rectangles. This process is repeated as the length and
+width of the rectangles shrinks to zero at similar rates, with the
+double integral being the limit of this process.
+
+An **iterated integral** is an integral where we have actually specified
+the order of integration and given bounds for each integral. For double
+integrals there are two options, namely
+
+$$
+\displaystyle \int_a^b \int_{c(x)}^{d(x)}f(x,y)dydx \quad \text{and} \quad
+\displaystyle \int_c^d \int_{a(y)}^{b(y)}f(x,y)dxdxy.
+$$ 
+We'll focus mostly on
+setting up iterated integrals.
+:::
+
+To find the mass of a thin metal plate occupying a region $R$ in the
+$xy$-plane, we add up the differentials $dm = \delta(x,y)dA$, where
+$\delta$ is the density (mass per area), to obtain the mass as
+$$
+m=\iint_R\delta(x,y)dA = \iint_R\delta(x,y) dxdy= \iint_R\delta(x,y) dydx.
+$$
+Note that if $\delta(x,y)=1$, then this reduces to the formula for the
+area of $R$. The next problem has you practice setting up several mass
+integrals.
+
+
+---
+
+
+::: {#exr-}
+For each region $R$ below, draw the region. Then use the given density
+to set up an iterated double integral which would give the mass. You do
+not need to fully compute each integral, rather just set it up.
+
+1.  The region $R$ is above the line $x+y=1$ and inside the circle
+    $x^2+y^2=1$. The density is $\delta(x,y)=x$.
+
+2.  The region $R$ is below the line $y=8$, above the curve $y=x^2$, and
+    to the right of the $y$-axis. The density is $\delta(x,y)=xy^2$.
+
+3.  The region $R$ is bounded by $2x+y=3$, $y=x$, and $x=0$. The density
+    is $\delta(x,y)=7$.
+:::
+
+
+---
+
+
+::: {#exr-}
+Consider the iterated integral $\displaystyle \int_0^3\int_x^3 e^{y^2}dydx$.
+
+1.  Write the bounds as two inequalities ($0\leq x\leq 3$ and
+    $?\leq y\leq ?$). Then draw and shade the region $R$ described by
+    these two inequalities.
+
+2.  Swap the order of integration from $dydx$ to $dxdy$. This forces you
+    to describe the region using two inequalities of the form
+    $c\leq y\leq d$ and $a(y)\leq x\leq b(y)$.
+
+3.  Use your new bounds to compute the integral by hand.
+
+4.  Why is the original integral $\displaystyle \int_0^3\int_x^3 e^{y^2}dydx$
+    impossible to compute without first swapping the order of
+    integration? \[Hint: Try computing the inner integral
+    $\int_x^3 e^{y^2}dy$ -- why can't you?\]
+:::
+
+
+---
+
+
+::: {#exr-}
+Compute by hand the iterated integral
+
+
+::: {.column-margin}
+
+First swap the order of the bounds. Then integrate.
+
+:::
+
+
+$$
+\displaystyle \int_0^{2\sqrt{\pi}}\int_{y/2}^{\sqrt{\pi}} \sin(x^2)dxdy.
+$$
+:::
+
+
+---
+
+
+In the previous problem we used Cartesian coordinates to compute the
+integral. The next problem is impossible to complete using Cartesian
+coordinates, though becomes completely doable if we swap to polar
+coordinates. Recall that earlier in the semester we showed that for a
+region $R_{xy}$ in the $xy$-plane, we showed that little areas
+$drd\theta$ in the $r\theta$ plane were transformed to little regions in
+the $xy$-plane with area $\displaystyle dA =|r|drd\theta.$ The stretch factor, or
+Jacobian, of this transformation is $|r|$. Provided we never let $r$
+become negative, this means $\displaystyle \iint_{R_{xy}} f(x,y) dxdy = \iint_{R_{r\theta}} f(r\cos\theta,r\sin\theta) \dfrac{\partial (x,y)}{\partial(r,\theta)}\ drd\theta= \iint_{R_{r\theta}} f(r\cos\theta r\sin\theta) r\ drd\theta.$ To swap from Cartesian to polar coordinates, we just replace $x$
+with $r\cos\theta$, replace $y$ with $r\sin\theta$, replace $dxdy$ or
+$dydx$ with $rdrd\theta$, and then use bounds for $r$ and $\theta$ to
+set up an iterated integral. The next problem has you do this.
+
+
+---
+
+
+::: {#exr-}
+The double integral
+$\displaystyle\int_0^{\sqrt{2}}\int_{y}^{\sqrt{4-y^2}} e^{x^2+y^2}dxdy$ computes
+the mass of a region in the plane with density $\delta = e^{x^2+y^2}$
+that is bounded by the curves $y=0$, $y=\sqrt{2}$, $x=y$, and
+$x=\sqrt{4-y^2}$.
+
+1.  Draw the region described by these bounds. (Did you get a sector of
+    a circle, something like a 1/8th of a pizza?)
+
+2.  Give bounds of the form $?\leq \theta\leq ?$ and $?\leq r\leq ?$
+    that describe the region using polar coordinates. (The new bounds
+    are all constants.)
+
+3.  Convert the Cartesian integral to an integral in polar coordinates
+    (don't forget the Jacobian).
+
+4.  Compute the integral by hand. Show your steps.
+:::
+
+
+---
+
+
+::: {#exr-}
+For each region $R$ below, draw the region in the $xy$-plane. Then use
+the given density to set up an iterated double integral in polar
+coordinates which would give the mass. You do not need to fully compute
+each integral, rather just set it up. For example, if the region is the
+inside of the circle $x^2+y^2=9$, and the density is $\delta(x,y)=y$,
+then the mass is $\displaystyle m=\iint_R \delta dA = \int_0^{2\pi}\int_0^3\underbrace{(r\sin\theta)}_{\delta=y}\underbrace{rdrd\theta}_{dA}.$
+
+1.  The region $R$ is the quarter disc in the first quadrant that lies
+    inside the circle $x^2+y^2=25$. The density is $\delta(x,y)=x$.
+
+2.  The region $R$ is bounded above by $y=\sqrt{9-x^2}$, bounded below
+    by $y=x$, and bounded on the left by the $y$-axis. The density is
+    $\delta(x,y)=xy^2$.
+
+3.  The region $R$ is the inside of the cardioid $r=3+3\cos\theta$. The
+    density is $\delta(x,y)=7$.
+:::
+
+
+---
+
+
+Just as we've used double integrals to compute the area and mass for
+regions in the plane, we can use triple integrals to compute volume and
+mass for solids in space. A triple integral is an integral of the form
+$\iiint_D dV$, where $dV$ represents a small portion of volume of the
+solid region $D$. However, now there are six different possible orders
+of integration when we want to create iterated integrals. For example if
+we pick the order $dzdydx$, then to set up the integral we'll need
+$a\leq x\leq b$, $c(x)\leq y\leq d(x)$, and $e(x,y)\leq z\leq f(x,y)$.
+Note that the outermost bounds must be always be constant, whereas the
+innermost bounds can depend on all of the other variables.
+
+
+---
+
+
+::: {#exr-}
+Do not evaluate the three integrals below. Our focus is setting up the
+bounds for triple integrals.
+
+1.  The iterated triple integral
+    $\displaystyle\int_{-1}^1\int_0^4\int_0^{y^2}dzdxdy$ gives the volume of the
+    solid $D$ that lies under the surface $z=y^2$, above the $xy$-plane,
+    and bounded by the planes $y=-1$, $y=1$, $x=0$, and $x=4$. Sketch
+    this region.
+
+2.  Set up an iterated triple integral that gives the volume of the
+    solid in the first octant that is bounded by the coordinate planes
+    ($x=0$, $y=0$, $z=0$), the plane $y+z=2$, and the surface $x=4-y^2$,
+    using the order of integration $dxdzdy$. Make sure you sketch the
+    region.
+
+3.  Set up an integral to give the volume of the pyramid in the first
+    octant that is below the planes $\displaystyle\frac{x}{3}+\frac{z}{2}=1$ and
+    $\displaystyle\frac{y}{5}+\frac{z}{2}=1$. \[Hint, don't let $z$ be the inside
+    bound. Try an order such as $dydxdz$.\]
+:::
+
+
+---
+
+
+::: {#exr-}
+Consider the triangular wedge $D$ that is in the first octant, bounded
+by the planes $\displaystyle\frac{y}{7}+\frac{z}{5}=1$ and $x=12$. In the
+$yz$-plane, the wedge forms a triangle that passes through the points
+$(0,0,0)$, $(0,7,0)$, and $(0,0,5)$.
+
+1.  Draw the solid.
+
+2.  Assume the density $\delta$ of the solid is constant. Recall that
+    $\bar x$, the $x$-coordinate of the centroid, is given by the
+    integral formula
+    $$
+    \bar x = \frac{\iiint_D x \delta dV}{\iiint_D \delta dV}.
+    $$ 
+    Set up the corresponding integral formulas for $\bar y$ and $\bar z$ (if
+    your answers look almost identical to the above, you are doing this
+    correctly).
+
+3.  Actually compute the integrals for $\bar y$. Show your integration
+    steps.
+
+4.  State $\bar x$ and $\bar z$ using symmetry or other arguments.
+:::
+
+
+---
+
+
+We've now found the mass and center-of-mass for straight wires, thin
+flat metal plates, and solid regions in space. Earlier in the semester
+we used 
+$$
+s = \int_C ds = \int_C \left|\frac{d\vec r}{dt}\right|dt
+$$
+to obtain the length of a thin wire lying on the curve $C$ with
+parametrization $\vec r(t)$. For such a wire, we use the differential
+$$
+\underbrace{ds}_{\text{little distance}} = \underbrace{ \left| \frac{d\vec r}{dt}\right| }_{ \text{speed} }\underbrace{dt}_{\text{little time}}
+$$
+instead of $dx$ (little length in a straight rod), $dA$ (little area in
+a thin metal plate), or $dV$ (little volume in a solid). The
+differential $ds$ can replace $dx$, $dA$, or $dV$ in any of our previous
+formulas to help us determine, for a curved wire, the length, mass,
+center-of-mass, and more. The next problem has you set up several
+integrals that do this.
+
+
+---
+
+
+::: {#exr-}
+Consider a wire that lies along the curve $C$ with parametrization
+$\vec r(t) = (5\cos t,5\sin t)$ for $0\leq t\leq\pi$.
+
+1.  Draw the curve, compute $\frac{d\vec r}{dt}$, and show that
+    $ds = 5 dt$.
+
+2.  Evaluate $\int_C ds$ to obtain the length of the wire.
+
+
+::: {.column-margin}
+
+Since the curve is half a circle, the length you obtain from integration should be half the circumference of the circle.
+
+:::
+
+
+3.  Assuming the density is constant, why do we know $\bar x=0$?
+
+4.  Set up an integral formula for $\bar y$ and compute the integrals
+    involved to obtain $\bar y$, showing your integration steps.
+
+5.  If instead, the density is $\delta = xy^2+7$, then set up an
+    integral formula to find $\bar x$. You don't need to compute the
+    integral, rather just set it up.
+
+:::
+
+
+---
+
+
+::: {#exr-}
+A sphere of radius $a$ centered at the origin is described by the
+equation $x^2+y^2+z^2 = a^2$. A right circular cone whose tip is at the
+origin is given by $z^2=x^2+y^2$. You'll be setting up integrals on this
+problem. Don't worry about computing any integrals, rather focus on
+setting up the integrals.
+
+1.  Draw the surface $x^2+y^2+z^2 = a^2$ and then set up an iterated
+    triple integral using Cartesian coordinates to compute the volume
+    inside the sphere $x^2+y^2+z^2=a^2$.
+
+2.  Draw the surface $z^2=x^2+y^2$ and then set up an iterated triple
+    integral using Cartesian coordinates to compute the volume of the
+    solid cone that lies above $z^2=x^2+y^2$ and below $z=h$.
+:::
+
+
+---
+
+
+Both of the integrals above are quite messy to actually compute using
+Cartesian coordinates. What we need are two new coordinate systems,
+called cylindrical and spherical coordinates. We'll introduce these
+coordinates, and then find the appropriate stretch factor (Jacobian)
+that will let us replace the differential $dV = dxdydz$ with an
+appropriate differential in the new coordinate system. Then we'll return
+to the integrals above and compute them using these new coordinate
+systems. First, let's revisit what we did with polar coordinates. This
+will remind us of the key things we will need to tackle a three
+dimensional change of coordinates.
+
+
+---
+
+
+::: {#exr-}
+Consider the polar change-of-coordinates $x=r\cos\theta$ and
+$y=r\sin\theta$. We can write this in vector form as
+$$
+\vec T(r,\theta)=(r\cos\theta,r\sin\theta).
+$$
+
+1.  Compute the differential $d\vec T$. Write it as a linear combination
+    of the partial derivatives of $\vec T$, as well as a matrix product.
+
+2.  In your differential above, you should have a linear combination of
+    two vectors. Find the area of the parallelogram formed by these two
+    vectors. We call this the Jacobian of the polar transformation,
+    written $\frac{\partial (x,y)}{\partial (r,\theta)}$.
+
+3.  Explain what the differential equation $dA = |r| dr d\theta$ means.
+
+4.  The notation $\frac{\partial (x,y)}{\partial (r,\theta)}$ was
+    invented to help remember where to insert the Jacobian in an
+    integral formula. Consider the two formulas
+    $$
+    \iint_{R_{xy}} f dxdy = \iint_{R_{r\theta}} f \frac{\partial (x,y)}{\partial (r,\theta)}drd\theta 
+     \quad\text{or}\quad 
+     \iint_{R_{xy}} f \frac{\partial (x,y)}  {\partial (r,\theta)} dxdy = \iint_{R_{r\theta}} fdrd\theta.
+    $$
+    Which formula above is correct, and how does the notation help you
+    remember this?
+:::
+
+
+---
+
+
+Recall that the for $\vec u = (u_1,u_2,u_3)$ and
+$\vec v = (v_1,v_2,v_3)$, we have
+$$
+\vec u\times \vec v = (u_2v_3-u_3v_2, u_3v_1-u_1v_3, u_1v_2-u_2v_1).
+$$
+Also recall that $\vec u\times \vec v$ is orthogonal to both $\vec u$
+and $\vec v$, and the magnitude of $\vec u\times \vec v$ is equal to the
+area of the parallelogram formed by $\vec u$ and $\vec v$.
+
+
+---
+
+
+::: {#exr-}
+Let $\vec u=(1,-2,3)$ and $\vec v=(2,0,-1)$. The paragraph before this
+problem reminds you of some key facts about the cross product.
+
+1.  Compute $\vec u\times \vec v$ and $\vec v\times \vec u$. How are
+    they related?
+
+2.  Compute and simplify both $\vec u \cdot (\vec u\times \vec v)$ and
+    $\vec v \cdot (\vec u\times \vec v)$. Did you get zero for both?
+    What fact about the cross product guarantees you get zero?
+
+3.  Compute the area of the parallelogram formed by $\vec u$ and
+    $\vec v$.
+
+4.  Explain (without doing any computations if you can) why
+    $\vec u \times (2\vec u)$ must equal $(0,0,0)$.
+:::
+
+
+---
+
+
+::: {#exr-planeEquationThreePoints}
+Let
+$P=(a,b,c)$ be a point on a plane in 3D. Let $\vec n=(A,B,C)$ be a
+normal vector to the plane (so the angle between the plane and $\vec n$
+is 90$^\circ$). Let $Q=(x,y,z)$ be another point on the plane.
+
+1.  What is the angle between $\vec {PQ} = (x-a,y-b,z-c)$ and
+    $\vec n=(A,B,C)$?
+
+2.  Explain why an equation of the plane through $P$ with normal vector
+    $\vec n$ is 
+    $$
+    A(x-a)+B(y-b)+C(z-c)=0.
+    $$
+
+3.  Consider the three points $R=(1,0,0)$, $S=(2,0,-1)$, and
+    $T=(0,1,3)$. Give an equation of the plane which passes through
+    these three points.
+
+::: {.column-margin}
+
+Hint: Use an appropriate cross product to get a normal vector.
+
+:::
+
+
+:::
+
+
+---
+
+
+::: {#exr-}
+Let $P=(2,0,0)$, $Q=(0,3,0)$, and $R=(0,0,4)$.
+
+
+::: {.column-margin}
+
+Remember, the magnitude of the cross product gives the area of the parallelogram formed using the two vectors as the edges.
+
+:::
+
+
+1.  Find a vector that is orthogonal to both $\vec {PQ}$ and
+    $\vec {PR}$.
+
+2.  Find the area of the triangle $PQR$. Construct a 3D graph of this
+    triangle.
+
+3.  Give an equation of the plane through $P=(2,0,0)$, $Q=(0,3,0)$, and
+    $R=(0,0,4)$.
+:::
+
+
+---
+
+
+The Jacobian of a change-of-coordinates in 2D is found by computing the
+area of the parallelogram formed by the partial derivatives of the
+transformation. In 3 dimensions, we'll need to find the volume of a
+parallelepiped formed by 3 partial derivatives, instead of just two.
+We'll now tackle this problem.
+
+
+---
+
+
+::: {#exr-}
+
+Consider three vectors $\vec u$, $\vec v$, and $\vec w$ in
+$\mathbb{R}^3$. We will find the volume of the parallelepiped formed by
+these three vectors. Let the base of the parallelogram be the face
+formed by $\vec u$ and $\vec v$. The height $h$ is the distance between
+the planes contain the base to the plane containing the opposing side of
+the parallelepiped. The cross product will be your friend on this
+problem. Review the problems related to the cross product before
+proceeding.
+
+
+::: {.column-margin}
+
+Here is a parallelepiped formed by the three vectors $\vec u$, $\vec v$, and $\vec w$.
+
+![](support/parallelepiped.png)
+
+The volume is found by obtaining the area $A$ of one face, multiplied by the distance $h$ between the base and the plane containing the opposing face.
+
+---
+
+We call $(\vec u\times \vec v)\cdot \vec w$ the triple product of $\vec u$, $\vec v$, and $\vec w$.
+
+:::
+
+
+1.  Give a formula to compute the area of the base of the parallelogram.
+
+2.  Give a vector $\vec n$ that is normal to the base.
+
+3.  Use the projection formula, with the vectors $\vec w$ and $\vec n$
+    in an appropriate manner, to state the height of the parallelogram
+    in terms of dot products.
+
+4.  Use your work above to explain why the parallelepiped's volume is
+    $$
+    |(\vec u\times \vec v)\cdot \vec w|.
+    $$
+
+:::
+
+
+---
+
+
+::: {#exr-}
+Suppose $\vec u = (a,b,c)$, $\vec v = (d,e,f)$, and $\vec w = (g,h,i)$.
+
+1.  Compute and simplify $|(\vec u\times \vec v)\cdot \vec w|$ for these
+    three vectors to obtain a formula for the volume of the
+    parallelepiped formed by these three vectors.
+
+2.  Compute and simplify $|( \vec v\times \vec w)\cdot \vec u|$. What do
+    you notice?
+:::
+
+
+---
+
+
+In the new coordinates chapter, we focused quite a bit on how to work
+with a two-dimensional change-of-coordinates. In particular, we've
+already seen examples of coordinate transformations with polar
+coordinates. In three dimensions, some common coordinate systems are
+cylindrical and spherical coordinates. The equations for these
+coordinate systems are shown below.
+
+::: center
+   Cylindrical Coordinates     Spherical Coordinates
+  ------------------------- ----------------------------
+       $x=r\cos\theta$       $x=\rho\sin\phi\cos\theta$
+       $y=r\sin\theta$       $y=\rho\sin\phi\sin\theta$
+       $z=z$                 $z=\rho\cos\phi$
+:::
+
+
+---
+
+
+::: {#exr-}
+Let $P=(x,y,z)$ be a point in space. This point lies on a cylinder of
+radius $r$, where the cylinder has the $z$ axis as its axis of symmetry.
+The height of the point is $z$ units up from the $xy$ plane. The point
+casts a shadow in the $xy$ plane at $Q=(x,y,0)$. The angle between the
+ray $\vec{Q}$ and the $x$-axis is $\theta$. See the figure to the right.
+Use the graph and the information above to explain why the equations for
+cylindrical coordinates are 
+
+
+::: {.column-margin}
+
+A point $P=(x,y,z)$ lies on a cylinder of radius $r$ whose axis of rotation is the $z$-axis, shown below.
+
+![](support/CylindricalCoordinates.png)
+
+:::
+
+
+$$
+x=r\cos\theta, \quad
+y=r\sin\theta,\quad
+z=z.
+$$
+:::
+
+
+---
+
+
+Now that we have a new coordinate system, let's compute the Jacobian
+$\frac{\partial(x,y,z)}{\partial(r,\theta,z)}$, namely the stretch
+factor in the equation
+$$
+dV = \frac{\partial(x,y,z)}{\partial(r,\theta,z)}dzdrd\theta.
+$$
+As one last reminder, here is the process for polar coordinates. For polar
+coordinates we have $x=r\cos\theta$ and $y=r\sin\theta$. The
+differential $d(x,y)$, when written as a linear combination of partial
+derivatives, becomes
+$$
+\begin{pmatrix}dx\\dy\end{pmatrix} = \begin{pmatrix}\cos\theta\\\sin\theta\end{pmatrix}dr+\begin{pmatrix}-r\sin\theta\\r\cos\theta\end{pmatrix}d\theta.
+$$
+The area of the parallelogram formed by the partial derivatives is
+$$
+|(\cos\theta)(r\cos\theta) - (\sin\theta)(-r\sin\theta)| = |r(\cos^2\theta+\sin^2\theta)| = |r|.
+$$
+This gives the Jacobian as
+$\displaystyle\frac{\partial(x,y)}{\partial(r,\theta)} = |r|$. The only difference
+for cylindrical coordinates is that now we we'll use the triple product
+$(\vec u\times \vec v)\cdot \vec w$ to find the volume of the
+parallelepiped formed by the three partial derivatives.
+
+
+---
+
+
+::: {#exr-}
+Compute the Jacobian for cylindrical coordinates. The steps below are a
+guide, if needed.
+
+1.  For cylindrical coordinates we have $x=r\cos\theta$,
+    $y=r\sin\theta$, and $z=z$. Write the differential $d(x,y,z)$ as the
+    linear combination of partial derivatives
+    $$
+    \begin{pmatrix}dx\\dy\\dz\end{pmatrix} = \begin{pmatrix}\cos\theta\\\sin\theta\\0\end{pmatrix}dr+\begin{pmatrix}?\\?\\?\end{pmatrix}d\theta+\begin{pmatrix}?\\?\\?\end{pmatrix}dz.
+    $$
+
+2.  Compute the volume of the parallelepiped formed by the three vectors
+    (partial derivatives) above. Use the triple product
+    $(\vec u\times \vec v)\cdot \vec w$.
+
+3.  Simplify your result and state
+    $\frac{\partial(x,y,z)}{\partial(r,\theta,z)}$.
+:::
+
+
+---
+
+
+::: {#exr-}
+Consider the solid domain $D$ in space that lies inside the right
+circular cylinder $x^2+y^2=a^2$ for $0\leq z\leq h$.
+
+1.  Draw the domain $D$.
+
+2.  Set up an integral in Cartesian coordinates that gives the volume of
+    $D$. (If some of your bounds involve something like $\sqrt{a^2-x^2}$
+    or $\sqrt{a^2-y^2}$, then you're doing this correctly - the bounds
+    are quite gross.)
+
+3.  Set up an integral in cylindrical coordinates that gives the volume
+    of $D$. (Your bounds should all be constants - this is one
+    indication that we picked the correct coordinate system.)
+
+4.  Compute the integral in cylindrical coordinates and simplify your
+    work till you obtain $V = \pi a^2 h$, the volume inside a cylinder
+    of height $h$ and radius $a$.
+:::
+
+
+---
+
+
+::: {#exr-}
+Consider the solid domain $D$ in space which is above the cone
+$z=\sqrt{x^2+y^2}$ and below the paraboloid $z=6-x^2-y^2$. Sketch the
+region by hand, and then use cylindrical coordinates to set up an
+iterated triple integral that would give the volume of the region.
+You'll need to find where the surfaces intersect, as their intersection
+will help you determine the appropriate bounds.
+
+::: {.column-margin}
+
+See [Sage for a picture of the region](http://aleph.sagemath.org/?z=eJxty00OgyAQQOF9L-IQB6PSnxUnMWqImpTEBgqTFji900V35m3e5vuYAFXCjKUSF6_ty-92sTT73ZFaoWgd34EgTX2dp14gJJQKFU_-T8EWr4J1fcbvkq1ke0675oaPH27i033BRL8tNAdD1umhQ24UB9CiL84).
+
+:::
+
+
+:::
+
+
+---
+
+
+::: {#exr-deriveSphericalCoordinates}
+Let $P=(x,y,z)$ be a point in space. This point lies on a sphere of
+radius $\rho$ ("rho"), where the sphere's center is at the origin
+$O=(0,0,0)$. The point casts a shadow in the $xy$ plane at $Q=(x,y,0)$.
+The angle between the ray $\vec{Q}$ and the $x$-axis is $\theta$, which
+some call the azimuth angle. The angle between the ray $\vec{P}$ and the
+$z$-axis is $\phi$ ("phi"), which some call the inclination angle, polar
+angle, or zenith angle. See the figure to the right. Use this
+information to explain why the equations for spherical coordinates are
+$$
+x=\rho\sin\phi\cos\theta,\quad
+y=\rho\sin\phi\sin\theta,\quad 
+z=\rho\cos\phi.
+$$
+
+
+::: {.column-margin}
+
+A point $P=(x,y,z)$ lies on a sphere of radius $\rho$, where the two angles $\phi$ and $\theta$ (think latitude and longitude) are sufficient to describe its location.
+
+![](support/SphericalCoordinates.png)
+
+---
+
+See [Wikipedia](http://en.wikipedia.org/wiki/Spherical_coordinate_system) or [MathWorld](http://mathworld.wolfram.com/SphericalCoordinates.html) for a discussion of conventions in different disciplines.
+
+:::
+
+
+:::
+
+
+---
+
+
+There is some disagreement between different scientific fields about the
+notation for spherical coordinates. In some fields (like physics),
+$\phi$ represents the azimuth angle and $\theta$ represents the
+inclination angle, swapped from what we see here. In some fields, like
+geography, instead of the inclination angle, the *elevation* angle is
+given --- the angle from the $xy$-plane (lines of latitude are from the
+elevation angle). Additionally, sometimes the coordinates are written in
+a different order. You should always check the notation for spherical
+coordinates before communicating to others with them. As long as you
+have an agreed upon convention, it doesn't really matter how you denote
+them.
+
+
+---
+
+
+::: {#exr-}
+Let's compute the Jacobian
+$\frac{\partial(x,y,z)}{\partial(\rho,\phi,\theta)}$ for spherical
+coordinates.
+
+1.  For spherical coordinates we have
+    $$
+    x=\rho\sin\phi\cos\theta,\quad y=\rho\sin\phi\sin\theta,\quad z=\rho\cos\phi.
+    $$
+    Write $d(x,y,z)$ as a linear combination of partial derivatives, so
+    $$
+    \begin{pmatrix}dx\\dy\\dz\end{pmatrix} = \begin{pmatrix}\sin\phi\cos\theta\\\sin\phi\sin\theta\\\cos\phi\end{pmatrix}d\rho+\begin{pmatrix}?\\?\\?\end{pmatrix}d\phi+\begin{pmatrix}?\\?\\?\end{pmatrix}d\theta.
+    $$
+
+2.  Compute the volume of the parallelepiped formed by the three vectors
+    (partial derivatives) above. Simplify your result to
+    $\frac{\partial(x,y,z)}{\partial(\rho,\phi,\theta)} = |\rho^2\sin\phi|$.
+
+
+::: {.column-margin}
+
+Feel free to use software on this problem. You can do it all by hand, but you'll to use a Pythagorean identity several times to complete the simplification.
+
+:::
+
+
+3.  We'd like to remove the absolute values above and instead write
+    $$
+    \frac{\partial(x,y,z)}{\partial(\rho,\phi,\theta)} = \rho^2\sin\phi.
+    $$
+    Give bounds for $\phi$ that allow us to remove the absolute values.
+:::
+
+
+---
+
+
+::: {#exr-}
+Consider the solid domain $D$ that lies inside the sphere
+$x^2+y^2+z^2=a^2$. We call this region a ball of radius $a$ (a sphere is
+a surface, whereas a ball is the solid region inside a sphere). We have
+already shown that the volume of this region, using Cartesian
+coordinates, is given by
+$$
+\int_{-a}^{a}\int_{-\sqrt{a^2-x^2}}^{\sqrt{a^2-x^2}}\int_{-\sqrt{a^2-x^2-y^2}}^{\sqrt{a^2-x^2-y^2}}dzdydx.
+$$
+
+1.  Set up an integral, using cylindrical coordinates, to find the
+    volume of $D$.
+
+2.  Set up an integral, using spherical coordinates, to find the volume
+    of $D$. This will require you to give bounds for $\rho$, $\phi$, and
+    $\theta$. (Did you forget the spherical Jacobian $\rho^2\sin\phi$?
+    If all your bounds are constants, then you know you've done this
+    correctly and that spherical coordinates is the correct coordinate
+    system to use.)
+
+3.  Compute the integral in spherical coordinates and simplify your work
+    till you obtain $V = \frac{4}{3}\pi a^3$, the volume of a ball of
+    radius $a$.
+:::
+
+
+---
+
+
+::: {#exr-}
+Consider the solid domain $D$ in space that lies below the cone
+$z=\sqrt{x^2+y^2}$, above the $xy$-plane, and inside the sphere
+$x^2+y^2+z^2=25$.
+
+1.  Provide a sketch of the domain $D$.
+
+2.  Set up an integral in cylindrical coordinates that gives the volume
+    of $D$.
+
+3.  Set up an integral in spherical coordinates that gives the volume of
+    $D$.
+
+4.  Set up an integral in the coordinate system of your choice that
+    would give the $z$ coordinate of the centroid of $D$.
+:::
+
+
+---
+
+
+::: {#exr-}
+Consider the solid domain $D$ in space that lies inside a right circular
+cone whose height is $h$ and the radius of the base is $a$. Set up and
+then compute (using software) appropriate integrals (pick a relevant
+coordinate system) to give both the volume $V$ and centroid
+($\bar x,\bar y,\bar z$) of the region. Place the origin at whatever
+point you deem most appropriate, and provide a picture.
+:::
+
+
+---
+
+
+We've been working with rods, wires, thin plates, and solid domains. For
+example, we could work with a circular wire, or a circular disc, or a
+ball. How do the centroid formulas change in each setting? The following
+problem has you examine these three setting, set up the corresponding
+integrals, use software to solve them, and then compare the locations of
+the centroids.
+
+::: {#exr-}
+Consider the curve $C$ that is the upper half of the circle
+$x^2+y^2 = 49$, the region $R$ that lies above $y=0$ and inside the
+circle $x^2+y^2=49$, and the solid domain $D$ that lies inside the
+sphere $x^2+y^2+z^2=49$ and satisfies $y\geq 0$. Because of symmetry,
+for each region it is clear that $\bar x=\bar z=0$.
+
+1.  Set up an integral formula to compute $\bar y$ for the curve $C$.
+
+
+::: {.column-margin}
+
+You’ll need a parametrization.
+
+:::
+
+
+2.  Set up an integral formula to compute $\bar y$ for the region $R$.
+
+3.  Set up an integral formula to compute $\bar y$ for the domain $D$.
+
+4.  Use software to compute all three integral formulas above, obtaining
+    an exact value for the answer (not a numerical approximation).
+
+5.  For each object, state a general formulas for $\bar y$ if the radius
+    is $a$ (not $7$).
+:::
+
+
+---
+
+
+::: {#exr-}
+Let $R$ be the region in the plane with $a\leq x\leq b$ and
+$g(x)\leq y\leq f(x)$.
+
+
+::: {.column-margin}
+
+When we use double integrals to find centroids, the formulas for the centroid are similar for both $\bar x$ and $\bar y$. In other courses, you may see the formulas on the left, because the ideas are presented without requiring knowledge of double integrals. Integrating the inside integral from the double integral formula gives the single variable formulas.
+
+---
+
+In class, we'll analyze the integral formula on the left and show how you can set this up as a single integral using  geometric reasoning. We'll discuss the quantities $\tilde y$, $dm$, and $dA$, as appropriate.
+
+:::
+
+
+1.  Set up an iterated integral to compute the area of $R$. Then compute
+    the inside integral. You should obtain a familiar formula from
+    first-semester calculus.
+
+2.  Set up an iterated integral formula to compute $\bar x$ for the
+    centroid. By computing the inside integrals, show that
+    $$
+    \displaystyle\bar x = \frac{\int_a^b x (f-g)dx}{\int_a^b (f-g)dx}.
+    $$
+
+3.  If the density depends only on $x$, so $\delta = \delta (x)$, set up
+    an iterated integral formula to compute $\bar y$ for the center of
+    mass. Compute the inside integral and show that
+
+    $$
+    \displaystyle\bar y = \frac{\displaystyle\int_a^b  \frac{1}{2}(f^2-g^2)\delta(x)dx}{\displaystyle\int_a^b  (f-g)\delta(x)dx} = \frac{\displaystyle\int_a^b  \overbrace{\frac{(f+g)}{2}}^{\tilde y}\overbrace{\delta(x)\underbrace{(f-g)dx}_{dA}}^{dm}}{\text{mass}}.
+    $$
+
+:::
+
+

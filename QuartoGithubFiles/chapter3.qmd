@@ -1,0 +1,1205 @@
+---
+title: New Coordinates
+---
+
+This unit covers the following learning objectives.
+
+1.  Use a change-of-coordinates to convert between rectangular and other
+    coordinate systems. In particular, convert both points and equations
+    between rectangular and polar coordinates.
+
+2.  Graph curves from other coordinate systems (such as polar functions
+    $r=f(\theta)$) in the $xy$ plane.
+
+3.  Find the differentials $dx$ and $dy$ of a change-of-coordinates.
+    Then compute tangent vectors, slope $\dfrac{dy}{dx}$, equations of
+    tangent lines, and arc length.
+
+4.  Use the area of a parallelogram to express the relationship between
+    the area of a region in two different coordinate systems.
+
+5.  Compute double integrals to find the area of regions in the $xy$
+    plane.
+
+6.  Shade regions in the plane bounded by $\alpha\leq \theta\leq \beta$
+    and $r_1(\theta)\leq r\leq r_2(\theta)$, and use double integrals to
+    compute their area.
+
+These are the objectives you will be tested on in mastery-based quizzes.
+
+## Polar Coordinates
+
+Up to now, we most often give the location of a point (or coordinates of
+a vector) by stating the $(x,y)$ coordinates. These are called the
+Cartesian (or rectangular) coordinates. Some problems are much easier to
+work with if we know how far a point is from the origin, together with
+the angle between the $x$-axis and a ray from the origin to the point.
+
+
+---
+
+
+::: {#exr-}
+There are two parts to this problem.
+
+1.  Consider the point $P$ with Cartesian (rectangular) coordinates
+    $(2,1)$. Find the distance $r$ from $P$ to the origin. Consider the
+    ray $\vec {OP}$ from the origin through $P$. Find an angle between
+    $\vec{OP}$ and the $x$-axis.
+
+2.  Given a generic point $P=(x,y)$ in the plane, write a formula to
+    find the distance $r$ from $P$ to the origin (in terms of $x$ and
+    $y$) as well as a formula to find the angle $\theta$ between the
+    vector $(1,0)$ (the positive $x$-axis) and the vector from the
+    origin to $P$. \[Hint: A picture of a triangle will help here.\]
+:::
+
+
+---
+
+
+::: {#def-}
+Let $P$ be be a point in the plane with Cartesian coordinates $(x,y)$.
+Let $O=(0,0)$ be the origin. We say that $(r,\theta)$ is a polar
+coordinates of $P$ if (1) we have $|\vec{OP}|=|r|$, and (2) the angle
+between $\mathbf{i}=(1,0)$ and $\vec {OP}$ is $\theta$, or coterminal
+with $\theta$.
+
+
+::: {.column-margin}
+
+![Diagram](support/chapter_three_01.png)
+
+:::
+
+
+:::
+
+
+---
+
+
+::: {#exr-}
+The following points are given using polar coordinates. Plot the points
+in the Cartesian plane, and give the Cartesian (rectangular) coordinates
+of each point. The points are 
+$$
+(r,\theta) = (1,\pi), 
+\displaystyle \left( 6,\frac{\pi}{4}\right),
+\displaystyle \left( -3,\frac{\pi}{4}\right),
+\displaystyle \left( 3,\frac{5\pi}{4}\right),\text{ and }
+\displaystyle \left( -2,-\frac{\pi}{6}\right).
+$$
+Finish by explaining why a general formula for $x$ and $y$ if we know a point has polar coordinates
+$(r,\theta)$ is $x=r\cos\theta$ and $y=r\sin \theta$.
+:::
+
+
+---
+
+
+The equations above, namely $$x=r\cos\theta, \quad y=r\sin\theta$$ are a
+typical example of what we call a change-of-coordinates. We've seen that
+these equations allow us transfer points back and forth between
+Cartesian coordinates and polar coordinates. We can also use this
+change-of-coordinates to transfer equations back and forth between
+coordinate system. The next two problems have you do this.
+
+
+---
+
+
+::: {#exr-}
+Each of the following equations is written in the Cartesian
+(rectangular) coordinate system. Convert each to an equation in polar
+coordinates, and then solve for $r$ so that the equation is in the form
+$r=f(\theta)$. You'll want to use the change-of-coordinates to replace
+any $x$ and $y$ you see so that it is in terms of $r$ and $\theta$.
+
+1.  $x^2+y^2=7$
+
+2.  $2x+3y=5$
+
+3.  $x^2=y$
+:::
+
+
+---
+
+
+::: {#exr-}
+Each of the following equations is written using polar coordinates.
+Convert each to an equation in using Cartesian coordinates (sometimes
+called rectangular coordinates). You'll want to use the
+change-of-coordinates to replace any $r$ and $\theta$ you see so that it
+is in terms of $x$ and $y$.
+
+1.  $r=9\cos\theta$
+
+2.  $\displaystyle r=\frac{4}{2\cos\theta+3\sin\theta}$
+
+3.  $\theta = 3\pi/4$
+:::
+
+
+---
+
+
+We've been writing the change-of-coordinates by listing the two
+equations $x=r\cos \theta$, $y=r\sin\theta$. We can also write this in
+vector notation as
+$$\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}r\cos\theta\\ r\sin\theta\end{pmatrix}.$$
+This is a vector equation in which you input polar coordinates
+$(r,\theta)$ and get out Cartesian coordinates $(x,y)$. So you input one
+thing to get out one thing, which means that we have a function. We
+could also write $\vec T(r,\theta) = (r\cos\theta,r\sin\theta)$, where
+we've used the letter $T$ as the name for the function because the
+function is a *t*ransformation between coordinate systems. The arrow
+above $\vec T$ reminds us that the output is more than one dimensional.
+To emphasize that the domain and range are both two dimensional systems,
+we write $\vec{T}:\mathbb{R}^2\to\mathbb{R}^2$.
+
+## Differentials
+
+The derivative of a function gives us the slope of a tangent line to
+that function. We can use this tangent line to estimate how much the
+output ($y$ values) will change if we change the input ($x$-value). If
+we rewrite the notation $\displaystyle\frac{dy}{dx}=f'$ in the form $dy=f' dx$,
+then we can read this as "A small change in $y$ (called $dy$) equals the
+derivative ($f'$) times a small change in $x$ (called $dx$)."
+
+::: {#def-}
+We call $dx$ the differential of $x$. If $f$ is a function of $x$, then
+the differential of $f$ is $df = f'(x) dx$. Since we often write
+$y=f(x)$, we'll interchangeably use $dy$ and $df$ to represent the
+differential of $f$.
+
+We will often refer to the differential notation $dy=f'dx$ as "a change
+in the output $y$ equals the derivative times a change in the input
+$x$."
+:::
+
+
+---
+
+
+::: {#exr-}
+Let $f(x) = x^2\ln(3x+2)$ and $g(t) = e^{2t}\tan(t^2)$. Compute the
+derivatives $\frac{df}{dx}$ and $\frac{dg}{dt}$, and then state the
+differentials $df$ and $dg$. If you skipped reading the definition of a
+differential, you'll find it is given directly above this problem.
+:::
+
+
+---
+
+
+::: {#diffSphere} 
+**Problem** The manufacturer of a spherical
+storage tank needs to create a tank with a radius of 5 m. Recall that
+the volume of a sphere is $V(r) = \frac{4}{3}\pi r^3$. No manufacturing
+process is perfect, so the resulting sphere will have a radius of 5 m,
+plus or minus some small amount $dr$. The actual radius will be $5+dr$.
+Find the differential $dV$. Then use differentials to estimate the
+change in the volume of the sphere if the actual radius is 5.02 m
+instead of the planned 5 m. See [^1] for a solution.
+:::
+
+
+---
+
+
+::: {#exr-}
+A forest ranger needs to estimate the height of a tree. The ranger
+stands 50 feet from the base of tree and measures the angle of elevation
+to the top of the tree to be about 60$^\circ$.
+
+1.  If this angle of 60$^\circ$ is correct, then what is the height of
+    the tree?
+
+2.  If the ranger's angle measurement could be off by as much as
+    $5^\circ$, then how off could his estimate of the height be? Use
+    differentials to give an answer.
+
+
+::: {.column-margin}
+
+If your answer here is quite large (much larger than the height of the tree), then look back at your work and see if using radians instead of degrees makes a difference. Why does it? Feel free to ask in class.
+
+:::
+
+
+:::
+
+
+---
+
+
+How do we use the ideas above when dealing with more than 2 variables?
+Let's use a change-of-coordinates, of the form $x=au+bv, y=cu+dv$, to
+first answer this questions. We will see that lines map to lines in our
+work below, which is the reason why any change-of-coordinates of this
+form we call a linear change-of-coordinates.
+
+
+---
+
+
+::: {#exr-}
+Consider the change-of-coordinates $x=u-v$, $y=u+v$, which we could also
+write as the coordinate transformation $\vec T(u,v) = (u-v,u+v)$.
+
+1.  In the table below, you're given several $(u,v)$ points. Find the
+    corresponding $(x,y)$ pair.
+
+    | Name   | $(u,v)$    |       $(x,y)$ |
+    |:------:|:----------:|:----------------------:|
+    | $A$    | $(0,0)$    |       $(0,0)$ |
+    | $B$    | $(1,0)$    | $(1-0,1+0) = (1,1)$ |
+    | $C$    | $(0,1)$    | $(0-1,0+1) = (-1,1)$ |
+    | $D$    | $(1,1)$    | |
+    | $E$    | $(3,3)$    | |
+    | $F$    | $(2,4)$    | |
+    | $G$    | $(-2,4)$   | |
+
+
+2.  There are two graphs below. One is a plot in the $uv$ plane of the
+    points from the table, along with the parabola $v=u^2$, the line
+    $v=u$, and the shaded box whose corners are the first four points.
+    Complete a similar plot in the $xy$ plane by adding the remaining
+    points, and then connect the points in your $xy$ plot to show how
+    the parabola, line, and shaded box (done for you) transform because
+    of this change-of-coordinates. How would you describe what this
+    change-of-coordinates is doing?
+
+    ![](support/chapter_three_02.png)
+    
+:::
+
+
+---
+
+
+::: {#exr-}
+Consider the change-of-coordinates from the problem above, namely
+$x=u-v$, $y=u+v$, or equivalently $\vec T(u,v) = (u-v,u+v)$.
+
+1.  If we assume $x,y,u,v$ are all functions of $t$, we can compute
+    $\frac{dx}{dt}$ and $\frac{dy}{dt}$. For example,
+    $\frac{dx}{dt} = \frac{du}{dt}-\frac{dv}{dt}$, which gives the
+    differential $dx = du-dv$. Obtain a similar formula for the
+    differentials $dy$. Finish by writing your answer as the vector
+    equation
+    $$\begin{pmatrix}dx\\dy\end{pmatrix} = \begin{pmatrix} 1\\ ?\end{pmatrix}du+\begin{pmatrix}-1\\?\end{pmatrix}dv.$$
+
+2.  Examine your vector equation above. The two missing parts above
+    represent 2 vectors. Compare this problem to the previous, and look
+    for these two vectors in your drawing. Explain where these two
+    vectors appear.
+
+3.  Describe what the vector equation above means geometrically (what
+    does it physically say about the relationship among $dx$, $dy$,
+    $du$, and $dv$)? For example, if $du=.1$ and $dv=.5$, then how can
+    we use vector addition and scalar multiplication to find $dx$ and
+    $dy$ based off this information.
+:::
+
+
+---
+
+
+The next problem returns to polar coordinates, and connects errors in
+measuring $r$ and $\theta$ to errors in the distances $x$ and $y$.
+
+
+---
+
+
+::: {#exr-}
+We have two equations $x=r\cos\theta$ and $y=r\sin\theta$. Suppose that
+a point is moving through space and $x,y,r,\theta$ all depend on time
+$t$.
+
+1.  Explain why
+    $\frac{dx}{dt} = \frac{dr}{dt}\cos\theta-r\sin\theta\frac{d\theta}{dt}$.
+    Obtain a similar equation for $\frac{dy}{dt}$.
+
+
+::: {.column-margin}
+
+Hint: Use implicit differentiation.
+
+:::
+
+
+
+2.  We can obtain the differential $dx$ and $dy$ in terms of $r$,
+    $\theta$, $dr$, and $d\theta$ if we multiply through by $dt$. This
+    gives $dx=\cos \theta dr - r\sin\theta d\theta$ and $dy = ?$. Write
+    you answer as the vector equation
+    $$\begin{pmatrix}dx\\dy\end{pmatrix} = \begin{pmatrix}\cos\theta \\ ?\end{pmatrix}dr+\begin{pmatrix}-r\sin\theta\\?\end{pmatrix}d\theta.$$
+
+3.  Suppose the point is currently at $r=2$, $\theta=\pi/2$ (so
+    $(x,y)=(0,2)$). Use this information to obtain $dx$ and $dy$ in
+    terms of $dr$ and $d\theta$, as in
+    $$\begin{pmatrix}dx\\dy\end{pmatrix} 
+      = \begin{pmatrix}\cos( \pi/2) \\ ?\end{pmatrix}dr+\begin{pmatrix}-2\sin(\pi/2)\\?\end{pmatrix}d\theta
+      = \begin{pmatrix}0 \\ ?\end{pmatrix}dr+\begin{pmatrix}-2\\?\end{pmatrix}d\theta.$$
+
+4.  Examine your vector equation above. How would you describe what the
+    vector equation above means geometrically (what does it physically
+    say about the relationship among $dx$, $dy$, $dr$, and $d\theta$)?
+    It's OK if your answer is not perfect, rather for this part of the
+    problem just do your best to visualize geometrically what the vector
+    equation above means.
+:::
+
+
+---
+
+
+## Graphing Transformed Equations
+
+You've spent a lot of time in your past graphing equations of the form
+$y=f(x)$. Let's now graph equations of the form $r=f(\theta)$ in the
+$xy$ plane.
+
+
+---
+
+
+::: {.exercise}
+**Exercise** 
+What use does a function like $r=f(\theta)$ have? See [^2].
+:::
+
+
+---
+
+
+::: {#exr-}
+In the $\theta r$ plane, graph the curve $r=\sin \theta$ for
+$\theta\in[0,2\pi]$ (make a table where you pick several values for
+$\theta$ and then compute $r$). Then graph the curve $r=\sin\theta$ for
+$\theta\in[0,2\pi]$ in the $xy$ plane (add to your table the
+corresponding $x$ and $y$ values). The graphs should look very
+different. If one looks like a sine wave, and the other looks like a
+circle, you're on the right track. Here's the start of a table to help
+you, as well as the axes you'll need to put your graphs on.
+
+|    $\theta$      |               $r$                |                  $x=r\cos\theta$                  |               $y=r\sin\theta$|
+|:-----------------:|:---------------------------------:|:---------------------------------------------------|:--------------------------------------------:|
+|       $0$        |           $\sin(0)=0$            |                        $0$                        |                     $0$|
+| $\frac{\pi}{6}$  | $\sin\frac{\pi}{6}=\frac{1}{2}$  | $\frac{1}{2}\cos\frac{\pi}{6}=\frac{\sqrt{3}}{4}$ |  $\frac{1}{2}\sin\frac{\pi}{6}=\frac{1}{4}$|
+| $\frac{\pi}{4}$  |      $\frac{\sqrt{2}}{2}$        | $\frac{\sqrt{2}}{2}\cos\frac{\pi}{4}=\frac{1}{2}$ |                $\frac{1}{2}$|
+| $\frac{\pi}{3}$  |                                  |                                                   | |
+| $\frac{\pi}{2}$  |                                  |                                                   |
+|    $\vdots$      |            $\vdots$              |                     $\vdots$                      |                   $\vdots$|
+
+
+
+::: {.column-margin}
+
+![](support/chapter_three_03.png)
+
+:::
+
+
+:::
+
+
+---
+
+
+In general, to construct a graph of a polar curve in the $xy$ plane, we
+create an $r,\theta$ table. We choose values for $\theta$ that will make
+it easy to compute any trig functions involved. If you need to, add $x$
+and $y$ to your table before plotting the location of the polar point in
+the $xy$ plane. Then connect the points in a smooth manner, making sure
+that your radius grows or shrinks appropriately as your angle increases.
+Ask me in class to show you some animations of this, or you can see
+these animations before class if you open up the Mathematica Technology
+Introduction in I-Learn.
+
+
+---
+
+
+::: {#exr-}
+Graph the polar curve $r=2+2\cos\theta$ in the $xy$ plane.
+:::
+
+
+---
+
+
+::: {#exr-}
+Graph the polar curve $r=2\sin 3\theta$ in the $xy$ plane. \[Hint:
+You'll want to chose values for theta so that $3\theta$ hits all
+multiples of ninety degrees, the places where $r$ attains it maximums
+and minimums.\]
+:::
+
+
+---
+
+
+::: {#exr-}
+In this problem we'll use Mathematica to plot the polar curve
+$r=a\cos( n\theta)$ for various values of $a$ and $n$.
+
+1.  Use the command PolarPlot\[\] to plot the curve $r=3\cos 2\theta$
+    for $0\leq \theta\leq 2\pi$.
+
+2.  Use the command ParametricPlot\[\] to plot the curve
+    $r=3\cos 2\theta$ for the same bounds. We know that $x=r\cos\theta$
+    and $y=r\sin\theta$, so you just need to plot
+    $\vec r(t) =\left<(3\cos 2\theta)\cos\theta, (3\cos 2\theta)\sin\theta \right>$.
+
+3.  Use your code above to graph $r=3\cos(n\theta)$ for
+    $0\leq \theta\leq 2\pi$ for each integer $n$ from 2 to 8. What
+    patterns do you see? Make a conjecture and then plug in higher
+    values for $n$ to see if you are correct.
+
+4.  With software you can quickly change parts of a function to see how
+    they affect behavior. In the function $r=a\cos( n\theta)$, how does
+    the graph change if instead of having $a=3$ you pick $a$ to be
+    another number? What happens if you pick $n$ to be something other
+    than an integer? What happens if you change $\cos$ to $\sin$?
+:::
+
+
+---
+
+
+## Slopes and Arc Length
+
+
+---
+
+
+::: {#exr-}
+We saw in some previous problems that for polar coordinates we can
+express the differentials $dx$ and $dy$ using the vector equation
+$$
+\begin{pmatrix}dx\\dy\end{pmatrix} = \begin{pmatrix}\cos\theta \\ \sin\theta\end{pmatrix}dr+\begin{pmatrix}-r\sin\theta\\r\cos\theta\end{pmatrix}d\theta.
+$$
+
+1.  Use the vector equation above to compute $\dfrac{dx}{d\theta}$ and
+    $\dfrac{dy}{d\theta}$ in terms of $r$ and $\dfrac{dr}{d\theta}$, if we
+    assume that $r$ is a function of $\theta$.
+
+
+::: {.column-margin}
+
+Hint: Just multiply everything out and divide by $d \theta$.
+
+:::
+
+
+
+2.  Explain why the slope of a tangent line in the $xy$ plane to the
+    curve $r=f(\theta)$ is
+    $$
+    \dfrac{dy}{dx} = \dfrac{f'(\theta)\sin\theta+f(\theta)\cos\theta}{f'(\theta)\cos\theta-f(\theta)\sin\theta}.
+    $$
+:::
+
+
+---
+
+
+For parametric curves $\vec r(t) = (x(t),y(t))$, the slope of the curve
+is $$\frac{dy}{dx}=\frac{dy/dt}{dx/dt}.$$ A polar curve of the form
+$r=f(\theta)$ is just the parametric curve
+$(x,y) = (f(\theta)\cos\theta,f(\theta)\sin\theta)$. The previous
+problem showed us that we can find the slope by computing
+$$\frac{dy}{dx}=\frac{dy/d\theta}{dx/d\theta}.$$
+
+
+---
+
+
+::: {#exr-}
+Consider the polar curve $r=3+2\cos \theta$. Start by graphing this
+curve in the $xy$ plane.
+
+1.  Remember that $x=r\cos\theta$ and $y=r\sin\theta$. Compute
+    $dx/d\theta$ and $dy/d\theta$.
+
+2.  Find the slope $dy/dx$ of the curve at $\theta=\pi/2$.
+
+3.  Give both a vector equation of the tangent line, and a Cartesian
+    equation of the tangent line at $\theta=\pi/2$.
+:::
+
+
+---
+
+
+The above process works with any change-of-coordinates.
+
+
+---
+
+
+::: {#exr-}
+Consider the parabola $v=u^2$ and the change-of-coordinates $x=2u+v$,
+$y=u-2v$.
+
+1.  Construct a graph of the parabola in the $xy$ plane.
+
+2.  Compute both $dx/du$ and $dy/du$. Then find the slope $dy/dx$ of the
+    parabola at $u=1$.
+
+3.  Give both a vector equation of the tangent line, and a Cartesian
+    equation of the tangent line at $u=1$.
+:::
+
+
+---
+
+
+We showed in the curves section that you can find the arc length for a
+parametric curve by using the formula
+$$s=\int_a^b\sqrt{\left(\frac{dx}{dt}\right)^2+\left(\frac{dy}{dt}\right)^2}\ dt.$$
+If we replace $t$ with $\theta$, this becomes a formula for the arc
+length of a curve given in polar coordinates.
+
+
+---
+
+
+::: {#exr-}
+Set up (do not evaluate) an integral formula to compute each of the
+following (draw the curve to be sure your bounds are correct - getting
+the right bounds is perhaps the toughest part of this problem.):
+
+1.  The length of one petal of the rose $r=3\cos 2\theta$.
+
+2.  The length of the entire rose $r=2\sin 3\theta$.
+:::
+
+
+---
+
+
+## Area from Double Integrals
+
+We've now seen one example of how we can use a change-of-coordinates to
+compute an integral, namely to find arc length. You've actually been
+using a change-of-coordinates since first semester calculus, every time
+you performed a substitution to complete an integral. The next problem
+has you revisit this, and notice something crucial about differentials.
+
+
+---
+
+
+::: {#exr-}
+Consider the integral $\displaystyle\int_{-1}^{2} e^{-3x}\, dx$.
+
+1.  To complete this integral we use the substitution $u=-3x$. Solve for
+    $x$ and compute the differential $dx$.
+
+2.  Now perform the substitution, filling in the missing parts of
+    $$\int_{x=-1}^{x=2} e^{-3x}\, dx = \int_{u=?}^{u=?} e^{u}? du.$$ To
+    find the $u$ bounds, just ask, "If $x=-1$, then $u=?$" Don't spend
+    any time completing the integral, rather just focus on completing
+    the substitution above.
+
+
+::: {.column-margin}
+
+Note: When a definite integral ends with $du$, the bounds should be in terms of $u$. Many of you have always ignored this step, and instead would first complete $\int{e^{u} \text{ ?}}du$ without bounds, replace $u$ with $-3x$, and then finish. We need the approach on the left in high dimensions.
+
+:::
+
+
+
+3.  The $x$ values range from $-1$ to $2$. This is a directed interval
+    whose width is 3 units, pointing from left to right along the
+    $x$-axis (shown below).
+
+    ![](support/chapter_three_04.png)
+
+    Our substitution $u=-3x$ transforms this directed interval into a
+    different interval along the $u$-axis. Draw the transformed interval
+    below.
+
+    ![](support/chapter_three_05.png)
+
+4.  How long is the new interval along the $u$-axis? What does your
+    differential equation $dx=-\frac{1}{3}du$ have to do with this
+    problem? What does the negative sign do?
+:::
+
+
+---
+
+
+We've now seen that the differential equation $dx = \frac{dx}{du}du$
+tells us how to relate lengths along the $u$-axis to lengths along the
+$x$-axis. The next two problems have you focus on how a two dimensional
+change-of-coordinates helps us connect areas in the $uv$ plane to areas
+in the $xy$ plane.
+
+
+---
+
+
+::: {#exr-}
+Consider the change-of-coordinates $x=2u$, $y=3v$.
+
+1.  The lines $u=0,u=1,u=2$ and $v=0,v=1,v=2$ correspond to lines in the
+    $xy$ plane. Draw these lines in the $xy$-plane ($v=1$ is done for
+    you).
+
+
+::: {.column-margin}
+
+\[Hint: One option is to find the $xy$ coordinates of the $(u, v)$ points $(0, 0), (0, 1), (0, 2)$ and connect the dots to make a line. Then repeat with the (u, v) coordinates $(1, 0), (1, 1), (1, 2)$ and draw another line. Eventually you’ll have a grid.\]
+
+:::
+
+
+![](support/chapter_three_06.png)
+
+2.  The box in the $uv$ plane with $0\leq u\leq 1$ and $1\leq v\leq 2$
+    corresponds to a box in the $xy$ plane. Shade this box in the $xy$
+    plane and find its area.
+
+3.  Compute the differentials $dx$ and $dy$. State them using the vector
+    form
+    $$\begin{pmatrix}dx\\dy\end{pmatrix} = \begin{pmatrix} ?\\ ?\end{pmatrix}du+\begin{pmatrix}?\\?\end{pmatrix}dv$$
+
+4.  What do the two vectors above have to do with your picture?
+
+5.  Draw the box given by $-1\leq u\leq 1$ and $-1\leq v\leq 1$ in both
+    the $uv$-plane and $xy$-plane. State the area $A_{uv}$ of this box
+    in the $uv$-plane, and then state the area $A_{xy}$ of the
+    corresponding rectangle in the $xy$-plane.
+
+6.  Consider the circle $u^2+v^2=1$, whose area inside is $A_{uv}=\pi$.
+    Guess the area $A_{xy}$ inside the corresponding ellipse in the $xy$
+    plane. Explain.
+:::
+
+
+---
+
+
+Before we continue, we need a quick way to compute the area of a
+parallelogram. Our work with vectors gives us all the tools we need to
+tackle this problems, so the proof of the next theorem is 100 percent
+within our reach. Proving the following theorem is the next problem.
+
+::: theorem
+**Theorem 3.3. **
+The area of a parallelogram whose edges are parallel to the two vectors
+$(a,b)$ and $(c,d)$ is given by $|ad-bc|$.
+:::
+
+
+---
+
+
+::: {#exr-}
+Suppose a parallelogram has edges that are parallel to the vectors
+$\vec u=(a,b)$ and $\vec v=(c,d)$. Prove that the area of this
+parallelogram is given by $|ad-bc|$. If you want some help, here are
+some steps you can follow:
+
+1.  Draw the parallelogram. Add to your picture the projection of
+    $\vec u$ onto $\vec v$, so $\vec u_{\parallel \vec v}$. Then include
+    the component of $\vec u$ that is orthogonal to $\vec v$, so
+    $\vec u_{\perp \vec v}$.
+
+2.  Explain why the area is $A = |\vec v||\vec u_{\perp \vec v}|$. The
+    base length is $|\vec v|$ and the height is the magnitude of
+    $\vec u_{\perp \vec v}$.
+
+3.  Compute $\vec u_{\perp \vec v}$ (there are several ways).
+
+4.  Compute both lengths, multiply them together, and then simplify down
+    until you get $\sqrt{(ad-bc)^2}$, which equals $|ad-bc|$. This might
+    be long.
+:::
+
+
+---
+
+
+Whether you are able to complete the proof above or not, let's practice
+using the result in another problem.
+
+
+---
+
+
+::: {#exr-}
+For each of the three problems below, you'll want to first find the area
+of an appropriate parallelogram (using $|ad-bc|$).
+
+1.  A parallelogram has vertices $(0,0)$, $(-2,5)$, $(3,4)$, and
+    $(1,9)$. Find its area.
+
+2.  Find the area of the triangle with vertices $(0,0)$, $(-2,5)$, and
+    $(3,4)$.
+
+3.  Find the area of the triangle with vertices $(-3,1)$, $(-2,5)$, and
+    $(3,4)$.
+:::
+
+
+---
+
+
+We're now use areas of parallelograms to analyze a
+change-of-coordinates.
+
+
+---
+
+
+::: {#exr-}
+Consider the change-of-coordinates $x=2u+v$, $y=u-2v$.
+
+1.  The lines $u=0,u=1,u=2$ and $v=0,v=1,v=2$ correspond to lines in the
+    $xy$ plane. Draw these lines in the $xy$-plane (the line $v=1$ is
+    drawn for you). \[Hint: One option is to find the $xy$ coordinates
+    of the $(u,v)$ points $(0,0)$, $(0,1)$, $(0,2)$, $(1,0)$, $(1,1)$,
+    etc., and then just connect the dots to make a rotated grid.\]
+
+    ![](support/chapter_three_07.png)
+
+2.  The box in the $uv$ plane with $0\leq u\leq 1$ and $1\leq v\leq 2$
+    should correspond to a parallelogram in the $xy$ plane. Shade this
+    parallelogram in your picture above.
+
+3.  Compute the differentials $dx$ and $dy$. State them using the vector
+    form
+    $$\begin{pmatrix}dx\\dy\end{pmatrix} = \begin{pmatrix} ?\\ ?\end{pmatrix}du+\begin{pmatrix}?\\?\end{pmatrix}dv$$
+    What do the two vectors above have to do with your picture?
+
+4.  Show that the area of the parallelogram formed using these two
+    vectors is 5. What does this area have to do with this problem? How
+    would you describe the change in area between the graph in the $uv$
+    plane, and the graph in the $xy$ plane?
+:::
+
+
+---
+
+
+The next problem has us analyze the integrals $\int_C dx$ and
+$\int_C dy$, and from them develop a way to compute area using double
+integrals.
+
+
+---
+
+
+::: {#exr-}
+Consider the portion of the ellipse parametrized by
+$\vec r(t) = (3\cos t, 4\sin t)$ for $0\leq t\leq \pi/2$ (so $x=3\cos t$
+and $y=4\sin t$).
+
+1.  Draw the curve, paying attention to the given bounds.
+
+2.  The integral $\int_C dx$ literally says "Sum up little changes in
+    $x$." Adding up little changes in $x$ gives the total change in $x$.
+    For this problem note that $dx = -3\sin t dt$. Now compute
+    $\displaystyle\int_C dx=\int_{t=0}^{t=\pi/2}dx = \displaystyle\int_{t=0}^{t=\pi/2}-3\sin t dt$
+    and verify that it gives the physical change in $x$ from $t=0$ to
+    $t=\pi/2$.
+
+3.  Compute both $dy$ and then $\displaystyle\int_{t=0}^{t=\pi/2}dy$. Explain how
+    you could obtain this answer without doing any integration.
+
+4.  Give the values of $\displaystyle\int_{t=\pi}^{t=2\pi}dx$ and
+    $\displaystyle\int_{t=\pi}^{t=2\pi}dy$ without any integration.
+:::
+
+
+---
+
+
+::: {#exr-}
+Consider the region $R$ between the functions $y=x^2$ and $y=-x$ for
+$0\leq x\leq 3$. Draw both functions and shade the region $R$. Your goal
+in this problem is to explain why the iterated integral
+$\displaystyle\int_{x=0}^{x=3}\left(\int_{y=-x}^{y=x^2} dy \right)dx$ gives the
+area of the region $R$.
+
+1.  Compute the integral $\displaystyle\int_{y=-x}^{y=x^2}dy$ for arbitrary $x$.
+    Then explain what physical quantity this integral measures. See the
+    margin if you need help.
+
+
+::: {.column-margin}
+
+Pick a value of $x$, such as $x=2$. The inner integral $int_{y=-x}^{y=x^2}dy$ adds up little changes in $y$ for that value. Compute this integral when $x=2$ (so $\displaystyle \int_{y=4}^{y=2}dy$) to verify that you get a total change in $y$ of $6$ units, the vertical distance between two points $(2,-2)$ and $(2,4)$. Draw a vertical line segment inside your region that connects these two points. Then repeat this for various other values of $x$, adding appropriate segments.
+
+:::
+
+
+2.  Recall that $dx$ is a small width. When we multiply the previous
+    integral by this width $dx$, we will obtain the area of a small
+    region. Construct a picture that includes the original region $R$
+    together with the small region whose area is given by
+    $dA=\displaystyle\left(\int_{y=-x}^{y=x^2} dy \right)dx$.
+
+3.  Explain why
+    $\displaystyle\int_{x=0}^{x=3}\left(\int_{y=-x}^{y=x^2} dy \right)dx$ gives
+    the area of the region $R$.
+:::
+
+
+---
+
+
+::: {#exr-}
+Consider the double integral
+$$\int_{y=-1}^{y=2}\left(\int_{x=y^2}^{x=y+2}dx\right)dy.$$
+
+1.  The bounds in the integral above describe a region in $xy$ plane
+    where $-1\leq y\leq 2$ and $y^2\leq x\leq y+2$. Sketch this region.
+
+
+::: {.column-margin}
+
+Draw the four curves $−1 = y$, $y = 2$, $y2 = x$, and $x = y + 2$, and then shade the appropriate region that satisfies all 4 inequalities.
+
+:::
+
+
+2.  Consider the inner integral $\int_{x=y^2}^{x=y+2}dx$. This integral
+    adds up changes in $x$, so gives a total $x$ distance? Add to your
+    sketch several line segments whose widths are given by this
+    integral.
+
+3.  When we multiply a width $\int_{x=y^2}^{x=y+2}dx$ by a small height
+    $dy$, we get a little bit of area $dA$. Pick a value $y$ between
+    $-1$ and $2$, and then at that height draw a small rectangle whose
+    area is given by $dA = \left(\int_{x=y^2}^{x=y+2}dx\right) dy$.
+
+4.  Adding up little bits of area gives total area, so the double
+    integral at the start of this problem gives an area. Compute the
+    integral.
+:::
+
+
+---
+
+
+::: {#exr-}
+The double integral
+$\displaystyle\int_{x=a}^{x=b}\left(\int_{y=g(x)}^{y=f(x)} dy \right)dx$ computes
+the area of a region in the $xy$ plane that you should be quite familiar
+with. Compute the inner integral $\int_{y=g(x)}^{y=f(x)} dy$ to obtain
+the single variable formula you should be more familiar with. Provide a
+sketch of the region, using some specific functions to illustrate this
+abstract idea.
+:::
+
+
+---
+
+
+Since area is a two dimensional quantity, a double integral provides a
+natural way to compute the area. The above problems have shown that the
+area $A$ of a region $R$ can be found by adding up little bits of area
+using any of
+$$A=\displaystyle\int_{x=a}^{x=b}\left(\int_{y=g(x)}^{y=f(x)} dy \right)dx=\displaystyle\int_{y=c}^{y=d}\left(\int_{x=a(y)}^{x=b(y)} dx \right)dy.$$
+We call these iterated integrals, as we iteratively give the bounds for
+each variable. Notice that in each of the integrals above, we took a
+slice of the region, thickened it up to get a thin rectangle whose area
+was $dA$, and then found the area by adding up these thin rectangles.
+
+Another way to compute the area of a region $R$ is overlay the region
+with a rectangular grid, where $dx$ and $dy$ are the distances between
+the vertical and horizontal lines of the grid. To find the area of the
+region, we first determine which of the rectangles contains a portion of
+the region $R$, and then add up the areas of of all such rectangles.
+This will overestimate the area, but we then use limits to shrink both
+$dx$ and $dy$ to zero to obtain the area.
+
+
+---
+
+
+:::: {#exr-}
+Consider the polar curve $r=1+\cos\theta$. We will use the approach
+described above this problem to estimate the area of region $R$ that is
+inside this polar curve. The bounds for each graph below are
+$-1\leq x\leq 2$ and $-2\leq y\leq 2$. To present this problem in class,
+please print this page so you can appropriately shade things as asked
+below.
+
+![](support/chapter_three_08)
+
+1.  For the first picture above, there are 10 rectangles (shaded) that
+    contain a portion of the region $R$. Each of these rectangles has
+    area $dA=dxdy=(1)(1) = 1$, which means an overestimate for the area
+    of $R$ is $A\approx 10 \, dA = 10(1)=10$.
+
+2.  Now use the middle picture above (where $dx=dy=.5$) to shade and
+    then count the number of rectangles that contain a portion of $R$.
+    What is the area $dA$ of each little rectangle. Finish by giving an
+    estimate for $A$.
+
+3.  Now use the last picture with $dx=dy=.2$ to estimate the area of
+    $R$.
+
+4.  How can we obtain the exact value for the area of $R$?
+::::
+
+
+---
+
+
+We've been considering double integrals of the form
+$$\displaystyle\int_{x=a}^{x=b}\left(\int_{y=g(x)}^{y=f(x)} dy \right)dx\quad\text{and}\quad\displaystyle\int_{y=c}^{y=d}\left(\int_{x=a(y)}^{x=b(y)} dx \right)dy.$$
+These integrals give us the area of a region $R$ in the $(x,y)$ plane.
+Setting up the bounds for these integrals requires being able to
+describe the bounds of the region using inequalities of the form
+$a\leq x\leq b$ and $g(x)\leq y\leq f(x)$, or of the form
+$c\leq y\leq d$ and $a(y)\leq y\leq b(y)$. This can become a problem if
+the region is not easily described using rectangular coordinates.
+
+
+---
+
+
+::: {#exr-}
+Shade the region in the $xy$ plane described by each set of
+inequalities.
+
+1.  $0\leq \theta \leq \pi/4$ and $0\leq r\leq 4$
+
+2.  $0\leq x\leq 3$ and $0\leq y\leq \sqrt{9-x^2}$
+
+3.  $-\pi/6\leq \theta \leq \pi/6$ and $0\leq r\leq 2\cos 3\theta$
+
+4.  $0\leq \theta \leq 2\pi$ and $2 \leq r\leq 5+2\cos\theta$
+:::
+
+
+---
+
+
+Our goal now is to learn how to use double integrals to compute area if
+the region is easily described using polar coordinates instead of
+rectangular coordinates. Basically, we need to perform a substitution
+from $(x,y)$ to $(r,\theta)$ coordinates. Earlier we saw that for the
+change-of-coordinates $x=2u+v$, $y=u-2v$, we can write the differentials
+$dx$ and $dy$ in the vector form
+$$\begin{pmatrix}dx\\dy\end{pmatrix} = \begin{pmatrix}2\\ 1\end{pmatrix}du+\begin{pmatrix}1 \\-2\end{pmatrix}dv.$$
+The area of the parallelogram formed from the two vectors above, namely
+5, gave us the scale factor that connected areas in the $xy$ plane to
+areas in the $uv$ plane. A rectangle with width $du$ and height $dv$ in
+the $uv$ plane would have an area 5 times larger when transformed to the
+$xy$ plane. We can write this as $dA_{xy} = 5 dudv$. The next problem
+has use repeat this process with polar coordinates.
+
+
+---
+
+
+::: {#exr-}
+Consider the change-of-coordinates $x=r\cos \theta$, $y=r\sin\theta$.
+
+1.  The lines $r=1,r=2,r=3$ and
+    $\theta=0,\theta=\frac{\pi}{6},\theta=\frac{\pi}{3}$ correspond to
+    circles and lines in the $xy$ plane. Draw these circles and lines in
+    the $xy$-plane.
+
+2.  The box in the $r\theta$ plane with $2\leq r\leq 3$ and
+    $\frac{\pi}{6}\leq \theta\leq \frac{\pi}{3}$ corresponds to a region
+    in the $xy$ plane. Shade this region in the $xy$ plane.
+
+3.  Compute the differentials $dx$ and $dy$ and give them in vector form
+    $$\begin{pmatrix}dx\\dy\end{pmatrix} = \begin{pmatrix} ?\\ ?\end{pmatrix}dr+\begin{pmatrix}?\\?\end{pmatrix}d\theta.$$
+
+4.  We know that the area of a parallelogram with edges given by $(a,b)$
+    and $(c,d)$ is $|ad-bc|$. Apply this formula to show that the area
+    of a parallelogram whose edges are given by the two vectors above is
+    $|r|$.
+:::
+
+
+---
+
+
+Did you obtain $|r|$ in the last step above? This means that a little
+rectangle in the $r\theta$ plane will have its area increased by a scale
+factor of $r$ when transforming the region to the $xy$ plane. We can
+express this as $dA_{xy}=rdrd\theta$, or just $dA=rdrd\theta$. The next
+problem gives us a geometric proof of the same fact.
+
+
+---
+
+
+::: {#exr-}
+Let $(r,\theta)$ be an arbitrary point. Our goal is to develop a formula
+for the area of the region $R$ in the $xy$ plane where the radius ranges
+from $r$ to $r+dr$ and the angle ranges from $\theta$ to
+$\theta +d\theta$, shown in the diagram to the right. Copy a similar
+diagram on to your paper and then do the following.
+
+
+::: {.column-margin}
+
+A small polar rectangle, when transformed into the xy plane, looks like a rectangle whose width and height are shaded red below.
+
+![](support/chapter_three_09.png)
+
+Notice that the rectangle's area will increase as $r$ increases.
+
+:::
+
+
+1.  Add the labels $r$, $\theta$, $dr$, $d\theta$, $r+dr$, and
+    $\theta +d\theta$ to appropriate places in your diagram.
+
+2.  The shaded region is approximately a rectangle. Explain why the area
+    of this rectangle is $dA=rdrd\theta$ by first finding the width and
+    height.
+:::
+
+
+---
+
+
+The area of a region $R$ in the $xy$ plane can be found using the double
+integral $A=\int\int_R dA$. If it's easy to describe the bounds using
+rectangular coordinates, then we can use either
+$A=\int_{a}^{b}\left(\int_{g(x)}^{f(x)} dy \right)dx$ or
+$A=\int_{c}^{d}\left(\int_{a(y)}^{b(y)} dx \right)dy.$ The next problem
+gives us a formula for computing areas of regions that are easy to
+describe using polar coordinates.
+
+
+---
+
+
+::: {#exr-}
+Consider the region $R$ in the $xy$ plane bounded by
+$\alpha\leq \theta\leq \beta$ and $0\leq r\leq f(\theta)$.
+
+
+::: {.column-margin}
+
+Here’s a typical region with $\alpha \leq \theta \leq \beta$ and $0 \leq r \leq f(θ)$. 
+
+![](support/chapter_three_10.png)
+
+
+Here’s a typical region with $\alpha \leq \theta \leq \beta$ and $r_{1} \leq r \leq r_{2}$ 
+
+![](support/chapter_three_11.png)
+
+
+:::
+
+
+1.  The area of a region $R$ in the $xy$ plane is the double integral
+    $A=\int\int_R dA$. Explain why the area of the region in the $xy$
+    plane is $$A=\int_\alpha^\beta\int_0^{f(\theta)} rdrd\theta.$$
+
+2.  Now consider the region $R$ bounded by $\alpha\leq \theta\leq \beta$
+    and $r_1(\theta)\leq r\leq r_2(\theta)$, as shown in the diagram to
+    the right. Set up a double integral that would give the area of this
+    region $R$.
+:::
+
+
+---
+
+
+Let's use what we have just developed to examine several polar
+integrals.
+
+
+---
+
+
+::: {#exr-}
+Complete both parts below.
+
+1.  Draw the region in the $xy$ plane whose area is given by the polar
+    integral $\displaystyle\int_{0}^{3\pi/2}\int_{1}^{4+3\cos \theta}rdrd\theta$.
+
+2.  Set up a double integral to find the area in the $xy$ plane that is
+    inside one petal of the curve $r=3\sin 2\theta$.
+:::
+
+
+---
+
+
+::: {#exr-}
+Find the area of the region enclosed by the positive $x$-axis and the
+spiral $r=4 \, \theta/3$ for $0\leq \theta \leq 2\pi$. The region looks
+like a snail shell.
+:::
+
+
+---
+
+
+::: {#exr-}
+Find the area enclosed by one leaf of the rose $r=5\cos 3\theta$ (a
+sketch may help you define limits for $\theta$). Compute the integral by
+hand.
+
+
+::: {.column-margin}
+
+You may need the power reduction formula $\cos^{2}(x) = \dfrac{1 + \cos(2x)}{2}$.
+
+:::
+
+
+:::
+
+
+---
+
+
+For the remainder of the semester, any time an integral involves a power
+reduction formula, you may use software to finish the integral.
+
+
+---
+
+
+::: {#exr-}
+For each region $R$ described below, start by drawing the region. Then
+set up a formula involving an iterated integral to find the area of $R$.
+
+1.  $R$ is inside the cardioid $r=1+\cos \theta$ but outside the circle
+    $r=1$.
+
+2.  $R$ is inside both the circles $r=\cos \theta$ and $r=\sin \theta$.
+
+3.  $R$ is inside the circle $r=5\cos \theta$ but to the right of the
+    line $r=3\sec \theta$.
+:::
+
+[^1]: Since $V(r) = \frac{4}{3}\pi r^3$, we know $dV = 4\pi r^2 dr$. The
+    problem gave us $r=5$ m and $dr=5.02-5=0.02$ m. This means
+    $dV = 4\pi (5)^2 (.02) = 2\pi$ cubic meters. An error of $0.02$
+    meters on the radius could cause a total error of approximately 6.28
+    cubic meters in volume.
+
+[^2]: The function $r=f(\theta)$ tells us a distance from the origin,
+    based off an angle. So if something's distance from the origin
+    depends on an angle from the $x$-axis, this is exactly what we want.
+    Planetary orbits are one example, along with satellites traveling
+    around the earth, or probes around other planets. Along the same
+    lines, we can use this type of function to describe the motion of
+    electrons around an atom. It's also great for describing spirals,
+    and any object with a nice symmetric pattern centered at some point.

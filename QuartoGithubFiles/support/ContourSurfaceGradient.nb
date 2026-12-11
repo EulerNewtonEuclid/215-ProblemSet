@@ -1,0 +1,395 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 11.2' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       158,          7]
+NotebookDataLength[     13784,        387]
+NotebookOptionsPosition[     12330,        358]
+NotebookOutlinePosition[     12728,        374]
+CellTagsIndexPosition[     12685,        371]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["Plots for Functions of two variables, so f[x,y]", "Subchapter",
+ CellChangeTimes->{{3.749350187119446*^9, 
+  3.749350211757609*^9}},ExpressionUUID->"7cfc4a33-bfd0-4c2d-ab50-\
+391a3cfd390d"],
+
+Cell["\<\
+The code below creates a contour plot and surface plot of a function of the \
+form f[x,y].  The surface plot can be created by drawing cross sections that \
+are parallel to the xz and yz plane (default).  The last plot adds a single \
+option to instead show the contours (level curves) that are parallel to the \
+xy plane.\
+\>", "Text",
+ CellChangeTimes->{{3.7493493277037497`*^9, 3.749349381630045*^9}, {
+  3.749349435784341*^9, 3.7493495229436703`*^9}, {3.7493502607986383`*^9, 
+  3.749350287848632*^9}},ExpressionUUID->"b0fe3333-50b5-4ecc-b77b-\
+06f2eb10a93b"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"f", "[", 
+   RowBox[{"x_", ",", "y_"}], "]"}], ":=", 
+  RowBox[{"9", "-", 
+   RowBox[{"x", "^", "2"}], "-", 
+   RowBox[{"y", "^", "2"}]}]}], "\[IndentingNewLine]", 
+ RowBox[{"ContourPlot", "[", 
+  RowBox[{
+   RowBox[{"f", "[", 
+    RowBox[{"x", ",", "y"}], "]"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"x", ",", 
+     RowBox[{"-", "2"}], ",", "2"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"y", ",", 
+     RowBox[{"-", "2"}], ",", "2"}], "}"}]}], "]"}], "\[IndentingNewLine]", 
+ RowBox[{"Plot3D", "[", 
+  RowBox[{
+   RowBox[{"f", "[", 
+    RowBox[{"x", ",", "y"}], "]"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"x", ",", 
+     RowBox[{"-", "2"}], ",", "2"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"y", ",", 
+     RowBox[{"-", "2"}], ",", "2"}], "}"}]}], "]"}], "\[IndentingNewLine]", 
+ RowBox[{"Plot3D", "[", 
+  RowBox[{
+   RowBox[{"f", "[", 
+    RowBox[{"x", ",", "y"}], "]"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"x", ",", 
+     RowBox[{"-", "2"}], ",", "2"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"y", ",", 
+     RowBox[{"-", "2"}], ",", "2"}], "}"}], ",", " ", 
+   RowBox[{"MeshFunctions", "\[Rule]", 
+    RowBox[{"{", 
+     RowBox[{"#3", "&"}], "}"}]}]}], "]"}]}], "Input",
+ CellChangeTimes->{{3.749349011681522*^9, 3.7493491026874733`*^9}, {
+  3.749349142603863*^9, 3.749349142862081*^9}, {3.749349190397665*^9, 
+  3.74934919735098*^9}, {3.749349263516403*^9, 3.749349301041177*^9}, {
+  3.749349530008349*^9, 
+  3.749349535388476*^9}},ExpressionUUID->"ff969b33-ede5-40f9-89ca-\
+244f470631aa"],
+
+Cell["\<\
+The code below computes the gradient of f, provides a vector field plot, and \
+shows the vector field together with the contour plot. \
+\>", "Text",
+ CellChangeTimes->{{3.7493493975725393`*^9, 
+  3.749349428461876*^9}},ExpressionUUID->"784a7eb0-292c-4134-a94c-\
+78a9c2b54538"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"f", "[", 
+   RowBox[{"x_", ",", "y_"}], "]"}], ":=", 
+  RowBox[{"9", "-", 
+   RowBox[{"x", "^", "2"}], "-", 
+   RowBox[{"y", "^", "2"}]}]}], "\[IndentingNewLine]", 
+ RowBox[{"gradf", "=", 
+  RowBox[{"D", "[", 
+   RowBox[{
+    RowBox[{"f", "[", 
+     RowBox[{"x", ",", "y"}], "]"}], ",", 
+    RowBox[{"{", 
+     RowBox[{"{", 
+      RowBox[{"x", ",", "y"}], "}"}], "}"}]}], "]"}]}], "\[IndentingNewLine]", 
+ RowBox[{"VectorPlot", "[", 
+  RowBox[{"gradf", ",", 
+   RowBox[{"{", 
+    RowBox[{"x", ",", 
+     RowBox[{"-", "2"}], ",", "2"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"y", ",", 
+     RowBox[{"-", "2"}], ",", "2"}], "}"}], ",", 
+   RowBox[{"VectorScaling", "\[Rule]", "Automatic"}], ",", 
+   RowBox[{"VectorColorFunction", "\[Rule]", "None"}]}], 
+  "]"}], "\[IndentingNewLine]", 
+ RowBox[{"Show", "[", "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{"ContourPlot", "[", 
+    RowBox[{
+     RowBox[{"f", "[", 
+      RowBox[{"x", ",", "y"}], "]"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"x", ",", 
+       RowBox[{"-", "2"}], ",", "2"}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"y", ",", 
+       RowBox[{"-", "2"}], ",", "2"}], "}"}]}], "]"}], ",", 
+   "\[IndentingNewLine]", 
+   RowBox[{"VectorPlot", "[", 
+    RowBox[{"gradf", ",", 
+     RowBox[{"{", 
+      RowBox[{"x", ",", 
+       RowBox[{"-", "2"}], ",", "2"}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"y", ",", 
+       RowBox[{"-", "2"}], ",", "2"}], "}"}], ",", 
+     RowBox[{"VectorScaling", "\[Rule]", "Automatic"}], ",", 
+     RowBox[{"VectorColorFunction", "\[Rule]", "None"}]}], "]"}]}], 
+  "\[IndentingNewLine]", "]"}]}], "Input",
+ CellChangeTimes->{{3.749349011681522*^9, 3.7493491026874733`*^9}, {
+   3.749349142603863*^9, 3.749349142862081*^9}, {3.749349190397665*^9, 
+   3.74934919735098*^9}, {3.749349263516403*^9, 3.749349301041177*^9}, {
+   3.749349392352283*^9, 3.749349392923689*^9}, {3.749349545810198*^9, 
+   3.749349565217944*^9}, 3.854723792404337*^9, {3.854723997218108*^9, 
+   3.854724004419072*^9}},ExpressionUUID->"f39929ad-1cda-46ef-bcea-\
+f844a0302f7d"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Plots for Functions of three variables, so f[x,y,z]", "Subchapter",
+ CellChangeTimes->{{3.749350219395944*^9, 
+  3.749350224796027*^9}},ExpressionUUID->"a9fe28f6-877b-4bc8-9fa4-\
+9fa7462e07b6"],
+
+Cell["\<\
+For functions of the form f[x,y,z], constructing a 4D plot to show the entire \
+surface is not coded into software by default. Instead, we construct contours \
+(level surfaces) using the ContourPlot3D command. Adding an \
+\[OpenCurlyDoubleQuote]Opacity\[CloseCurlyDoubleQuote] command allows us to \
+see through the surfaces to get a better view. \
+\>", "Text",
+ CellChangeTimes->{{3.749349581032228*^9, 3.749349629771158*^9}, {
+  3.749349684941841*^9, 3.749349708362237*^9}, {3.74935030669905*^9, 
+  3.749350333526651*^9}},ExpressionUUID->"7c160264-37f2-4589-8a82-\
+3ec19a6f11b4"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"f", "[", 
+   RowBox[{"x_", ",", "y_", ",", "z_"}], "]"}], ":=", 
+  RowBox[{
+   RowBox[{"x", "^", "2"}], "+", 
+   RowBox[{"y", "^", "2"}], "-", 
+   RowBox[{"z", "^", "2"}]}]}], "\[IndentingNewLine]", 
+ RowBox[{"ContourPlot3D", "[", 
+  RowBox[{
+   RowBox[{"f", "[", 
+    RowBox[{"x", ",", "y", ",", "z"}], "]"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"x", ",", 
+     RowBox[{"-", "5"}], ",", "5"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"y", ",", 
+     RowBox[{"-", "5"}], ",", "5"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"z", ",", 
+     RowBox[{"-", "5"}], ",", "5"}], "}"}]}], "]"}], "\[IndentingNewLine]", 
+ RowBox[{"ContourPlot3D", "[", 
+  RowBox[{
+   RowBox[{"f", "[", 
+    RowBox[{"x", ",", "y", ",", "z"}], "]"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"x", ",", 
+     RowBox[{"-", "5"}], ",", "5"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"y", ",", 
+     RowBox[{"-", "5"}], ",", "5"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"z", ",", 
+     RowBox[{"-", "5"}], ",", "5"}], "}"}], ",", " ", 
+   RowBox[{"ContourStyle", "\[Rule]", 
+    RowBox[{"Opacity", "[", "0.5", "]"}]}]}], "]"}]}], "Input",
+ CellChangeTimes->{{3.7493496478753767`*^9, 3.749349676712862*^9}, {
+  3.7493497143962927`*^9, 
+  3.7493497633493223`*^9}},ExpressionUUID->"8c1059fa-c32f-434f-a49e-\
+6347257019b9"],
+
+Cell["\<\
+We can specify a specific contour, a list of contours, or increase the number \
+of contours, with the Contours option. \
+\>", "Text",
+ CellChangeTimes->{{3.7493497996296997`*^9, 3.749349825272255*^9}, {
+  3.749349918396693*^9, 3.7493499458840017`*^9}, {3.74935034487499*^9, 
+  3.7493503589400454`*^9}},ExpressionUUID->"66108af5-70bc-4b4f-b718-\
+ad1172d8731e"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"f", "[", 
+   RowBox[{"x_", ",", "y_", ",", "z_"}], "]"}], ":=", 
+  RowBox[{
+   RowBox[{"x", "^", "2"}], "+", 
+   RowBox[{"y", "^", "2"}], "-", 
+   RowBox[{"z", "^", "2"}]}]}], "\[IndentingNewLine]", 
+ RowBox[{"ContourPlot3D", "[", 
+  RowBox[{
+   RowBox[{"f", "[", 
+    RowBox[{"x", ",", "y", ",", "z"}], "]"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"x", ",", 
+     RowBox[{"-", "5"}], ",", "5"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"y", ",", 
+     RowBox[{"-", "5"}], ",", "5"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"z", ",", 
+     RowBox[{"-", "5"}], ",", "5"}], "}"}], ",", 
+   RowBox[{"Contours", "\[Rule]", 
+    RowBox[{"{", "0", "}"}]}]}], "]"}], "\[IndentingNewLine]", 
+ RowBox[{"ContourPlot3D", "[", 
+  RowBox[{
+   RowBox[{"f", "[", 
+    RowBox[{"x", ",", "y", ",", "z"}], "]"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"x", ",", 
+     RowBox[{"-", "5"}], ",", "5"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"y", ",", 
+     RowBox[{"-", "5"}], ",", "5"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"z", ",", 
+     RowBox[{"-", "5"}], ",", "5"}], "}"}], ",", 
+   RowBox[{"Contours", "\[Rule]", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"-", "10"}], ",", "0", ",", "2", ",", "20"}], "}"}]}], ",", " ", 
+   RowBox[{"ContourStyle", "\[Rule]", 
+    RowBox[{"Opacity", "[", "0.5", "]"}]}]}], "]"}], "\[IndentingNewLine]", 
+ RowBox[{"ContourPlot3D", "[", 
+  RowBox[{
+   RowBox[{"f", "[", 
+    RowBox[{"x", ",", "y", ",", "z"}], "]"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"x", ",", 
+     RowBox[{"-", "5"}], ",", "5"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"y", ",", 
+     RowBox[{"-", "5"}], ",", "5"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"z", ",", 
+     RowBox[{"-", "5"}], ",", "5"}], "}"}], ",", 
+   RowBox[{"Contours", "\[Rule]", "8"}], ",", " ", 
+   RowBox[{"ContourStyle", "\[Rule]", 
+    RowBox[{"Opacity", "[", "0.5", "]"}]}]}], "]"}]}], "Input",
+ CellChangeTimes->{{3.749349576519869*^9, 3.749349578020988*^9}, {
+   3.749349793995831*^9, 3.749349797018506*^9}, {3.749349837564021*^9, 
+   3.749349903653071*^9}, {3.749349952149335*^9, 3.749349992929585*^9}, 
+   3.7493502328950853`*^9},ExpressionUUID->"7271ea8f-a7c3-4366-a246-\
+b294df3b46b7"],
+
+Cell["\<\
+The VectorPlot3D command will add a vector field to your contour plot, which \
+we can combine with a contour plot.\
+\>", "Text",
+ CellChangeTimes->{{3.7493500273481407`*^9, 3.749350040860158*^9}, {
+  3.749350373581115*^9, 
+  3.74935040046122*^9}},ExpressionUUID->"56c4c2f1-690c-4b09-a576-\
+b52176178ea3"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"f", "[", 
+   RowBox[{"x_", ",", "y_", ",", "z_"}], "]"}], ":=", 
+  RowBox[{
+   RowBox[{"x", "^", "2"}], "+", 
+   RowBox[{"y", "^", "2"}], "-", 
+   RowBox[{"z", "^", "2"}]}]}], "\[IndentingNewLine]", 
+ RowBox[{"gradf", "=", 
+  RowBox[{"D", "[", 
+   RowBox[{
+    RowBox[{"f", "[", 
+     RowBox[{"x", ",", "y", ",", "z"}], "]"}], ",", 
+    RowBox[{"{", 
+     RowBox[{"{", 
+      RowBox[{"x", ",", "y", ",", "z"}], "}"}], "}"}]}], 
+   "]"}]}], "\[IndentingNewLine]", 
+ RowBox[{"VectorPlot3D", "[", 
+  RowBox[{"gradf", ",", 
+   RowBox[{"{", 
+    RowBox[{"x", ",", 
+     RowBox[{"-", "5"}], ",", "5"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"y", ",", 
+     RowBox[{"-", "5"}], ",", "5"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"z", ",", 
+     RowBox[{"-", "5"}], ",", "5"}], "}"}]}], "]"}], "\[IndentingNewLine]", 
+ RowBox[{"Show", "[", "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{"ContourPlot3D", "[", 
+    RowBox[{
+     RowBox[{"f", "[", 
+      RowBox[{"x", ",", "y", ",", "z"}], "]"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"x", ",", 
+       RowBox[{"-", "5"}], ",", "5"}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"y", ",", 
+       RowBox[{"-", "5"}], ",", "5"}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"z", ",", 
+       RowBox[{"-", "5"}], ",", "5"}], "}"}], ",", " ", 
+     RowBox[{"ContourStyle", "\[Rule]", 
+      RowBox[{"Opacity", "[", "0.5", "]"}]}]}], "]"}], ",", 
+   "\[IndentingNewLine]", 
+   RowBox[{"VectorPlot3D", "[", 
+    RowBox[{"gradf", ",", 
+     RowBox[{"{", 
+      RowBox[{"x", ",", 
+       RowBox[{"-", "5"}], ",", "5"}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"y", ",", 
+       RowBox[{"-", "5"}], ",", "5"}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"z", ",", 
+       RowBox[{"-", "5"}], ",", "5"}], "}"}]}], "]"}]}], 
+  "\[IndentingNewLine]", "]"}]}], "Input",
+ CellChangeTimes->{{3.749350048671397*^9, 
+  3.749350134242505*^9}},ExpressionUUID->"be32262d-d5fb-4f14-8048-\
+e963a3c5715f"]
+}, Open  ]]
+},
+WindowSize->{808.5, 762.},
+WindowMargins->{{Automatic, 75.75}, {0, Automatic}},
+FrontEndVersion->"13.0 for Linux x86 (64-bit) (February 4, 2022)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"bcdb279c-eef1-4011-abe7-91f133d255af"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[580, 22, 195, 3, 65, "Subchapter",ExpressionUUID->"7cfc4a33-bfd0-4c2d-ab50-391a3cfd390d"],
+Cell[778, 27, 573, 10, 81, "Text",ExpressionUUID->"b0fe3333-50b5-4ecc-b77b-06f2eb10a93b"],
+Cell[1354, 39, 1537, 45, 92, "Input",ExpressionUUID->"ff969b33-ede5-40f9-89ca-244f470631aa"],
+Cell[2894, 86, 286, 6, 58, "Text",ExpressionUUID->"784a7eb0-292c-4134-a94c-78a9c2b54538"],
+Cell[3183, 94, 2089, 56, 195, "Input",ExpressionUUID->"f39929ad-1cda-46ef-bcea-f844a0302f7d"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[5309, 155, 199, 3, 65, "Subchapter",ExpressionUUID->"a9fe28f6-877b-4bc8-9fa4-9fa7462e07b6"],
+Cell[5511, 160, 591, 10, 81, "Text",ExpressionUUID->"7c160264-37f2-4589-8a82-3ec19a6f11b4"],
+Cell[6105, 172, 1325, 39, 71, "Input",ExpressionUUID->"8c1059fa-c32f-434f-a49e-6347257019b9"],
+Cell[7433, 213, 369, 7, 58, "Text",ExpressionUUID->"66108af5-70bc-4b4f-b718-ad1172d8731e"],
+Cell[7805, 222, 2210, 62, 133, "Input",ExpressionUUID->"7271ea8f-a7c3-4366-a246-b294df3b46b7"],
+Cell[10018, 286, 314, 7, 58, "Text",ExpressionUUID->"56c4c2f1-690c-4b09-a576-b52176178ea3"],
+Cell[10335, 295, 1979, 60, 154, "Input",ExpressionUUID->"be32262d-d5fb-4f14-8048-e963a3c5715f"]
+}, Open  ]]
+}
+]
+*)
+

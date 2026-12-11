@@ -1,0 +1,1491 @@
+---
+title: Boundaries
+---
+
+This unit covers the following learning objectives.
+
+1.  Determine whether a vector field has a potential. Use a potential of
+    a vector field to compute the work done by the field along a curve.
+
+2.  Use the del operator $\vec \nabla$ to compute divergence and curl of
+    a vector field.
+
+3.  Use Green's theorem to compute the circulation of a vector field
+    along a closed curve.
+
+4.  Draw parametrized surfaces and set up surface integrals to compute
+    their surface area, mass, and center-of-mass.
+
+5.  Compute the flux of a vector field across an oriented surface.
+
+6.  Verify Stokes's theorem and the Divergence theorem.
+
+These are the objectives you will be tested on in mastery-based quizzes.
+
+## The Fundamental Theorem of Line Integrals
+
+Many vector fields are the derivative of a function. When this occurs,
+computing work along a curve is extremely easy. All we have to know are
+the endpoints of the curve (the boundary of the curve), and the function
+$f$ whose derivative is the vector field. This function we call a
+potential for the vector field.
+
+::: {#def-}
+
+**Gradients and Potentials**
+
+A potential for the vector field $\vec F$ is a function $f$ whose
+gradient equals $\vec F$, so $\vec \nabla f=\vec F$.
+
+
+::: {.column-margin}
+
+[Watch a YouTube Video](http://www.youtube.com/watch?v=8Tk2pEIOnwg&list=PL04DF68E73B7ECD54&index=9&feature=plpp_video)
+
+:::
+
+
+:::
+
+
+---
+
+
+::: {#exr-}
+Let's practice finding gradients and potentials.
+
+
+::: {.column-margin}
+
+[Watch a YouTube Video](http://www.youtube.com/watch?v=8Tk2pEIOnwg&list=PL04DF68E73B7ECD54&index=9&feature=plpp_video)
+
+:::
+
+
+1.  Let $f(x,y) = x^2+3xy+2y^2$. Find $\vec \nabla f$. Then compute
+    $D^2f(x,y)$ (you should get a square matrix). What are $f_{xy}$ and
+    $f_{yx}$?
+
+2.  Consider the vector field $\vec F(x,y)=(2x+y,x+4y)$. Find the
+    derivative of $\vec F(x,y)$ (it should be a square matrix). Then
+    find a function $f(x,y)$ whose gradient is $\vec F$ (i.e.
+    $Df=\vec F$). What are $f_{xy}$ and $f_{yx}$?
+
+3.  Consider the vector field $\vec F(x,y)=(2x+y,3x+4y)$. Find the
+    derivative of $\vec F$. Why is there no function $f(x,y)$ so that
+    $Df(x,y)=\vec F(x,y)$? \[Hint: look at $f_{xy}$ and $f_{yx}$.\]
+
+::: 
+
+
+---
+
+
+
+::: {.column-margin}
+
+See @exr-secondPartialsAgree
+
+:::
+
+
+Based on your observations in the previous problem, we have the
+following key theorem.
+
+::: {#thm-}
+Let $\vec F$ be a vector field that is everywhere continuously
+differentiable. Then $\vec F$ has a potential if and only if the
+derivative $D\vec F$ is a symmetric matrix. We say that a matrix is
+symmetric if interchanging the rows and columns results in the same
+matrix (so if you replace row 1 with column 1, and row 2 with column 2,
+etc., then you obtain the same matrix).
+:::
+
+
+---
+
+
+::: {#exr-}
+For each of the following vector fields, start by computing the
+derivative. Then find a potential, or explain why none exists.
+
+
+::: {.column-margin}
+
+If you haven't yet, please watch this [Youtube video.](http://www.youtube.com/watch?v=8Tk2pEIOnwg&list=PL04DF68E73B7ECD54&index=9&feature=plpp_video)
+
+:::
+
+
+1.  $\vec F(x,y)=(2x-y, 3x+2y)$
+
+2.  $\vec F(x,y)=(2x+4y, 4x+3y)$
+
+3.  $\vec F(x,y)=(2x+4xy, 2x^2+y)$
+:::
+
+
+---
+
+
+::: {#exr-}
+For each of the following vector fields, start by computing the
+derivative. Then find a potential, or explain why none exists.
+
+
+::: {.column-margin}
+
+If you haven't yet, please watch this [Youtube video.](http://www.youtube.com/watch?v=8Tk2pEIOnwg&list=PL04DF68E73B7ECD54&index=9&feature=plpp_video)
+
+:::
+
+
+1.  $\vec F(x,y,z)=(x+2y+3z,2x+3y+4z,2x+3y+4z)$
+
+2.  $\vec F(x,y,z)=(x+2y+3z,2x+3y+4z,3x+4y+5z)$
+
+3.  $\vec F(x,y,z)=(x+yz,xz+z,xy+y)$
+:::
+
+::: {#def-}
+
+**Smooth Curve**
+
+A smooth curve is a a curve $C$ with a continuously differentiable
+parameterization $\vec r(t)$ that is never the zero vector. This
+condition requires that changes in direction happen gradually
+(derivative is continuous), and it's not possible to stop (derivative
+can't be zero) and then back up. The two conditions together prevent the
+curve from having any cusps.
+:::
+
+If a vector field has a potential, then there is an extremely simple way
+to compute work. To see this, we must first review the fundamental
+theorem of calculus. The second half of the fundamental theorem of
+calculus states,
+
+> If $f$ is continuous on $[a,b]$ and $F$ is an anti-derivative of $f$,
+> then $F(b)-F(a) = \int_a^b f(x) dx$.
+
+If we replace $f$ with $f'$, then an anti-derivative of $f'$ is $f$, and
+we can write,
+
+> If $f$ is continuously differentiable on $[a,b]$, then
+> $\displaystyle f(b)-f(a)=\int_a^b f'(x) dx.$
+
+This last version is the version we now generalize.
+
+::: {#thm-}
+
+**The Fundamental Theorem of Line Integrals**
+
+::: {.column-margin}
+
+[Watch a YouTube video](http://www.youtube.com/watch?v=5ZsCN6NN3yg&list=PL04DF68E73B7ECD54&index=11&feature=plpp_video)
+
+:::
+
+Suppose $f$ is a continuously differentiable function, defined along
+some open region containing the smooth curve $C$. Let $\vec r(t)$ be a
+parametrization of the curve $C$ for $t\in[a,b]$. Then we have
+
+$$
+f(\vec r(b))-f(\vec r(a))=\int_a^b Df(\vec r(t))D\vec r(t)\ dt.
+$$
+
+:::
+
+Notice that if $\vec F$ is a vector field, and has a potential $f$,
+which means $\vec F = Df$, then we could rephrase this theorem as
+follows.
+
+> Suppose $\vec F$ is a a vector field that is continuous along some
+> open region containing the curve $C$. Suppose $\vec F$ has a potential
+> $f$. Let $A$ and $B$ be the start and end points of the smooth curve
+> $C$. Then the work done by $\vec F$ along $C$ depends only on the
+> start and end points, and is precisely
+> $\displaystyle f(B)-f(A)=\int_C \vec F\cdot d\vec r = \int_C Mdx+Ndy.$ The work
+> done by $\vec F$ is the difference in a potential.
+
+If you are familiar with kinetic energy, then you should notice a key
+idea here. Work is a transfer of energy. As an object falls, energy is
+transferred from potential energy to kinetic energy. The total kinetic
+energy at the end of a fall is precisely equal to the difference between
+the potential energy at the top of the fall and the potential energy at
+the bottom of the fall (neglecting air resistance). So work (the
+transfer of energy) is exactly the difference in potential energy.
+
+
+---
+
+
+::: {#exr-}
+
+**Proof of Fundamental Theorem**
+
+::: {.column-margin}
+
+The proof of the fundamental theorem of line integrals is quite short. All you need is the fundamental theorem of calculus, together with the chain rule.
+
+:::
+
+Suppose $f(x,y)$ is continuously differentiable, and suppose that
+$\vec r(t)$ for $t\in[a,b]$ is a parametrization of a smooth curve $C$.
+Prove that
+$f(\vec r(b))-f(\vec r(a)) = \int_a^b Df(\vec r(t))D\vec r(t)\ dt$.
+\[Let $g(t) = f(\vec r(t))$. Why does $g(b)-g(a) = \int_a^b g'(t)dt$?
+Use the chain rule (matrix form) to compute $g'(t)$. Then just
+substitute things back in.\]
+:::
+
+
+---
+
+
+::: {#exr-}
+For each vector field and curve below, find the work done by $\vec F$
+along $C$ (compute the integral $\int_C Mdx+Ndy$ or
+$\int_C Mdx+Ndy+Pdz$).
+
+::: {.column-margin}
+
+[Watch a YouTube video](http://www.youtube.com/watch?v=5ZsCN6NN3yg&list=PL04DF68E73B7ECD54&index=11&feature=plpp_video)
+
+:::
+
+1.  Let $\vec F(x,y) = (2x+y,x+4y)$ and $C$ be the parabolic path
+    $y=9-x^2$ for $x$ from $-3$ to $2$.
+
+::: {.column-margin}
+
+See [Sage](http://aleph.sagemath.org/?z=eJxz06jQqdS01TDSqtCu1KnQNtGq1OQqyMkviS9LTS7JL4pPy0zNSdFw01EAKtQ11jHSBLIqdQx0LDU1tUHqNCx1K-KMdGCymgDJPhZ0) for a picture.
+
+:::
+
+2.  Let $\vec F(x,y,z) = (2x+yz,2z+xz,2y+xy)$ and $C$ be the straight
+    segment from $(2,-5,0)$ to $(1,2,3)$.
+
+::: {.column-margin}
+
+See [Sage](http://aleph.sagemath.org/?z=eJwVi7EKgDAMRPd-hWPSRtCIo6s_IdJBKwhFRYo0_XrT6R5372bIJFRwArbZiS3Etris2bAVBUHzxDv5L2zpfv1xhrgPO8zU6LMnRgWhdqwEhToaEF08rwALcO27aqiow4rmBwN1HWM) for a picture.
+
+:::
+
+
+\[Hint: If you parametrize the curve, then you've done the problem the
+HARD way. You don't need any parameterizations at all. Did you find a
+potential, and then plug in the end points?\]
+:::
+
+
+---
+
+
+::: {#exr-}
+Let $\vec F = (x,2yz,y^2)$. Let $C_1$ be the curve which starts at
+$(1,0,0)$ and follows a helical path $(\cos t, \sin t, t)$ to
+$(1,0,2\pi)$. Let $C_2$ be the curve which starts at $(1,0, 2\pi)$ and
+follows a straight line path to $(2,4,3)$. Let $C_3$ be any smooth curve
+that starts at $(2,4,3)$ and ends at $(0,1,2)$.
+
+
+::: {.column-margin}
+
+See [Sage](http://aleph.sagemath.org/?z=eJytkM1uhCAUhfc-hTsueMmMYNOV23mJydQYpR1SK0TItPr0hVFbm5kumnQBl597zvngUg9APKHJAT5wxImWoU440sRY78pWNx78WTevvXKulDSxpe2Mry6q8WaonrXqWtnCAdOg4zkKGlYj8gILijAhl_hIgyorbT3Ub8oPuqmiA0BjHPjQ7nR_rXGAxz0KZjVFxiLBVdrpXsER8q-7FAQWKOkJ07UtzkfSmM4M5FSSQbVkI53bgy567Le6e2SCr0wFmykZ5Dzu5bJfUa3eiR-ov3oxwfzO6tVSsm-7B_YPhuFgLllnXiDPIrPns92SEzPnhzyJP-RlMe-qvX3CbWa-4G0-a3N4P9adzTtYmnwCd8u7lQ) ---$C_1$ and $C_2$ are in blue, and several possible $C_3$ are shown in red.
+
+:::
+
+
+- Find the work done by $\vec F$ along each path $C_1$, $C_2$, and
+  $C_3$.
+
+
+::: {.column-margin}
+
+If you are parameterizing the curves, you're doing this the really hard way. Are you using the potential of the vector field?
+
+:::
+
+
+- Find the work done by $\vec F$ along the path $C$ which follows $C_1$,
+  then $C_2$, then $C_3$.
+
+- If $C$ is any path that starts at $(1,0,0)$ and ends at $(0,1,2)$,
+  compute the work done by $\vec F$ along $C$.
+:::
+
+
+---
+
+
+In the problem above, the path we took to get from one point to another
+did not matter. The vector field had a potential, which meant that the
+work done did not depend on the path traveled.
+
+::: {#def-}
+
+**Conservative Vector Field.**
+
+We say that a vector field is conservative if the integral
+$\int_C \vec F\cdot d\vec r$ does not depend on the path $C$. We say
+that a curve $C$ is piecewise smooth if it can be broken up into
+finitely many smooth curves.
+:::
+
+We now know how to draw a vector field provided someone tells us the
+equation. What we really need is to do the reverse. If we see vectors
+(forces, velocities, etc.) acting on something, how do we obtain an
+equation of the vector field? The spin field $\vec F=(-y,x)$ is directly
+related to the magnetic field that surrounds a wire with a current
+running through it. The following problem develops the gravitational
+vector field.
+
+
+---
+
+
+::: {#exr-}
+
+**Radial Fields**
+
+Do the following:
+
+::: {.column-margin}
+
+Use [Sage](http://aleph.sagemath.org/?z=eJxz06jQqdSp0lSwVdAA0joVmlwFOfkl8WWpySX5RfFpmak5KcYpGm46CkCFusY6xpo6IIUQlkYVhKEJAOGFExs) to plot your vector fields.
+
+:::
+
+
+1.  Let $P=(x,y,z)$ be a point in space. At the point $P$, let
+    $\vec F_1(x,y,z)$ be the vector which points from $P$ to the origin.
+    Give a formula for $\vec F_1(x,y,z)$.
+
+2.  Give an equation of the vector field where at each point $P$ in
+    space, the vector $\vec F_2(P)$ is a unit vector that points towards
+    the origin.
+
+3.  Give an equation of the vector field where at each point $P$ in
+    space, the vector $\vec F_3(P)$ is a vector of length 7 that points
+    towards the origin.
+
+4.  Give an equation of the vector field where at each point $P$ in
+    space, the vector $\vec F(P)$ points towards the origin, and has a
+    magnitude equal to $G/d^2$ where $d$ is the distance to the origin,
+    and $G$ is a constant.
+:::
+
+
+---
+
+
+Now that we have a formula for the gravitation vector field, let's prove
+that this field has a potential. The following review problem is very
+similar.
+
+
+---
+
+
+**Review**
+
+Compute $\displaystyle \int \frac{x}{\sqrt{x^2+4}}dx$. See [^1].
+
+
+---
+
+
+
+::: {#def-}
+
+**Simple Closed Curve**
+
+A closed curve is a curve $C$ that starts and ends at the same point.
+
+:::
+
+::: {#exr-}
+The gravitational vector field is directly related to the radial field
+$\displaystyle\vec F = \frac{\left(-x,-y,-z\right)}{(x^2+y^2+z^2)^{3/2}}$. Show
+that this vector field is conservative, by finding a potential for
+$\vec F$. Then compute the work done by an object that moves from
+$(1,2,-2)$ to $(0,-3,4)$ along ANY path that avoids the origin.
+
+\[See the review problem just before this if you're struggling with the
+integral.\]
+:::
+
+
+---
+
+
+::: {#exr-}
+Suppose $\vec F$ is a gradient field. Let $C$ be a piecewise smooth
+closed curve. Compute $\int_C \vec F\cdot d\vec r$ (you should get a
+number). Explain how you know your answer is correct.
+:::
+
+
+---
+
+
+## Parametric Surfaces
+
+If someone gives us parametric equations for a curve in the plane or
+space, we can draw the curve. What we really need is the ability to
+obtain parametric equations of a curve that we can see. We've already
+seen that the parametric curve, given by the equations $x=2\cos t$ and
+$y=3 \sin t$ or $\vec r(t)=(2\cos t,3\sin t)$, is the ellipse
+$\displaystyle\frac{x^2}{4}+\frac{y^2}{9}=1$. The next problem reviews a few
+parametrizations that we've learned to construct on our own.
+
+
+---
+
+
+::: {#exr-parameterizingPlaneCurves}
+For each planar curve below, give a parametrization of the curve. You can
+write your parametrization in the vector form $\vec r(t)=(?,?)$, or in
+the parametric form $x=?,\ y=?$. Remember to give bounds for $t$ of the
+form $?\leq t\leq ?$ so that we obtain precisely the requested portion
+of the curve.
+
+
+::: {.column-margin}
+
+Use [Sage](http://aleph.sagemath.org/?z=eJwrsS1LLNJQL1HX5CpILErMTS0pykyOL8jJL9GINtJKzi_WKNHUUTDWKs7MA7JidRQ0SnQMdIy0CjI1NQFWdRJT) or [Wolfram Alpha](http://wolfr.am/wAkR8l)
+to visualize your parameterizations.
+
+:::
+
+
+1.  The top half (so $y\geq 0$) of the ellipse
+    $\displaystyle\frac{x^2}{a^2}+\frac{y^2}{b^2}=1$.
+
+2.  The straight line segment from $(a,0)$ to $(0,b)$.
+
+3.  The parabola $y=x^2$ from $(-1,1)$ to $(2,4)$.
+
+4.  The function $y=f(x)$ for $x\in[a,b]$.
+:::
+
+
+---
+
+
+The next two problems introduce parametric surfaces. Basically,
+parametric surfaces are a collection of lots of parametric curves along
+a surface.
+
+
+---
+
+
+::: {#exr-jetIntroForSpaceCurves}
+
+A jet begins spiraling upwards to gain height. The position of the jet after $t$ seconds is modeled by the equation $\vec r(t)=(2\cos t, 2\sin t, t).$ We could alternatively write this as $x=2\cos t,\, y=2\sin t,\, z=t$.
+
+
+::: {.column-margin}
+
+See [Sage](http://aleph.sagemath.org/?z=eJxL0yjRtNUw0krOLwaydBSMtIoz88CsEk2ugsSixNzUkqLM5PiCnPwSjTQdBY0SHQMdBROtgkxNTQAYOxGO) or [Wolfram Alpha](http://www.wolframalpha.com/input/?i=parametric+plot+3D++\%282+cos+t\%2C+2+sin+t\%2C+t\%29+for+t+from+0+to+4+pi).
+
+:::
+
+
+1.  Construct a graph of this function by picking several values of $t$
+    and plotting the resulting points $(2\cos t, 2\sin t, t)$.
+
+2.  Next to a few points on your graph, include the time $t$ at which
+    the jet is at this point on the graph. Include an arrow for the
+    jet's direction.
+
+3.  Find the first and second derivative of $\vec r(t)$.
+
+4.  Compute the velocity and acceleration vectors at $t=\pi/2$. Place
+    these vectors on your graph with their tails at the point
+    corresponding to $t=\pi/2$.
+
+5.  Give an equation of the tangent line to this curve at $t=\pi/2$.
+:::
+
+
+---
+
+
+::: {#exr-parametricSurfaceExample}
+The jet from problem
+@exr-jetIntroForSpaceCurves is actually accompanied by
+several jets flying side by side. As all the jets fly, they leave a
+smoke trail behind them (it's an air show). The smoke from each jet
+spreads outwards to mix together, so that it looks like the jets are
+leaving wide sheet of smoke behind them as they spiral upwards. The
+position of two of the many other jets is given by
+$\vec r_3(t)=(3\cos t, 3\sin t, t)$ and
+$\vec r_4(t)=(4\cos t,4\sin t,t)$. A function which represents the smoke
+stream from these jets is $\vec r(a,t)=(a\cos t, a\sin t, t)$ for
+$0\leq t\leq 4\pi$ and $2\leq a\leq 4$.
+
+1.  Start by graphing the position of the three jets
+    $\vec r(2,t)=(2\cos t, 2\sin t, t)$,
+    $\vec r(3,t)=(3\cos t, 3\sin t, t)$, and
+    $\vec r(4,t)=(4\cos t,4\sin t,t)$.
+
+2.  Let $t=0$ and graph the curve $r(a,0)=(a,0,0)$ for $a\in[2,4]$,
+    which represents a segment along which the smoke has spread. Then
+    repeat this for $t=\pi/2,\pi,3\pi/2$.
+
+3.  Describe the resulting surface, and make sure you check your answer
+    with technology (use the links to the side).
+
+
+::: {.column-margin}
+
+See [Sage](http://aleph.sagemath.org/?z=eJxL0yjRUUjUtNVI1ErOL9Yo0QTytIoz88CsEk2ugsSixNzUkqLM5PiCnPwSjTQdBaAOAx0FE62CTKASjUQdBSMgT1OTCwBCiRSf) or [Wolfram Alpha](http://www.wolframalpha.com/input/?i=parametric+plot+3D++\%28a+cos+t\%2C+a+sin+t\%2C+t\%29+for+t+from+0+to+4+pi+and+a+from+2+to+4).
+
+:::
+
+
+:::
+
+
+---
+
+
+We call the surface you drew above a parametric surface. The vector
+equation describing the smoke screen is a parametrization of this
+surface.
+
+::: {#def-}
+
+**Parametric Surface, Parametrization of a surface.**
+
+A parametrization of a surface is a collection of three equations to
+tell us the position 
+$$
+x=x(u,v), y=y(u,v), z=z(u,v)
+$$
+ of a point
+$(x,y,z)$ on the surface. We call $u$ and $v$ parameters, and these
+parameters give us a two dimensional pair $(u,v)$, the input, needed to
+obtain a specific location $(x,y,z)$, the output, on the surface. We can
+also write a parametrization in vector form as
+$$
+\vec r(u,v) = (x(u,v), y(u,v), z(u,v)).
+$$
+We'll often give bounds on
+the parameters $u$ and $v$, which help us describe specific portions of
+the surface. A parametric surface is a surface together with a
+parametrization.
+:::
+
+We draw parametric surfaces by joining together many parametric space
+curves, as done in the previous problem. Just pick one variable, hold it
+constant, and draw the resulting space curve. Repeat this several times,
+and you'll have a 3D surface plot. Most of 3D computer animation is done
+using parametric surfaces. Woody's entire body in *Toy Story* is a
+collection of parametric surfaces. Car companies create computer models
+of vehicles using parametric surfaces, and then use those parametric
+surfaces to study collisions. Often the mathematics behind these models
+is hidden in the software program, but parametric surfaces are at the
+heart of just about every 3D computer model.
+
+
+---
+
+
+::: {#exr-secondParametricSurfaceExample}
+Consider the parametric
+surface $\vec r(u,v)=(u\cos v, u\sin v, u^2)$ for $0\leq u\leq 3$ and
+$0\leq v\leq 2 \pi$. Construct a graph of this function. Remember, to do
+so we just let $u$ equal a constant (such as 1, 2, 3) and then graph the
+resulting space curve where we let $v$ vary. After doing this for
+several values of $u$, swap and let $v$ equal a constant (such as 0,
+$\pi/2$, etc.) and graph the resulting space curve as $u$ varies.
+\[Hint: Did you get a satellite dish? Use the software links to the
+right to make sure you did this right.\]
+
+
+::: {.column-margin}
+
+See [Sage](http://aleph.sagemath.org/?z=eJxL0yjVUSjTtNUo1UrOL9Yo09RRKNUqzsyDsOKMNLkKEosSc1NLijKT4wty8ks00nQUQHoMdBRMgEo0ynQMdIy0CjI1NQFPyxVa) or [Wolfram Alpha](http://wolfr.am/A90cfW).
+
+:::
+
+:::
+
+
+---
+
+
+We'll return to parametric surfaces in a bit, and use the
+parametrization to compute surface areas.
+
+## Operators
+
+Recall that the gradient of a function $f$ is the quantity
+
+$$
+\vec \nabla f 
+= \left(\frac{\partial f}{\partial x},\frac{\partial f}{\partial y},\frac{\partial f}{\partial z} \right) 
+= \left(\frac{\partial }{\partial x},\frac{\partial }{\partial y},\frac{\partial }{\partial z} \right)f
+,
+$$
+ where in the last expression we let
+$\vec \nabla = \left(\frac{\partial }{\partial x},\frac{\partial }{\partial y},\frac{\partial }{\partial z} \right)$
+and then treat $\vec \nabla f$ as a "vector" $\vec \nabla$ times a
+scalar $f$. The quantity
+$\vec \nabla = \left(\frac{\partial }{\partial x},\frac{\partial }{\partial y},\frac{\partial }{\partial z} \right)$
+is an example of something we call an "operator," something that
+operates on functions.
+
+::: {#def-}
+
+**Operator**
+
+An operator is a function whose input is a function itself. This allows
+us to say "operator on functions" instead of "function of functions."
+:::
+
+We've already encountered several operators before this class. For
+example, the derivative operator $\frac{d}{dx}$ from first semester
+calculus takes a function such as $f(x) = x^2$ and returns a new
+function $\frac{d}{dx}f = 2x$. The integral operator $\int_a^b f dx$
+takes a function $f$ and return a real number. The gradient operator
+takes a function $f$ and returns a vector of functions
+$\vec \nabla f = (f_x,f_y,f_z)$. This is just 3 examples of operators.
+Here are two more.
+
+::: {#def-}
+
+**Divergence and Curl of a vector field.**
+
+Consider the vector field $\vec F(x,y,z) = (M,N,P)$, where $M$, $N$, and
+$P$ are functions of $x$, $y$, and $z$.
+
+- The divergence of $\vec F$ is the scalar quantity 
+    $$
+    \begin{align*}
+    \text{div}(\vec F) 
+    &= \vec \nabla \cdot \vec F \\
+    &= \left(\frac{\partial }{\partial x},\frac{\partial }{\partial y},\frac{\partial }{\partial z} \right)\cdot \left(M,N,P\right) \\
+    &= \frac{\partial M}{\partial x}+\frac{\partial N}{\partial y}+\frac{\partial P}{\partial z}\\
+    &= M_x+N_y+P_z  .
+    \end{align*}
+    $$
+
+- The curl of $\vec F$ is the vector quantity 
+    $$
+    \begin{align*}
+    \text{curl}(\vec F) 
+    &= \vec \nabla \times \vec F \\
+    &= \left(\frac{\partial }{\partial x},\frac{\partial }{\partial y},\frac{\partial }{\partial z} \right)\times \left(M,N,P\right) \\
+    &= \left(\frac{\partial P}{\partial y}-\frac{\partial N}{\partial z},-\left[\frac{\partial P}{\partial x}-\frac{\partial M}{\partial z}\right],\frac{\partial N}{\partial x}-\frac{\partial M}{\partial y}\right) \\
+    &= \left(P_y-N_z,-\left[P_x- M_z\right],N_x-M_y\right) .
+    \end{align*}
+    $$
+:::
+
+
+---
+
+
+::: {#exr-}
+Compute the divergence and curl of each vector field below. Then compute
+the derivative (which will be a 3 by 3 matrix). If you see any
+relationships worth mentioning, articulate them in your work.
+
+1.  $\vec F = (2x, 3y^2, e^z)$
+
+2.  $\vec F = (-3y, 3x, 5z)$
+
+3.  $\vec F = (z-3y, 3x, -x)$
+
+In class, we'll talk about the physical meaning of each result above.
+:::
+
+
+---
+
+
+::: {#exr-}
+Suppose $f(x,y,z)$ is a twice continuously differentiable.
+
+1.  Compute the curl of the gradient of $f$, so compute
+    $\vec \nabla \times \vec \nabla f$, and simplify the result as much
+    as possible.
+
+2.  Which of the vector fields from the previous problem have a
+    potential?
+
+3.  If a vector field $\vec F = (M,N,P)$ has a potential, then what is
+    the curl of $\vec F$?
+:::
+
+
+---
+
+
+::: {#exr-}
+Suppose $\vec F(x,y,z) = (M,N,P)$ is a vector field and $f(x,y,z)$ is a
+function, both of which are twice continuously differentiable.
+
+1.  Compute the divergence of the curl of $\vec F$, so compute
+    $\vec \nabla \cdot \left(\vec \nabla \times \vec F\right)$, and
+    simplify the result as much as possible.
+
+2.  Compute the divergence of the gradient of $f$, so compute
+    $\vec \nabla \cdot \vec \nabla f$, and simplify the result as much
+    as possible.
+:::
+
+## Green's Theorem
+
+When a vector has no potential, there is a version of the fundamental
+theorem of calculus that simplifies the work computations.
+
+::: {#def-}
+
+**Circulation, Simple closed curve.**
+
+When a curve $C$ is a closed curve (starts and ends at the same point),
+we call the work done by vector field $\vec F$ along $C$ the circulation
+of $\vec F$ along $C$. A simple closed curve is a closed curve that does
+not cross itself.
+:::
+
+::: {#def-definitionOfFluxDensityIn2D}
+
+**Circulation Density and Flux Density (Divergence).**
+
+Let
+$\vec F(x,y)=\left<M,N\right>$ be a continuously differentiable vector
+field. At the point $(x,y)$ in the plane, create a circle $C_a$ of
+radius $a$ centered at $(x,y)$, oriented counterclockwise. The area
+inside of $C_a$ is $A_a=\pi a^2$. The quotient
+$\displaystyle \frac{1}{A_a}\oint_{C_a} \vec F \cdot d\vec r$ is a circulation per
+area. The counterclockwise circulation density of $\vec F$ at $(x,y)$ we
+define to be
+$$
+\lim_{a\to 0} \frac{1}{A_a}\oint_{C_a} \vec F \cdot  d\vec r = 
+     \lim_{a\to 0} \frac{1}{A_a}\oint_{C_a} Mdx+Ndy
+     =\frac{\partial N}{\partial x}-\frac{\partial M}{\partial y}=N_x-M_y.
+$$
+
+
+::: {.column-margin}
+
+We will not prove that the partial derivative expression $N_x-M_y$ is actually equal to the limit given here. That is best left to an advanced course.
+
+:::
+
+
+:::
+
+In the definition above, we could have replaced the circle $C_a$ with a
+square of side lengths $a$ centered at $(x,y)$ with interior area $A_a$.
+Alternately, we could have chosen any collection of curves $C_a$ which
+"shrink nicely" to $(x,y)$ and have area $A_a$ inside. Regardless of
+which curves you chose, it can be shown that
+$$
+N_x-M_y=\lim_{a\to 0} \frac{1}{A_a}\oint_{C_a} Mdx+Ndy.
+$$
+
+To understand what the circulation density mean in a physical sense,
+think of $\vec F$ as the velocity field of some gas. The circulation
+density tells us the rate at which the vector field $\vec F$ causes
+objects to rotate around points. If circulation density is positive,
+then particles near $(x,y)$ would tend to circulate around the point in
+a counterclockwise direction. The larger the circulation density, the
+faster the rotation. The velocity field of a gas could have some regions
+where the gas is swirling clockwise, and some regions where the gas is
+swirling counterclockwise.
+
+We are now ready to state Green's Theorem. Ask me in class to give an
+informal proof as to why this theorem is valid.
+
+::: {#thm-}
+Let $\vec F(x,y)=(M,N)$ be a continuously differentiable vector field,
+which is defined on an open region in the plane that contains a simple
+closed curve $C$ and the region $R$ inside the curve $C$. Then we can
+compute the counterclockwise circulation of $\vec F$ along $C$ using
+$$
+\oint_{C} M dx+Ndy=\iint_R N_x-M_y dA 
+%\quad \text{ and } \quad 
+%\oint_{C} \vec F \cdot \vec n ds=\iint_R M_x+N_y dA.
+$$
+:::
+
+Let's use this theorem to rapidly find circulation (work on a closed
+curve).
+
+
+---
+
+
+::: {#exr-}
+Consider the vector field $\vec F=(2x+3y,4x+5y)$. Start by computing
+$N_x-M_y$. If $C$ is the boundary of the rectangle $2\leq x\leq 7$ and
+$0\leq y\leq 3$, find the circulation of $\vec F$ along $C$. You should
+be able to reduce the integrals to facts about area. \[If you tried
+doing this without Green's theorem, you would have to parametrize 4 line
+segments, compute 4 integrals, and then sum the results.\]
+:::
+
+
+---
+
+
+::: {#exr-}
+Consider the vector field $\vec F=(x^2+y^2,3x+5y)$. Start by computing
+$N_x-M_y$. If $C$ is the circle $(x-3)^2+(y+1)^2=4$ (oriented
+counterclockwise), then find the circulation of $\vec F$ along $C$.
+:::
+
+
+---
+
+
+::: {#exr-}
+Repeat the previous problem, but change the curve $C$ to the boundary of
+the triangular region $R$ with vertexes at $(0,0)$, $(3,0)$, and
+$(3,6)$.
+:::
+
+
+---
+
+
+## Surface Integrals
+
+::: {#exr-}
+Consider the parametric surface $\vec r(a,t) = (a\cos t, a\sin t, t)$
+for $2\leq a\leq 4$ and $0\leq t\leq 4\pi$. We encountered this
+parametric surface early in the chapter when we considered a smoke
+screen left by multiple jets.
+
+
+::: {.column-margin}
+
+Here is a rough sketch of the surface.
+
+![](support/chapter6SurfaceSketch01.png)
+
+:::
+
+
+1.  Compute the differential $d\vec r$ which is the same as finding
+    $dx$, $dy$, and $dz$. Write your answer as a linear combination of
+    vectors, so as
+    $$
+    d\vec r = \begin{pmatrix}dx\\dy\\dz\end{pmatrix} = \begin{pmatrix} ?\\ ?\\?\end{pmatrix}da+\begin{pmatrix}?\\?\\?\end{pmatrix}dt
+    $$
+
+2.  Suppose an object is on this surface at the point
+    $\vec r(3,\pi) = (-3,0,\pi)$ (the dot on the graph to the right).
+    Evaluate the vectors above at this point and then draw both vectors
+    on the plot with their tail at the point $\vec r(3,\pi)$. This will
+    go best if you PRINT THIS PAGE.
+
+3.  Give vector equations for two tangent lines to the surface at
+    $\vec r(3,\pi)$.
+
+    \[Hint: You've got the point as $\vec r(3,\pi)$, and you've got two
+    different direction vectors as the columns of the matrix. Use the
+    ideas from chapter 2 to get an equation of a line, or see the review
+    problem above.\]
+:::
+
+
+---
+
+
+In the previous problem, you should have noticed that the columns of
+your matrix are tangent vectors to the surface. Because we have two
+tangent vectors to the surface, we should be able to use them to
+construct a normal vector to the surface, and from that we can get the
+equation of a tangent plane.
+
+
+---
+
+**Review**
+
+If you know that a plane passes through the point $(1,2,3)$ and has
+normal vector $(4,5,6)$, then give an equation of the plane. See [^2]
+for an answer.
+
+
+
+---
+
+
+::: {#exr-}
+Consider again the parametric surface
+$$
+\vec r(a,t) = (a\cos t, a\sin t, t)
+$$
+for $2\leq a\leq 4$ and
+$0\leq t\leq 4\pi$. We'd like to obtain an equation of the tangent plane
+to this surface at the point $\vec r(3,2\pi)$. Once you have a point on
+the plane, and a normal vector to the surface, we can use the concepts
+in chapter 2 to get an equation of the plane. Give an equation of the
+tangent plane.
+
+::: {.column-margin}
+
+Here is a rough sketch of the surface.
+
+![](support/chapter6SurfaceSketch02.png)
+
+:::
+
+
+\[Hint: To get the point, what is $\vec r(3,2\pi)$? The columns of the
+matrix we obtain, when computing the differential $d\vec r$, give us two
+tangent vectors. How do we obtain a vector orthogonal to both these
+vectors?\]
+
+\[Here's an alternate version of this problem, for Mario Kart fans.
+Mario and Luigi are booking it up rainbow road. About half way up, there
+is a glitch in the computer game and the road temporarily disappears.
+Instead of following the road, they instead are stuck on an infinite
+plane that meets the road tangentially where the glitch occurred. Give
+an equation of this plane.\]
+:::
+
+
+---
+
+
+In first-semester calculus, we learned how to compute integrals
+$\int_a^b f dx$ along straight (flat) segments $[a,b]$. This semester,
+in the line integral unit, we learned how to change the segment to a
+curve, which allowed us to compute integrals $\int_C fds$ along any
+curve $C$, instead of just along curves (segments) on the $x$-axis. The
+integral $\int_a^b dx=b-a$ gives the length of the segment $[a,b]$. The
+integral $\int_C ds$ gives the length $s$ of the curve $C$.
+
+This semester we've learned how to compute double integrals
+$\iint_R fdA$ along flat regions $R$ in the plane. We'll now learn how
+to change the flat region $R$ into a curved surface $S$, and then
+compute integrals of the form $\iint_S fd\sigma$ along curved surfaces.
+The differential $d\sigma$ stands for a little bit of surface area. We
+already know that $\iint_R dA$ gives the area of $R$. We'll define
+$\iint_S d\sigma$ so that it gives the surface area of $S$.
+
+
+---
+
+
+::: {#exr-}
+Consider the surface $S$ given by $z=9-x^2-y^2$, an upside down
+paraboloid that intersects the $xy$-plane in a circle of radius 3. A
+parametrization of the portion of this surface that lies above the
+$xy$-plane is
+$$
+\vec r(x,y) = (x,y,9-x^2-y^2) \quad \text{for}\quad -3\leq x\leq 3, -\sqrt{9-x^2}\leq y \leq \sqrt{9-x^2}.
+$$
+
+1.  Draw the surface $S$. Add to your surface plot the parabolas given
+    by $\vec r(x,0)$, $\vec r(x,1)$, and $\vec r(x,2)$, as well as the
+    parabolas given by $\vec r(0,y)$, $\vec r(1,y)$, and $\vec r(2,y)$.
+    You should have an upside down paraboloid, with at least 6 different
+    parabolas drawn on the surface. These parabolas should divide the
+    surface up into a bunch of different patches. Our goal is to find
+    the area of each patch, where each patch is almost like a
+    parallelogram.
+
+::: {.column-margin}
+
+See [Sage](http://aleph.sagemath.org/?z=eJx1jkEKwjAQRfc5RXadqVMXzUohJylWYtrY0NqEJGBze1MFF4KzGD7M-7wxsFFGuW86NVvfNrlvkXnpF5fEAKZrL1SujSCBBPkTkDmfohysTqDd4oKsbovSc0VpsnpexxilQGZc4JbblQe13kd4V8-Ml_EH6VVQjzEFq6-7C0yxWCT-ldX1LsH_vC2fFz7_8P4YJ_cEfAHkUEDa) for a solution.
+
+:::
+
+
+2.  Find both $\displaystyle \frac{\partial \vec r}{\partial x}$ and
+    $\displaystyle\frac{\partial \vec r}{\partial y}$. Then at the point $(2,1)$,
+    draw both of these partial derivatives with their bases at $(2,1)$.
+    These vectors form the edges of a parallelogram. Add that
+    parallelogram to your picture.
+
+3.  Show that the area of a parallelogram whose edges are the vectors
+    $\displaystyle\frac{\partial \vec r}{\partial x}$ and
+    $\displaystyle\frac{\partial \vec r}{\partial y}$ is $\sqrt{1+4x^2+4y^2}$.
+    \[Hint: think about the cross product.\]
+
+4.  Notice in your work above that we drew parabolas by changing both
+    $x$ and $y$ by 1 unit. If instead we had drawn parabolas at
+    increments of .5 instead of 1, then we'd need to multiply our
+    partial derivatives by .5 before finding the area of the
+    parallelogram. If we use increments of $dx$ and $dy$, then the edges
+    of our parallelogram are the vectors $\vec r_x dx$ and
+    $\vec r_y dy$. Find the area of this parallelogram.
+:::
+
+
+---
+
+
+In the previous problem, you showed that the area of the parallelogram
+with edges given by $\frac{\partial \vec r}{\partial x}dx$ and
+$\frac{\partial \vec r}{\partial y}dy$ is
+$$
+d\sigma =\left |\frac{\partial \vec r}{\partial x} \times \frac{\partial \vec r}{\partial y}\right| dxdy
+=\left |\vec r_x \times \vec r_y\right| dxdy.
+$$
+This little bit of area
+approximates the surface area of a tiny patch on the surface. When we
+add all these areas up, we obtain the surface area.
+
+::: {#def-}
+Let $S$ be a surface. Let $\vec r(u,v)=(x,y,z)$ be a parametrization of
+the surface, where the bounds on $u$ and $v$ form a region $R$ in the
+$uv$ plane. Then the surface area element (representing a little bit of
+surface) is
+$$
+d\sigma =\left |\frac{\partial \vec r}{\partial u} \times \frac{\partial \vec r}{\partial v}\right| dudv = \left|\vec r_u\times\vec r_v\right|dudv.
+$$
+
+The surface integral of a continuous function $f(x,y,z)$ along the
+surface $S$ is
+$$
+\iint_S f(x,y,z) d\sigma = \iint_R f(\vec r(u,v)) \left |\frac{\partial \vec r}{\partial u} \times \frac{\partial \vec r}{\partial v}\right| dudv.
+$$
+
+If we let $f=1$, then the surface area of $S$ is simply
+
+$$
+\sigma = \iint_S d\sigma = \iint_R \left |\frac{\partial \vec r}{\partial u} \times \frac{\partial \vec r}{\partial v}\right| dudv.
+$$
+
+:::
+
+This definition tells us how to compute any surface integral. The steps
+are almost identical to the line integral steps.
+
+1.  Start by getting a parametrization $\vec r$ of the surface $S$ where
+    the bounds form a region $R$.
+
+2.  Find a little bit of surface area by computing
+    $d\sigma =\left |\frac{\partial \vec r}{\partial u} \times \frac{\partial \vec r}{\partial v}\right| dudv.$
+
+3.  Multiply $f$ by $d\sigma$, and replace each $x$, $y$, $z$ with what
+    they equals from the parametrization.
+
+4.  Integrate the previous function along $R$, your parameterization's
+    bounds.
+
+
+---
+
+
+::: example
+
+**Example:**
+
+Consider again the surface $S$ given by $z=9-x^2-y^2$, for $z\geq 0$. We
+used the parametrization
+$$
+\vec r(x,y) = (x,y,9-x^2-y^2) \quad \text{for}\quad -3\leq x\leq 3, -\sqrt{9-x^2}\leq y \leq \sqrt{9-x^2}.
+$$
+to obtain
+$d\sigma = \left|\vec r_x\times \vec r_y\right|dxdy=\sqrt{4x^2+4y^2+1}dxdy$.
+This means that the surface area is
+$$
+\sigma = \iint_S d\sigma = \int_{-3}^{3}\int_{-\sqrt{9-x^2}}^{\sqrt{9-x^2}}\sqrt{4x^2+4y^2+1}dydx.
+$$
+At this point we now have an iterated double integral. As the region
+described by the integral is a circle, we can swap to polar coordinates
+to simplify the computations. The bounds are $0\leq r\leq 3$ and
+$0\leq \theta\leq 2\pi$, which means 
+$$
+\sigma 
+ =\int_{-3}^{3}\int_{-\sqrt{9-x^2}}^{\sqrt{9-x^2}}\sqrt{4(x^2+y^2)+1}\ dydx
+ =\int_{0}^{2\pi}\int_{0}^{3}\sqrt{4r^2+1}\ rdrd\theta
+ .
+$$
+:::
+
+
+---
+
+
+::: {#exr-}
+Consider again the surface $S$ from the example above. A different
+parametrization of this surface is
+$$
+\vec r(r,\theta) = (r\cos\theta,r\sin\theta,9-r^2),\quad \text{where } 9-r^2\geq 0.
+$$
+
+1.  Give a set of inequalities for $r$ and $\theta$ that describe the
+    region $R_{r\theta}$ over which we need to integrate.
+
+2.  Find the surface area element
+    $d\sigma = \left|\vec r_r\times \vec r_\theta \right|drd\theta$.
+    Simplify your work to show that
+    $d\sigma = r\sqrt{4r^2+1}\ drd\theta$.
+
+3.  Set up the surface integral $\iint_S d\sigma$ as an iterated double
+    integral over $R_{r\theta}$, and then actually compute the integral
+    by hand.
+:::
+
+
+---
+
+
+::: {#exr-}
+Consider the parametric surface
+$$
+\vec r(a,t) = (a\cos t, a\sin t, t)\quad \text{for}\quad  2\leq a\leq 4 \text{ and }0\leq t\leq 4\pi.
+$$
+Find $\vec r_a$ and $\vec r_t$. Then compute the surface area element
+$d\sigma = |\vec r_a\times\vec r_t|dadt$. Set up an iterated integral
+for the surface area. Don't compute the integral.
+
+::: {.column-margin}
+
+Here is a rough sketch of the surface
+
+![](support/chapter6SurfaceSketch03.png)
+
+:::
+
+:::
+
+
+---
+
+
+::: {#exr-}
+If a surface $S$ is parametrized by $\vec r(x,y) = (x,y,f(x,y))$, show
+that $d\sigma = \sqrt{1+f_x^2+f_y^2}\ dxdy$ (compute a cross product).
+If $\vec r(x,z) = (x,f(x,z),z)$, what does $d\sigma$ equal (compute a
+cross product - you should see a pattern)? Use the pattern you've
+discovered to quickly compute $d\sigma$ for the surface $x=4-y^2-z^2$,
+and then set up an iterated double integral that would give the surface
+area of $S$ for $x\geq 0$.
+:::
+
+
+---
+
+
+::: {#exr-sphereSurfaceAreaElement}
+Consider the sphere $x^2+y^2+z^2=a^2$. We'll find $d\sigma$ using two
+different parameterizations.
+
+1.  Consider the rectangular parametrization
+    $\vec r(x,y) = (x,y,\sqrt{a^2-x^2-y^2})$. Compute $d\sigma$? \[Hint,
+    use the previous problem.\] Why can this parametrization only be use
+    if the surface has positive $z$-values?
+
+2.  Consider the spherical parametrization
+    $$
+    \vec r(\phi,\theta) = (a\sin\phi\cos\theta,a\sin\phi\sin\theta,a\cos\phi).
+    $$
+    Show that
+    $$
+    d\sigma = (a^2|\sin\phi|)d\phi d\theta= (a^2\sin\phi) d\phi d\theta,
+    $$
+    where we can ignore the absolute values if we require
+    $0\leq \phi\leq \pi$. Along the way, you'll show that
+    $$
+    \vec r_\phi\times \vec r_\theta = a^2\sin \phi (\sin\phi\cos\theta,\sin\phi\sin\theta,\cos\phi).
+    $$
+:::
+
+
+---
+
+
+We can compute mass, average value, centroids, and center of mass for
+surfaces. We just replace $dA$ with $d\sigma$, and all the formulas are
+the same.
+
+
+---
+
+
+::: {#exr-}
+Consider the hemisphere $x^2+y^2+z^2=a^2$ for $z\geq 0$.
+
+1.  Set up a formula that would give $\bar z$ for the centroid of the
+    hemisphere. I suggest you use a spherical parametrization, as then
+    the bounds are fairly simple, and we know
+    $d\sigma = (a^2\sin\phi) d\phi d\theta$ from the previous problem.
+
+2.  Compute both the integrals in your formula. The combine your work to
+    show that $\bar z = \frac{a}{2}$.
+
+3.  One of the integrals you computed gave the surface area of a
+    hemisphere of radius $a$. Which is it? Use that result to give the
+    surface area of a sphere of radius $a$.
+:::
+
+
+---
+
+
+::: {#exr-}
+Consider the surface $S$ that is the portion of the cone $x^2=y^2+z^2$
+with $1\leq x\leq 4$.
+
+1.  Give a parametrization of the cone, including bounds.
+
+2.  Use your parametrization to compute the surface area element
+    $d\sigma$.
+
+3.  Compute the surface area of $S$. Yes, actually compute the integral.
+
+4.  Setup a formula that would give the center of mass $\bar x$ of the
+    cone if the density is $\delta(x,y,z)=x$. Don't spend any time
+    computing the integrals.
+:::
+
+
+---
+
+
+## Flux
+
+Flux (often represented with $\Phi$) is a measure of flow across a
+surface. This might be the flow of water across a net. Alternately, it
+might be the flow of light through a solar panel. For simplicity, let's
+start by assuming $\vec F$ represents the velocity of a fluid (the units
+are meters per second). When we want to find the flux of a vector field
+across a surface, we must state in which direction $\hat n$ we want to
+compute the flux. This direction gives an orientation to the surface,
+differentiating between the two sides of the surface. The flux of
+$\vec F$ across the surface $S$ (oriented using the normal vector
+$\hat n$) is a measure of the amount of the fluid per unit time that
+flows across $S$ in the direction of $\hat n$. To compute this flux, we
+need to know the projection of $\vec F$ onto the normal $\hat n$ to the
+surface. The next problem has you prove that little bits of flux are
+given by $d\Phi = \vec F\cdot \hat n d\sigma$.
+
+
+---
+
+
+::: {#exr-}
+Let $\vec F(x,y,z)$ be a vector field and $\vec n(u,v)$ be a unit normal
+vector to a surface $S$ given by parametrization $\vec r(u,v)$ for
+$a\leq u\leq b$ and $c\leq v\leq d$.
+
+1.  Use the projection formula, and simplify the result, to prove that
+    the projection of $\vec F$ onto $\hat n$ is given by
+    $(\vec F\cdot \hat n)\hat n$.
+
+2.  What is the scalar component of $\vec F$ in the direction of
+    $\hat n$?
+
+3.  Let $d\sigma$ be the surface area of a small portion of the surface.
+    What does $\vec F\cdot \hat n d\sigma$ measure?
+
+4.  If the units on $\vec F$ are m/s, then what are the units of
+    $\vec F\cdot \hat n d\sigma$?
+:::
+
+
+---
+
+
+Adding up little bits of flux gives us the following formula for the
+flux of a vector field $\vec F$ across a surface $S$:
+$$
+\text{Flux}=\Phi 
+= \iint_S \vec F\cdot \vec n d\sigma 
+.
+$$
+The next problem will help us simplify the computation of
+$\vec nd\sigma$.
+
+
+---
+
+
+::: {#exr-}
+Consider again the surface $z=9-x^2-y^2$.
+
+1.  Using the parametrization $\vec r(x,y) =(x,y,9-x^2-y^2)$, find a
+    unit normal vector $\vec n$ to the surface so that $\vec n$ points
+    upwards away from the $z$-axis. State what $d\sigma$ equals, as well
+    as $\vec n d\sigma$. Explain how you know the normal vector you give
+    is pointing upwards away from the $z$ axis.
+
+2.  Using the parametrization
+    $\vec r(r,\theta) =(r\cos \theta,r\sin\theta ,9-r^2)$, find a unit
+    normal vector $\vec n$ to the surface so that $\vec n$ points
+    downwards towards the $z$-axis. State what $d\sigma$ equals, as well
+    as $\vec n d\sigma$. Explain how you know the normal vector you give
+    is pointing downwards towards the $z$ axis.
+:::
+
+
+---
+
+
+In the problem above, we showed that
+$\vec n d\sigma = \pm(\vec r_x\times\vec r_y)dxdy$ and that
+$\vec n d\sigma = \pm(\vec r_r\times\vec r_\theta)drd\theta$. We no
+longer need to find the magnitude of the cross product, but we must
+determine the correct sign to put on our cross product. This shows us
+that we can write flux as 
+$$
+\text{Flux}=\Phi 
+= \iint_S \vec F\cdot \vec n d\sigma 
+= \iint_{R_{uv}} \vec F\cdot (\pm \vec r_u\times \vec r_v) dudv
+.
+$$
+
+
+---
+
+
+::: {#exr-}
+Consider the cone $z^2=x^2+y^2$ and vector field
+$\vec F = (2x+3y, x-2y, yz)$. Set up an iterated integral that would
+give the flux of $\vec F$ outwards (away from the $z$-axis) for the
+portion of the cone between $z=1$ and $z=3$. \[Hint: Start by
+parameterizing the cone by using a polar parametrization
+$$
+x=r\cos\theta, y=r\sin\theta, z=?.
+$$
+You should obtain bounds for $r$
+and $\theta$ that are constants. Compute the normal vector and look at
+the third component to determine if it points up or down. Then just plug
+everything into the formula.\]
+:::
+
+
+---
+
+
+When the surface is flat, often you can determine the normal vector
+without having to perform any cross products. We'll now compute a flux
+of a vector field outwards across the 6 faces of a cube.
+
+
+---
+
+
+:::: {#exr-}
+Find the flux of $\vec F=(x+y,y,z)$ outward across the surface of the
+cube in the first quadrant bounded by $x=2,y=3,z=5$. The cube has 6
+surfaces, so we have to compute the flux across all 6 surfaces. Fill in
+the table below to complete the flux across each surface, and then
+compute each integral to find the total flux.
+
+::: center
+     Surface         $\vec r(u,v)$             $\vec n$                  $\vec F(\vec r(u,v))$            $\vec F\cdot \vec n$                                  Flux
+  -------------- ---------------------- ----------------------- ---------------------------------------- ---------------------- ---------------------------------------------------------------------
+    Back $x=0$    $\left<0,y,z\right>$   $\left<-1,0,0\right>$    $\vec F(0,y,z) = \left<y,y,z\right>$            $-y$           $\iint_{\text Back} -y d\sigma = -\bar y \sigma=-(\frac{3}{2})(15)$
+   Front $x=2$    $\left<2,y,z\right>$                           $\vec F(2,y,z) = \left<2+y,y,z\right>$                         
+    Left $y=0$                                                                                                                                               $0$ (Why?)
+   Right $y=3$    $\left<x,3,z\right>$   $\left<0,1,0\right>$    $\vec F(x,3,z) = \left<x+3,3,z\right>$            3                                          30 (Why?)
+   Bottom $z=0$                                                                                                                 
+    Top $z=3$                                                                                                                   
+:::
+
+You should be able to complete each integral by considering centroids
+and surface area of each of the 6 different flat surfaces. Show that the
+total flux is 90.
+::::
+
+
+---
+
+
+In the double integral chapter, we learned a way to greatly simplify
+work computations when working with simple closed curves (a closed curve
+is the boundary of a planar region). Green's theorem stated that
+$\int_C \vec F\cdot d\vec r = \iint_R N_x-N_y dA$. A similar theorem,
+called the divergence theorem, connects the outward flux of a vector
+field across a closed surface $S$ containing the solid $D$ using the
+formula
+$$
+\iint_S\vec F\cdot \vec n\ d\sigma = \iint\int_D \vec \nabla \cdot \vec F dV.
+$$
+The divergence of $\vec F$ is the quantity
+$\text{div}(\vec F) = M_x+N_y+P_z$.
+
+
+---
+
+
+::: {#exr-}
+Consider the exact same vector field and box as the previous problem. So
+we have the vector field $\vec F=(x+y,y,z)$ and $S$ is the surface of
+the cube in the first quadrant bounded by $x=2,y=3,z=5$.
+
+1.  Compute the divergence of $\vec F$, which is
+    $\text{div}(\vec F) = M_x+N_y+P_z$.
+
+2.  The divergence theorem states that if $S$ is a closed surface (has
+    an inside and an outside), and the inside of the surface is the
+    solid domain $D$, then the flux of $\vec F$ outward across $S$
+    equals the triple integral
+    $$
+    \iint_S\vec F\cdot \vec n\ d\sigma = \iiint_D \vec \nabla \cdot \vec F dV.
+    $$
+    Use the divergence theorem to compute the flux of $\vec F$ across
+    $S$. \[Hint: Just as the area is found by adding up little bits of
+    area, which is what we mean by $A=\iint_R dA$, the volume is found
+    by adding up little bits of volume.\]
+:::
+
+
+---
+
+
+::: {#exr-}
+In problem @exr-sphereSurfaceAreaElement, we found
+$$
+\vec n d\sigma = \vec r_\phi\times \vec r_\theta d\phi d\theta = a^2\sin \phi (\sin\phi\cos\theta,\sin\phi\sin\theta,\cos\phi)d\phi d\theta
+$$
+for a sphere of radius $a$. Use this to compute the outward flux of
+$$
+\displaystyle \vec F=\frac{\left<-x,-y,-z\right>}{(x^2+y^2+z^2)^{3/2}}
+$$
+across a sphere of radius $a$. You should get a negative number since the
+vector field has all arrows pointing in. \[Hint: Remember that for a
+sphere of radius $a$ we have $a^2=x^2+y^2+z^2$. When you perform the dot
+product of $\vec F$ and $\vec n$, you'll save yourself a lot of time if
+you remember that $\vec u\cdot \vec u = |\vec u|^2$; the dot product of
+a vector with itself is the length squared.\]
+:::
+
+
+---
+
+
+::: {#exr-}
+Repeat the previous problem, but this time don't use the formula from
+problem @exr-sphereSurfaceAreaElement. In fact, you don't even need
+to parametrize the surface. Instead, if you are at the point $(x,y,z)$
+on a sphere of radius $a$, give a formula for the outward pointing unit
+normal vector $\vec n$. Give this formula by only using a geometric
+argument. Then find the outward flux of
+$\displaystyle \vec F=\frac{\left<-x,-y,-z\right>}{(x^2+y^2+z^2)^{3/2}}$ across a
+sphere of radius $a$. You should find that $\vec F\cdot \vec n$
+simplifies to a constant, so that you never actually have to compute
+$d\sigma$. Then you can use known facts about the surface area of a
+sphere.
+:::
+
+[^1]: Let $u=x^2+4$, which means $du=2xdx$ or $dx=\frac{du}{2x}$. This means 
+$$
+    \displaystyle \int \frac{x}{\sqrt{x^2+4}}dx 
+    = \int \frac{x}{\sqrt{u}}\frac{du}{2x} 
+    = \frac{1}{2}\int u^{-1/2}du
+    = \frac{1}{2}\frac{u^{1/2}}{1/2}
+    = \sqrt{u} = \sqrt{x^2+4}.
+$$
+
+[^2]: An equation of the plane is $4(x-1)+5(y-2)+6(z-3)=0$. If $(x,y,z)$
+    is any point in the plane, then the vector $(x-1,y-2,z-3)$ is a
+    vector in the plane, and hence orthogonal to $(4,5,6)$. The dot
+    product of these two vectors should be equal to zero, which is why
+    the plane's equation is $(4,5,6)\cdot (x-1,y-2,z-3)=0$.

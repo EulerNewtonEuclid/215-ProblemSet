@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>2&nbsp; Curved Motion – Multivariable Calculus</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./chapter3.html" rel="next">
+<link href="./chapter1.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-020c5a3e76129daa00f886f7581459e4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="custom.css">
+</head>
+
+<body class="nav-sidebar floating nav-fixed slimcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Multivariable Calculus</span>
+    </a>
+  </div>
+        <div class="quarto-navbar-tools tools-end">
+</div>
+          <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter2.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Curved Motion</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introduction</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Vectors</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter2.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Curved Motion</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">New Coordinates</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./MarsRover.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mars Rover</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Optimization</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Integration</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Boundaries</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Summary</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+        
+    </div>
+<!-- main -->
+<main class="content page-columns page-full" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Curved Motion</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>This unit covers the following learning objectives.</p>
+<ol type="1">
+<li><p>Be able to graph and give equations of parabolas, ellipses, and hyperbolas.</p></li>
+<li><p>Use a change-of-coordinates involving translation and stretching to give an equation of and graph a curve.</p></li>
+<li><p>Model motion in the plane using parametric equations.</p></li>
+<li><p>Find derivatives and tangent lines for parametric equations. Explain how to find velocity, speed, and acceleration from a parametrization.</p></li>
+<li><p>Use integrals to find the length of a parametric curve, the work done by a non constant force along a curve, and related quantities.</p></li>
+</ol>
+<p>These are the objectives you will be tested on in mastery-based quizzes.</p>
+<p>In the previous chapter, our rover always moved in a straight path. Any satellite orbiting Mars will clearly not move in straight path. We need the ability to move in paths that are not straight. In addition, we may need to change our coordinate system to use a different origin, or adjust the scale we use to measure things. In this chapter, we’ll add the abilities to move in nonlinear paths, as well as change one coordinate system into another. Let’s get started.</p>
+<section id="a-new-view---changing-coordinates" class="level2 page-columns page-full" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="a-new-view---changing-coordinates"><span class="header-section-number">2.1</span> A New View - Changing Coordinates</h2>
+<p>In this first section, we’ll tackle changing the coordinate system. Given a graph of a function <span class="math inline">\(y=f(x)\)</span>, how do we modify the equation <span class="math inline">\(y=f(x)\)</span> to obtain a new function that has been shifted? You might recall several rules that allow you to translate functions left and right, up and down, or even rescale (stretch) the functions vertically and horizontally. For example, if we start with the parabola <span class="math inline">\(y=x^2\)</span>, then the equation <span class="math inline">\(y=(x-2)^2+3\)</span>, or equivalently <span class="math inline">\(y-3=(x-2)^2\)</span>, is the same parabola except we have shifted it right 2 and up 3.</p>
+<p>In this section, we’ll revisit the concepts of translating and stretching functions. All of these ideas are part of a bigger picture which we’ll refer to as changing coordinates. In the example above we had two curves, namely <span class="math inline">\(y=x^2\)</span> and the translated <span class="math inline">\(y-3=(x-2)^2\)</span>. To simplify our work, let’s use the variables <span class="math inline">\(u\)</span> and <span class="math inline">\(v\)</span> for the starting equation and <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> for the translated equation. Notice then that we have <span class="math inline">\(v=u^2\)</span> and <span class="math inline">\(y-3 = (x-2)^2\)</span>. If we just let <span class="math inline">\(v=y-3\)</span> and <span class="math inline">\(u=x-2\)</span>, or equivalently <span class="math inline">\(x=u+2\)</span> and <span class="math inline">\(y=v+3\)</span>, then we have equations that allow us to change between <span class="math inline">\(uv\)</span> and <span class="math inline">\(xy\)</span> coordinates. We call each pair of equations a change-of-coordinates. We’ll often write our changes of coordinates by solving for <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span>, as the equations <span class="math inline">\(x=u+2\)</span> and <span class="math inline">\(y=v+3\)</span> clearly show us that the <span class="math inline">\(x\)</span>-values should be the old <span class="math inline">\(u\)</span>-values shifted 2 units right and the <span class="math inline">\(y\)</span>-values should be the old <span class="math inline">\(v\)</span>-values shifted 3 units up.</p>
+
+<div class="no-row-height column-margin column-container"><div class="">
+<p>In practice, we generally don’t use new variables but might instead write the change-of-coordinates as <span class="math inline">\(x_{n} = x_{o} + 2\)</span> and <span class="math inline">\(y_{n} = y_{o} + 3\)</span> where <span class="math inline">\(n\)</span> stands for “new” and <span class="math inline">\(o\)</span> stands for “old”. After making the change, we just drow subscripts.</p>
+</div></div><hr>
+<div id="exr-" class="theorem exercise page-columns page-full">
+<p><span class="theorem-title"><strong>Problem 2.1</strong></span> Consider the circle <span class="math inline">\(u^2+v^2=1\)</span> and the change-of-coordinates given by <span class="math inline">\(x=2u+1\)</span> and <span class="math inline">\(y=3v+4\)</span>. If you didn’t read the paragraphs above this problem, please do so before you start working on this problem.</p>
+<ol type="1">
+<li><p>Draw the curve <span class="math inline">\(u^2+v^2=1\)</span> in the <span class="math inline">\(uv\)</span> plane.</p></li>
+<li><p>The change of coordinates given above allows us to construct a graph of this curve in the <span class="math inline">\(xy\)</span> plane. Once simple way to do this is make a <span class="math inline">\(u,v,x,y\)</span> table. We know the circle above passes through the points <span class="math inline">\((\pm 1,0)\)</span> and <span class="math inline">\((0,\pm1)\)</span>, so we can use the change-of-coordinates equations <span class="math inline">\(x=2u+1\)</span> and <span class="math inline">\(y=3v+4\)</span> to find the corresponding points in the <span class="math inline">\(xy\)</span> plane, as seen on the right. Use this table to construct a graph of the curve in the <span class="math inline">\(xy\)</span> plane.</p></li>
+</ol>
+
+<div class="no-row-height column-margin column-container"><div class="">
+<p><span class="math display">\[
+\begin{array}{c|c}
+(u,v) &amp; (x,y) \\
+\hline
+(1,0) &amp; (3,4) \\
+(-1,0) &amp; (-1,4) \\
+(0,1) &amp; ( \text{?}, \text{?}) \\
+(0,-1) &amp; ( \text{?}, \text{?}) \\
+\end{array}
+\]</span></p>
+</div></div><ol start="3" type="1">
+<li><p>Solve the change-of-coordinate equations for <span class="math inline">\(u\)</span> and <span class="math inline">\(v\)</span> and use substitution to give an equation of the curve using <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> coordinates.</p></li>
+<li><p>Use the same change-of-coordinates with the curve <span class="math inline">\(v=u^2\)</span> to graph the curve in both the <span class="math inline">\(uv\)</span> and <span class="math inline">\(xy\)</span> plane. Then state an equation of the curve in the <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> coordinates. You may find the table to the right helpful.</p></li>
+</ol>
+
+<div class="no-row-height column-margin column-container"><div class="">
+<p><span class="math display">\[
+\begin{array}{c|c}
+(u,v) &amp; (x,y) \\
+\hline
+(-2,4) &amp; (-3,16) \\
+(-1,1) &amp; ( \text{?}, \text{?}) \\
+(0,0) &amp; ( \text{?}, \text{?}) \\
+(1,1) &amp; ( 3, 7) \\
+(2,4) &amp; ( \text{?}, \text{?}) \\
+\end{array}
+\]</span></p>
+</div></div><ol start="5" type="1">
+<li>How would you describe the connection between the graphs you made in the <span class="math inline">\(uv\)</span> plane and their corresponding graph in the <span class="math inline">\(xy\)</span> plane?</li>
+</ol>
+</div>
+<hr>
+<p>In the previous problem you were given a curve using <span class="math inline">\(uv\)</span> coordinates, and then asked to use a change-of-coordinates to construct a graph in the <span class="math inline">\(xy\)</span> plane. The next problem has you do this in reverse, namely gives you curve in the <span class="math inline">\(xy\)</span> plane and asks you to state the change of coordinates that would reduce the curve to a simple object in the <span class="math inline">\(uv\)</span> plane.</p>
+<hr>
+<div id="exr-" class="theorem exercise">
+<p><span class="theorem-title"><strong>Problem 2.2</strong></span> Start by graphing the parabola <span class="math inline">\(y=3(x-1)^2+2\)</span>.</p>
+<ol type="1">
+<li><p>Give a change-of-coordinates of the form <span class="math inline">\(x=?u+?\)</span>, <span class="math inline">\(y=?v+?\)</span> that will transform the curve <span class="math inline">\(v=u^2\)</span> in the <span class="math inline">\(uv\)</span> plane to the parabola <span class="math inline">\(y=3(x-1)^2+2\)</span>.</p></li>
+<li><p>Which of <span class="math inline">\(y=3(x-1)^2+2\)</span> or <span class="math inline">\(\dfrac{y-2}{3} = (x-1)^2\)</span> makes it easier to see the change of coordinates?</p></li>
+<li><p>Construct a graph of the parabola <span class="math inline">\(\dfrac{y+1}{2} = \left(\dfrac{x-3}{4}\right)^2\)</span>. Optionally, state the change-of-coordinates you used.</p></li>
+</ol>
+</div>
+<hr>
+<div id="exr-" class="theorem exercise page-columns page-full">
+<p><span class="theorem-title"><strong>Problem 2.3</strong></span> Consider the curve <span class="math inline">\(x^2-y^2=1\)</span>, which we call a hyperbola.</p>
+<ol type="1">
+<li><p>Show that <span class="math inline">\(y=\pm x\sqrt{1-\dfrac{1}{x^2}}\)</span>, and then use this fact to explain why <span class="math inline">\(y\)</span> approaches the lines <span class="math inline">\(y=\pm x\)</span> as <span class="math inline">\(x\)</span> gets large. We call these two lines the asymptotes of the hyperbola, and any good graph of a hyperbola should include them.</p></li>
+<li><p>We’ll now construct a graph of the hyperbola. One simple way to draw the asymptotes is to start by constructing a rectangular box with corners at <span class="math inline">\((1,\pm 1)\)</span> and <span class="math inline">\((-1,\pm 1)\)</span>. Connecting opposing corners of this box gives the asymptotes <span class="math inline">\(y=\pm x\)</span>. The circle <span class="math inline">\(x^2+y^2=1\)</span> should fit nicely inside your box (see the picture on the right). Now use software to view a graph of the hyperbola <span class="math inline">\(x^2-y^2=1\)</span> and add it to your picture, making sure the hyperbola follows the asymptotes as <span class="math inline">\(|x|\)</span> gets large. When you construct your graph on your paper, make sure your sketch includes the box, lines, and circle, as well as the hyperbola.</p></li>
+</ol>
+
+<div class="no-row-height column-margin column-container"><div class="">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="support/section_two_conics.png" class="img-fluid figure-img"></p>
+<figcaption>Conics Graph</figcaption>
+</figure>
+</div>
+</div></div><ol start="3" type="1">
+<li>Now construct a graph of <span class="math inline">\(\frac{(x-1)^2}{4} - \frac{(y-4)^2}{9} = 1\)</span> , including an appropriate box and asymptotes. If you want to find the box easily, start by drawing the ellipse <span class="math inline">\(\frac{(x-1)^2}{4}+\frac{(y-4)^2}{9}=1\)</span> , and then add the box, the asymptotes, and finally the hyperbola.</li>
+</ol>
+</div>
+<hr>
+<div id="exr-" class="theorem exercise">
+<p><span class="theorem-title"><strong>Problem 2.4</strong></span> Consider the parabola <span class="math inline">\(v=u^2\)</span> and the hyperbola <span class="math inline">\(u^2-v^2=1\)</span>. With each problem below, please make a <span class="math inline">\(u,v,x,y\)</span> table before constructing your graph.</p>
+<ol type="1">
+<li><p>Using the change of coordinates <span class="math inline">\(x=v\)</span>, <span class="math inline">\(y=u\)</span>, draw the corresponding parabola and hyperbola in the <span class="math inline">\(xy\)</span>-plane.</p></li>
+<li><p>Using the change of coordinates <span class="math inline">\(x=2v+1\)</span>, <span class="math inline">\(y=3u+4\)</span>, draw the corresponding parabola in the <span class="math inline">\(xy\)</span>-plane.</p></li>
+<li><p>Draw both the ellipse <span class="math inline">\(\frac{(y-4)^2}{9}+\frac{(x-1)^2}{4}=1\)</span> and hyperbola <span class="math inline">\(\frac{(y-4)^2}{9}-\frac{(x-1)^2}{4}=1\)</span> in the <span class="math inline">\(xy\)</span>-plane.</p></li>
+</ol>
+</div>
+<hr>
+<div id="exr-" class="theorem exercise">
+<p><span class="theorem-title"><strong>Problem 2.5</strong></span> Consider the change of coordinates <span class="math inline">\(x=au+h\)</span>, <span class="math inline">\(y=bv+k\)</span>.</p>
+<ol type="1">
+<li><p>Use this change of coordinates to rewrite the parabola <span class="math inline">\(v=u^2\)</span>, the ellipse <span class="math inline">\(u^2+v^2=1\)</span>, and the hyperbola <span class="math inline">\(u^2-v^2=1\)</span> using <span class="math inline">\(xy\)</span> coordinates.</p></li>
+<li><p>In your own words, how do each of the values of <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span>, <span class="math inline">\(h\)</span>, and <span class="math inline">\(k\)</span>, change the graph of the curve in the <span class="math inline">\(uv\)</span> plane when you draw the graph in the <span class="math inline">\(xy\)</span> plane. Include pictures to accompany your words.</p></li>
+</ol>
+</div>
+<hr>
+<div id="exr-" class="theorem exercise">
+<p><span class="theorem-title"><strong>Problem 2.6</strong></span> Graph each of the ellipses below by hand. Be prepared to explain how you obtained the graph.</p>
+<ol type="1">
+<li><p><span class="math inline">\(\frac{x^2}{25}+\frac{y^2}{9}=1\)</span></p></li>
+<li><p><span class="math inline">\(16x^2+25y^2=400\)</span> [Hint: divide by 400.]</p></li>
+<li><p><span class="math inline">\(\frac{(x-1)^2}{5}+\frac{(y-2)^2}{9}=1\)</span> .</p></li>
+</ol>
+</div>
+<hr>
+<div id="exr-" class="theorem exercise">
+<p><span class="theorem-title"><strong>Problem 2.7</strong></span> Graph each of the hyperbolas below by hand. Make sure your graph shows the hyperbola’s asymptotes.</p>
+<ol type="1">
+<li><p><span class="math inline">\(\frac{x^2}{25}-\frac{y^2}{9}=1\)</span> and <span class="math inline">\(\frac{y^2}{9}-\frac{x^2}{25}=1\)</span></p></li>
+<li><p><span class="math inline">\(25y^2-16x^2=400\)</span><br>
+[Hint: divide by 400.]</p></li>
+<li><p><span class="math inline">\(\frac{(x-1)^2}{5}-\frac{(y-2)^2}{9}=1\)</span> .</p></li>
+</ol>
+</div>
+<hr>
+<div id="exr-" class="theorem exercise">
+<p><span class="theorem-title"><strong>Problem 2.8</strong></span> Consider the hyperbola <span class="math inline">\(\displaystyle \frac{(x-1)^2}{5}-\frac{(y-2)^2}{9}=1\)</span> from the previous problem. Use Mathematica and the ContourPlot[] command to produce a nice plot with reasonable bounds. Then add to your plot the asymptotes, using a different color. Your final plot should include both the hyperbola and the asymptotes in the same plot.</p>
+<p>If you are struggling with getting the graphs to show up in the same plot, try using the Show[] command to combine several plots. Look up Show[] in the help menu, and you’ll see several examples of how to combine several plots into one. Then you can make one plot for each curve, pick the color you want for that plot, and finish by combining all the plots with Show[].</p>
+<p>If you need help changing the color, open the help menu for ContourPlot[]. Scroll to the bottom of the examples and expand the “Options” section. There are several options that have Color in the name, and Contour in the name. You want to change the style of the Contour, so expand the “ContourStyle” option. From there, look for an example that you like.</p>
+</div>
+<hr>
+</section>
+<section id="parametric-equations" class="level2 page-columns page-full" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="parametric-equations"><span class="header-section-number">2.2</span> Parametric Equations</h2>
+<p>In the previous chapter, we learned how to describe the position <span class="math inline">\((x,y)\)</span> of a rover with respect to a parameter <span class="math inline">\(t\)</span>. All of the equations we used in the previous chapter were lines. We now extend this work to study curved path, allowing our rover to follow any path at all.</p>
+<p>In middle school, we learned to write an equation of a line as <span class="math inline">\(y=mx+b\)</span>. In vector notation, we can now write this as the vector equation <span class="math inline">\((x,y)=(1,m)t+(0,b)\)</span>. Equivalently we can write the two equations <span class="math display">\[
+x=1t+0,y=mt+b,
+\]</span> which we call parametric equations for the line. We were able to quickly develop equations of lines in space, by just adding a third equation for <span class="math inline">\(z\)</span>. Parametric equations provide us with a way of specifying the location <span class="math inline">\((x,y,z)\)</span> of an object by giving an equation for each coordinate.</p>
+<div id="def-" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 2.1</strong></span> If each of <span class="math inline">\(f\)</span> and <span class="math inline">\(g\)</span> are continuous functions, then the curve in the plane defined by <span class="math inline">\(x=f(t),y=g(t)\)</span> is called a parametric curve, and the equations <span class="math inline">\(x=f(t),y=g(t)\)</span> are called parametric equations for the curve. You can generalize this definition to 3D and beyond by just adding more variables.</p>
+</div>
+<hr>
+<div id="exr-" class="theorem exercise">
+<p><span class="theorem-title"><strong>Problem 2.9</strong></span> By plotting points, construct graphs of the three parametric curves given below (just make a <span class="math inline">\(t,x,y\)</span> table, and then plot the <span class="math inline">\((x,y)\)</span> coordinates). Place an arrow on your graph to show the direction of motion.</p>
+<ol type="1">
+<li><p><span class="math inline">\(x=\cos t, y=\sin t\)</span>, for <span class="math inline">\(0\leq t\leq 2\pi\)</span>.</p></li>
+<li><p><span class="math inline">\(x=\sin t, y=\cos t\)</span>, for <span class="math inline">\(0\leq t\leq 2\pi\)</span>.</p></li>
+<li><p><span class="math inline">\(x=\cos t, y=\sin t, z=t\)</span>, for <span class="math inline">\(0\leq t\leq 4\pi\)</span>. You’ll need an <span class="math inline">\(x,y,z,t\)</span> table. Plot your points <span class="math inline">\((x,y,z)\)</span> in 3D.</p></li>
+<li><p>Now use Mathematica to plot these curves. Use the ParametricPlot[] command for the first two, and ParametricPlot3D[] for the last.</p></li>
+</ol>
+</div>
+<hr>
+<div id="exr-" class="theorem exercise">
+<p><span class="theorem-title"><strong>Problem 2.10</strong></span> Plot the path traced out by the parametric curve <span class="math inline">\(x=1+2\cos t, y=3+5\sin t\)</span>. Then use the trig identity <span class="math inline">\(\cos^2t+\sin^2t=1\)</span> to give a Cartesian equation of the curve (an equation that only involves <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span>). What kind of motion would you model with this kind of parametrization?</p>
+</div>
+<hr>
+<div id="exr-lineEquationToReferTo" class="theorem exercise page-columns page-full">
+<p><span class="theorem-title"><strong>Problem 2.11</strong></span> Find parametric equations for a line that passes through the points <span class="math inline">\((0,1,2)\)</span> and <span class="math inline">\((3,-2,4)\)</span>. What kind of motion would you model with this kind of parametrization?</p>
+
+<div class="no-row-height column-margin column-container"><div class="">
+<p>What we did in the previous chapter should help here.</p>
+</div></div></div>
+<hr>
+<div id="exr-" class="theorem exercise">
+<p><span class="theorem-title"><strong>Problem 2.12</strong></span> Plot the path traced out by the parametric curve <span class="math inline">\(\vec r(t)= (t^2+1, 2t-3).\)</span> Give a Cartesian equation of the curve (eliminate the parameter <span class="math inline">\(t\)</span>). What kind of motion would you model with this kind of parametrization?</p>
+</div>
+<hr>
+<div id="exr-" class="theorem exercise">
+<p><span class="theorem-title"><strong>Problem 2.13</strong></span> Consider the parametric curve given by <span class="math inline">\(x=\tan t, y=\sec t\)</span>. Plot the curve for <span class="math inline">\(-\pi/2&lt;t&lt;\pi/2\)</span>. Give a Cartesian equation of the curve. (A trig identity will help - what identity involves both tangent and secant?) [Hint: this problem will probably be easier to draw if you first find the Cartesian equation, and then plot the curve.] What kind of motion would you model with this kind of parametrization?</p>
+</div>
+<hr>
+<section id="derivatives-and-tangent-lines" class="level3" data-number="2.2.1">
+<h3 data-number="2.2.1" class="anchored" data-anchor-id="derivatives-and-tangent-lines"><span class="header-section-number">2.2.1</span> Derivatives and Tangent lines</h3>
+<p>We now tackle calculus on parametric curves. The derivative of a vector valued function is defined using the same definition as first semester calculus.</p>
+<div id="def-" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 2.2</strong></span> If <span class="math inline">\(\vec r(t)\)</span> is a vector equation of a curve (or in parametric form just <span class="math inline">\(x=f(t), y=g(t)\)</span>), then we define the derivative to be <span class="math display">\[
+\frac{d\vec r}{dt}=\lim_{h\to 0}\frac{\vec r(t+h)-\vec r(t)}{h}.
+\]</span> Because vector addition is done component-wise, this is the same as just taking the derivative of each component separately, so <span class="math inline">\(\dfrac{d\vec r}{dt} = \left(\dfrac{dx}{dt},\dfrac{dy}{dt}\right)\)</span>.</p>
+</div>
+<p>In first semester calculus, we used derivatives to find velocity and acceleration. Let’s verify that this is true for parametric curves as well.</p>
+<hr>
+<div id="exr-" class="theorem exercise">
+<p><span class="theorem-title"><strong>Problem 2.14</strong></span> Suppose the Curiosity rover travels in a circular path given by the parametric curve <span class="math inline">\(\vec r(t)=( 3\cos t, 3\sin t )\)</span>.</p>
+<ol type="1">
+<li><p>Graph the curve <span class="math inline">\(\vec r\)</span>, and compute <span class="math inline">\(\frac{d\vec r}{dt}\)</span> and <span class="math inline">\(\frac{d^2\vec r}{dt^2}\)</span>.</p></li>
+<li><p>On your graph, draw the vectors <span class="math inline">\(\frac{d\vec r}{dt}\left(\frac{\pi}{4}\right)\)</span> and <span class="math inline">\(\frac{d^2\vec r}{dt^2}\left(\frac{\pi}{4}\right)\)</span> with their tail placed on the curve at <span class="math inline">\(\vec r\left(\frac{\pi}{4}\right)\)</span>. Are these vectors the velocity and acceleration?</p></li>
+<li><p>Give a vector equation of the tangent line to this curve at <span class="math inline">\(t=\frac{\pi}{4}\)</span>. (You know a point and a direction vector.)</p></li>
+</ol>
+</div>
+<hr>
+<div id="def-velocityAcceleration" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 2.3</strong></span> If an object moves along a path <span class="math inline">\(\vec r(t)\)</span>, we can find the velocity and acceleration by just computing the first and second derivatives. The velocity is <span class="math inline">\(\frac{d\vec r}{dt}\)</span>, and the acceleration is <span class="math inline">\(\frac{d^2\vec r}{dt^2}\)</span>. Speed is a scalar, not a vector. The speed of an object is just the length of the velocity vector.</p>
+</div>
+<hr>
+<div id="exr-" class="theorem exercise">
+<p><span class="theorem-title"><strong>Problem 2.15</strong></span> Consider the curve <span class="math inline">\(\vec r(t) = (2t+3, 4(2t-1)^2)\)</span>.</p>
+<ol type="1">
+<li><p>Construct a graph of <span class="math inline">\(\vec r\)</span> for <span class="math inline">\(0\leq t\leq 2\)</span>.</p></li>
+<li><p>If this curve represents the path of a rover (meters for distance, minutes for time), find the velocity of the rover at any time <span class="math inline">\(t\)</span>, and then specifically at <span class="math inline">\(t=1\)</span>. What is the rover’s speed at <span class="math inline">\(t=1\)</span>?</p></li>
+<li><p>Give a vector equation of the tangent line to <span class="math inline">\(\vec r\)</span> at <span class="math inline">\(t=1\)</span>. Include this on your graph.</p></li>
+<li><p>Explain how to obtain the slope of the tangent line, and then write an equation of the tangent line using point-slope form. [Hint: How can you turn the direction vector, which involves <span class="math inline">\((dx/dt)\)</span> and <span class="math inline">\((dy/dt)\)</span>, into the number given by the slope <span class="math inline">\((dy/dx)\)</span>?]</p></li>
+</ol>
+</div>
+<hr>
+<p>The next problem has you decompose an acceleration vector into the components that are parallel and orthogonal to the velocity vector. It’s a partial review of what we did in the previous chapter. For those of you taking dynamics in the future, this decomposition is central to that course.</p>
+<hr>
+<div id="exr-" class="theorem exercise">
+<p><span class="theorem-title"><strong>Problem 2.16</strong></span> Suppose an object travels along the path given by <span class="math inline">\(\vec r(t) = (3t,-2t^2)\)</span>. The velocity is <span class="math inline">\(\vec v(t) = (3,-4t)\)</span> and the acceleration is <span class="math inline">\(\vec a(t)=(0,-4)\)</span>. At time <span class="math inline">\(t=1\)</span>, these vectors are <span class="math inline">\(\vec v(1)=(3,-4)\)</span> and <span class="math inline">\(\vec a(1) = (0,-4)\)</span>.</p>
+<ol type="1">
+<li><p>Why do we know that the acceleration and velocity vectors are not in the same direction?</p></li>
+<li><p>What is the vector component of the acceleration vector that is parallel to the velocity vector? In other words, what is <span class="math inline">\(\text{proj}_{\vec v}\vec a\)</span>. We’ll call this vector <span class="math inline">\(\vec a_{\parallel \vec v}\)</span>.</p></li>
+<li><p>What is the vector component of the acceleration vector that is orthogonal to the velocity vector? We’ll call this vector <span class="math inline">\(\vec a_{\perp \vec v}\)</span>.</p></li>
+<li><p>Draw a picture that shows the relationship among <span class="math inline">\(\vec v\)</span>, <span class="math inline">\(\vec a\)</span>, <span class="math inline">\(\vec a_{\parallel \vec v}\)</span>, and <span class="math inline">\(\vec a_{\perp \vec v}\)</span>.</p></li>
+</ol>
+</div>
+<hr>
+</section>
+<section id="integration-arc-length-work-and-more" class="level3 page-columns page-full" data-number="2.2.2">
+<h3 data-number="2.2.2" class="anchored" data-anchor-id="integration-arc-length-work-and-more"><span class="header-section-number">2.2.2</span> Integration, Arc Length, Work, and More</h3>
+<p>We’ve been focusing on describing non linear motion by using parametric curves. In the previous section, we used derivatives to obtain the velocity and acceleration vectors. We’ll finish this chapter by analyzing how to obtain the work done by a non constant force, along an arbitrary path.</p>
+<p>Let’s think about the Curiosity rover again. In the first chapter, we saw that the work done by surface friction through a displacement <span class="math inline">\((5,2)\)</span> is the same as through a displacement <span class="math inline">\((5,0)\)</span>. A rise or fall in height does not affect the work done by surface friction. The only thing that mattered was the distance we traveled horizontally on the surface. If we moved right 5 meters, and then back 5 meters, the total distance traveled is 10 meters (though the displacement is 0 meters). The 10 meters traveled is the part we need to determine work done by surface friction.</p>
+<p>Imagine now that the rover starts moving along the surface of mars following the path parametrized by <span class="math inline">\(\vec r(t) = (x(t),y(t),z(t))\)</span>. The third coordinate, <span class="math inline">\(z(t)\)</span>, won’t affect the work done by surface friction. The thing we need to determine is the distance traveled by the rover through the path <span class="math inline">\(\vec r(t) = (x(t),y(t))\)</span>. If the path is a straight line, then we just use the Pythagorean theorem. If the path is not a straight line, then we have a tougher problem. The key is to break this tough problem up into lots of smaller problems, each simple, and then use integration to find the total distance. The following exercise, whose solution is provided in the footnotes, reminds us how to find the area of a region by breaking the region up into lots of little regions. Try doing this exercise before moving on.</p>
+<hr>
+<div class="exercise*">
+<p><strong>Exercise</strong></p>
+<p>Consider a function <span class="math inline">\(y=f(x)\)</span> for <span class="math inline">\(a\leq x\leq b\)</span> and assume that <span class="math inline">\(f(x)\geq 0\)</span>. Imagine cutting the <span class="math inline">\(x\)</span>-axis up into many little bits, where we use <span class="math inline">\(dx\)</span> to represent the length of each little bit. See <a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> for a solution.</p>
+<ol type="1">
+<li><p>If we pick one of the tiny bits of length <span class="math inline">\(dx\)</span> whose left endpoint is located at <span class="math inline">\(x\)</span>, what does the quantity <span class="math inline">\(dA=f(x)dx\)</span> give us? Construct a picture to illustrate this.</p></li>
+<li><p>Why is the total area given by <span class="math inline">\(A = \int_a^b f(x)dx\)</span>.</p></li>
+</ol>
+</div>
+<hr>
+<p>To find the total area under the curve, all we have to do is add up the little bits of area. In terms of Riemann sums, we would write <span class="math inline">\(\sum dA\)</span>. The integral symbol just means that we’re letting <span class="math inline">\(dx\to 0\)</span>, and so the total area is found using <span class="math inline">\(A = \int dA\)</span>. To obtain the total area, we just add up the little bits of area. When we replace <span class="math inline">\(dA\)</span> with <span class="math inline">\(f(x) dx\)</span>, we put the bounds <span class="math inline">\(x=a\)</span> to <span class="math inline">\(x=b\)</span> on the integral to obtain <span class="math inline">\(A = \int dA = \int_a^b f(x) dx\)</span>.</p>
+<p>We are ready to tackle the problem of finding the length of a path. This length we call arc length. If our rover moves at a constant speed, then the distance traveled is simply <span class="math display">\[
+\text{distance} = \text{speed}\times\text{time}.
+\]</span> This requires that the speed be constant. What if the speed is not constant? Over a really small time interval <span class="math inline">\(dt\)</span>, the speed is almost constant, so we can still use the idea above.</p>
+<hr>
+<div id="exr-" class="theorem exercise page-columns page-full">
+<p><span class="theorem-title"><strong>Problem 2.17</strong></span> Suppose a rover (or other object) moves along the path given by <span class="math inline">\(\vec r(t)=(x(t),y(t))\)</span> for <span class="math inline">\(a\leq t\leq b\)</span>. We know that the velocity is <span class="math inline">\(\dfrac{d\vec r}{dt}\)</span>, and so the speed is just the magnitude of this vector.</p>
+<ol type="1">
+<li><p>Show that we can write the rover’s speed at any time <span class="math inline">\(t\)</span> as <span class="math inline">\(\sqrt{\left(\dfrac{dx}{dt}\right)^2+\left(\dfrac{dy}{dt}\right)^2}\)</span> .</p></li>
+<li><p>If the rover moves at speed <span class="math inline">\(\sqrt{\left(\dfrac{dx}{dt}\right)^2+\left(\dfrac{dy}{dt}\right)^2}\)</span> for a little time length <span class="math inline">\(dt\)</span>, what’s the little distance <span class="math inline">\(ds\)</span> that the rover traveled?</p></li>
+<li><p>Explain why the length of the path given by <span class="math inline">\(\vec r(t)\)</span> for <span class="math inline">\(a\leq t\leq b\)</span> is <span class="math display">\[
+s=\int ds=\int_a^b \left|\frac{d\vec r}{dt}\right| dt=\int_a^b \sqrt{\left(\frac{dx}{dt}\right)^2+\left(\frac{dy}{dt}\right)^2}dt.
+\]</span></p></li>
+</ol>
+
+<div class="no-row-height column-margin column-container"><div class="">
+<p>This is the arc length formula. Ask me in class for an alternate way to derive this formula.</p>
+</div></div></div>
+<hr>
+<div class="problem*">
+<p><strong>Problem</strong></p>
+<p><strong>Alternate derivation of arc length formula:</strong> Suppose an object moves along the path given by <span class="math inline">\(\vec r(t)=(x(t),y(t))\)</span> for <span class="math inline">\(a\leq t\leq b\)</span>. Imagine slicing the path up into hundreds of tiny slices. Let <span class="math inline">\(ds\)</span> represent the length of each tiny slice.</p>
+<ol type="1">
+<li><p>Draw an appropriate diagram showing an arbitrary curve, a tiny chunk of the curve of length <span class="math inline">\(ds\)</span>, and a triangle so that the Pythagorean theorem gives the approximation <span class="math inline">\(ds = \sqrt{\left(dx\right)^2+\left(dy\right)^2}\)</span>.</p></li>
+<li><p>Use algebra to show that <span class="math inline">\(\sqrt{(dx)^2+(dy)^2} = \sqrt{\left(\dfrac{dx}{dt}\right)^2+\left(\dfrac{dy}{dt}\right)^2}dt\)</span>.</p></li>
+<li><p>Explain why the length of the path given by <span class="math inline">\(\vec r(t)\)</span> for <span class="math inline">\(a\leq t\leq b\)</span> is <span class="math display">\[
+s=\int ds=\int_a^b \left|\frac{d\vec r}{dt}\right| dt=\int_a^b \sqrt{\left(\frac{dx}{dt}\right)^2+\left(\frac{dy}{dt}\right)^2}dt.
+\]</span></p></li>
+</ol>
+</div>
+<hr>
+<p>Now that we have a formula for computing arc length, let’s practice using it. First, we’ll actually evaluate an integral. Next, we’ll walk through setting up a block of code to do the same thing in Mathematica. Then, we’ll set up several more integrals to find the arc length of several curves. You’ll find that arc length problems can become quite messy and sometimes impossible to compute exactly because of the square root term in the integrand.</p>
+<hr>
+<div id="exr-" class="theorem exercise">
+<p><span class="theorem-title"><strong>Problem 2.18</strong></span> Compute each integral below. Be prepared to show how you use substitution to complete the integral.</p>
+<ol type="1">
+<li><p><span class="math inline">\(\int e^{4x}dx\)</span></p></li>
+<li><p><span class="math inline">\(\int \sin x e^{\cos x}dx\)</span></p></li>
+<li><p><span class="math inline">\(\int \frac{x^2}{\sqrt{x^3+1}} dx\)</span></p></li>
+</ol>
+</div>
+<hr>
+<div id="exr-" class="theorem exercise">
+<p><span class="theorem-title"><strong>Problem 2.19</strong></span> Find the length of the curve <span class="math inline">\(\vec r(t) = \left(t^3,\frac{3t^2}{2}\right)\)</span> for <span class="math inline">\(t\in[1,3]\)</span> . The notation <span class="math inline">\(t\in[1,3]\)</span> means <span class="math inline">\(1\leq t\leq 3\)</span>. Be prepared to show us your integration steps in class (you’ll need a substitution).</p>
+</div>
+<hr>
+<div id="exr-" class="theorem exercise page-columns page-full">
+<p><span class="theorem-title"><strong>Problem 2.20</strong></span> Now let’s use the parameterization from the previous problem to write a block of code in Mathematica to compute the arc length of a parameterized curve. We’ll use the previous problem as a test problem.</p>
+<ol type="1">
+<li><p>First, define a vector function in Mathematica to represent the parameterized curve <span class="math inline">\(\vec r(t) = \left(t^3,\frac{3t^2}{2} \right)\)</span> . In addition, define some variables to hold the upper and lower limits for the parameter <span class="math inline">\(t\)</span> (i.e., <span class="math inline">\(a=1\)</span> and <span class="math inline">\(b=3\)</span>).</p></li>
+<li><p>Add a line to your block of code that uses ParametricPlot[] to create a graph of the function. This verifies that the function is defined correctly.</p></li>
+<li><p>Using the vector function and limits you defined, add another line to your block of code to set up and evaluate an integral that will compute the path length of the curve. Use the derivative function in the integrand where necessary. <em>Hint: you may have to use a square root and a dot product to find the magnitude of a vector function.</em></p></li>
+<li><p>Copy the block of code that you created, then change the interval of integration to <span class="math inline">\(2\leq t\leq 5\)</span>.</p></li>
+<li><p>Finally, copy your block of code one more time and use it to compute the length of the curve given by <span class="math inline">\(x = \cos t + t \sin t, y = \sin t - t \cos t\)</span>, for <span class="math inline">\(0\leq t\leq 4 \pi\)</span>. This curve, called the <em>involute</em> of the circle, is the path you would trace if you were skating around a barrel of radius 1 while holding taut a string that was initially wound around the barrel.</p></li>
+</ol>
+
+<div class="no-row-height column-margin column-container"><div class="">
+<p>For more, visit <a href="http://mathworld.wolfram.com/Involute.html">http://mathworld.wolfram.com/Involute.html</a> to see an animation of an involute of a circle, as well as more details.</p>
+</div></div></div>
+<hr>
+<div id="exr-" class="theorem exercise page-columns page-full">
+<p><span class="theorem-title"><strong>Problem 2.21</strong></span> For each curve below, set up an integral formula which would give the length, and sketch the curve. Do not worry about integrating them.</p>
+<ol type="1">
+<li><p>The parabola <span class="math inline">\(\vec r(t) = (t,t^2)\)</span> for <span class="math inline">\(t\in[0,3]\)</span>.</p></li>
+<li><p>The ellipse <span class="math inline">\(\vec r(t) = (4\cos t,5\sin t)\)</span> for <span class="math inline">\(t\in[0,2\pi]\)</span>.</p></li>
+<li><p>The hyperbola <span class="math inline">\(\vec r(t) = (\tan t,\sec t)\)</span> for <span class="math inline">\(t\in[-\pi/ 4,\pi/4]\)</span>.</p></li>
+</ol>
+
+<div class="no-row-height column-margin column-container"><div class="">
+<p>The reason I don’t want you to actually compute the integrals is that they will get ugly really fast. Try doing one in Wolfram Alpha and see what the computer gives. To actually compute the integrals above and find the lengths, we would use a numerical technique to approximate the integral (something akin to adding up the areas of lots and lots of rectangles).</p>
+</div></div></div>
+<hr>
+<p>We now have the ability to compute the work done by friction along any path <span class="math inline">\(\vec r(t) = (x(t),y(t))\)</span> our rover takes. Can we generalize what we’ve done to find the work done by any force, acting on any object, along any path? Recall that work is a transfer of energy. Consider the following examples:</p>
+<ul>
+<li><p>A tornado picks up a couch and applies forces to the couch as it swirls around the center. Work is the transfer of the energy from the tornado to the couch, giving the couch its kinetic energy.</p></li>
+<li><p>When an object falls, gravity does work on the object. The work done by gravity converts potential energy to kinetic energy.</p></li>
+<li><p>If we consider the flow of water down a river, it is gravity that gives the water its kinetic energy. We can place a hydroelectric dam next to a river to capture a lot of this kinetic energy. Work transfers the kinetic energy of the river to rotational energy of the turbine, which eventually ends up as electrical energy available in our homes.</p></li>
+</ul>
+<p>When we study work, we are really studying how energy is transferred. This is one of the key components of modern life. Recall that the work done by a vector field <span class="math inline">\(\vec F\)</span> through a displacement <span class="math inline">\(\vec d\)</span> is the dot product <span class="math inline">\(\vec F\cdot \vec d\)</span>.</p>
+<hr>
+<div class="review">
+<p><strong>Review</strong> An object moves from <span class="math inline">\(A=(6,0)\)</span> to <span class="math inline">\(B=(0,3)\)</span>. Along the way, it encounters the constant force <span class="math inline">\(\vec F = (2,5)\)</span>. How much work is done by <span class="math inline">\(\vec F\)</span> as the object moves from <span class="math inline">\(A\)</span> to <span class="math inline">\(B\)</span>? See <a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a>.</p>
+</div>
+<hr>
+<div id="exr-" class="theorem exercise page-columns page-full">
+<p><span class="theorem-title"><strong>Problem 2.22</strong></span> An object moves from <span class="math inline">\(A=(6,0)\)</span> to <span class="math inline">\(B=(0,4)\)</span>. A parametrization of the object’s path is <span class="math inline">\(\vec r(t) = (-3,2)t+(6,0)\)</span> for <span class="math inline">\(0\leq t\leq 2\)</span>.</p>
+<ol type="1">
+<li><p>For <span class="math inline">\(0\leq t\leq 1\)</span>, the force encountered is <span class="math inline">\(\vec F = (2,5)\)</span>. For <span class="math inline">\(1\leq t\leq 2\)</span>, the force encountered is <span class="math inline">\((2,7)\)</span>. How much work is done in the first second? How much work is done in the last second? How much total work is done?</p></li>
+<li><p>If we encounter a constant force <span class="math inline">\(\vec F\)</span> over a little displacement <span class="math inline">\(d\vec r\)</span>, explain why the little work done is <span class="math inline">\(dW = \vec F\cdot d\vec r =\vec F\cdot \frac{d\vec r}{dt}dt\)</span> .</p></li>
+<li><p>Suppose that the force constantly changes as we move along the curve. At <span class="math inline">\(t\)</span>, we’ll assume we encountered the force <span class="math inline">\(\vec F(t) = (2,5+2t)\)</span>, which we could think of as the wind blowing stronger and stronger to the north. Explain why the total work done by this force along the path is <span class="math display">\[
+W=\int \vec F\cdot d\vec r = \int_0^2 (2,5+2t)\cdot (-3,2)dt.
+\]</span> Then compute this integral and show you get 16.</p></li>
+</ol>
+
+<div class="no-row-height column-margin column-container"><div class="">
+<p>You can visualize what’s happening in this problem as follows. Attach a clothesline between the points (maybe representing two trees in your backyard). Put a cub scout space derby ship on the clothesline. Then the wind starts to blow. As the ship moves along the clothesline, the wind changes direction.</p>
+</div></div><ol start="4" type="1">
+<li>(Optional) If you are familiar with the units of energy, complete the following. What are the units of <span class="math inline">\(\vec F\)</span>, <span class="math inline">\(d\vec r\)</span>, and <span class="math inline">\(dW\)</span>.</li>
+</ol>
+</div>
+<hr>
+<p>If a force <span class="math inline">\(F\)</span> acts through a displacement <span class="math inline">\(d\)</span>, then the most basic definition of work is <span class="math inline">\(W=Fd\)</span>, the product of the force and the displacement. This basic definition has a few assumptions.</p>
+<ul>
+<li><p>The force <span class="math inline">\(F\)</span> must act in the same direction as the displacement.</p></li>
+<li><p>The force <span class="math inline">\(F\)</span> must be constant throughout the displacement.</p></li>
+<li><p>The displacement must be in a straight line.</p></li>
+</ul>
+<p>The dot product let’s us remove the first assumption as work is <span class="math inline">\(W=\vec F\cdot \vec r,\)</span> where <span class="math inline">\(\vec F\)</span> is a force acting through a displacement <span class="math inline">\(\vec r\)</span>. The previous problem showed that we can remove the assumption that <span class="math inline">\(\vec F\)</span> is constant to obtain <span class="math display">\[
+W=\int \vec F \cdot d\vec r = \int_a^b F\cdot \frac{d\vec r}{dt}dt,
+\]</span> provided we have a parametrization of <span class="math inline">\(\vec r\)</span> with <span class="math inline">\(a\leq t\leq b\)</span>. The next problem gets rid of the assumption that <span class="math inline">\(\vec r\)</span> is a straight line.</p>
+<hr>
+<div id="exr-" class="theorem exercise page-columns page-full">
+<p><span class="theorem-title"><strong>Problem 2.23</strong></span> Suppose that we move along the circle <span class="math inline">\(C\)</span> parametrized by <span class="math inline">\(\vec r(t) = (3\cos t,3\sin t)\)</span>. As we move along <span class="math inline">\(C\)</span>, we encounter a rotational force <span class="math inline">\(\vec F(x,y) = (-2y,2x)\)</span>.</p>
+
+<div class="no-row-height column-margin column-container"><div class="">
+<p><a href="http://www.youtube.com/watch?v=9TGZIIpEaHw&amp;list=PL04DF68E73B7ECD54&amp;index=2&amp;feature=plpp_video">Watch a YouTube video</a> about work.</p>
+</div></div><ol type="1">
+<li><p>Draw <span class="math inline">\(C\)</span>. Then at several points on the curve, draw the vector field <span class="math inline">\(\vec F(x,y)\)</span>. For example, at the point <span class="math inline">\((3,0)\)</span> you should have the vector <span class="math inline">\(\vec F(3,0)=(-2(0),2(3))=(0,6)\)</span>, a vector sticking straight up 6 units. Are we moving with the vector field, or against the vector field?</p></li>
+<li><p>Explain why we can state that a little bit of work done over a small displacement is <span class="math inline">\(dW = \vec F\cdot d\vec r\)</span>. Why does it not matter that <span class="math inline">\(\vec r\)</span> does not move in a straight line?</p></li>
+<li><p>Since a little work done by <span class="math inline">\(\vec F\)</span> along a small bit of <span class="math inline">\(C\)</span> is <span class="math inline">\(dW = \vec F\cdot d\vec r\)</span>, we know that the total work done is <span class="math inline">\(\int dW = \int \vec F\cdot d\vec r\)</span>. This gives us <span class="math display">\[
+W = \int_C\left(-2y,2x\right)\cdot d\vec r
+= \int_0^{2\pi}\left(-2(3\sin t),2(3\cos t)\right)\cdot(-3\sin t, 3\cos t)dt.
+\]</span> Complete the integral, showing that the work done by <span class="math inline">\(\vec F\)</span> along <span class="math inline">\(C\)</span> is <span class="math inline">\(36\pi\)</span>.</p></li>
+</ol>
+
+<div class="no-row-height column-margin column-container"><div class="">
+<p>We put the <span class="math inline">\(C\)</span> under the integral <span class="math inline">\(\int_{C}\)</span> to remind us that we are integrating along the curve <span class="math inline">\(C\)</span>. This means we need to get a parametrization of the curve <span class="math inline">\(C\)</span>, and give bounds before we can integrate with respect to <span class="math inline">\(t\)</span>.</p>
+</div></div></div>
+<hr>
+<div id="def-" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 2.4</strong></span> The work done by a vector field <span class="math inline">\(\vec F\)</span>, along a curve <span class="math inline">\(C\)</span> with parametrization <span class="math inline">\(\vec r(t)\)</span> for <span class="math inline">\(a\leq t\leq b\)</span>, is <span class="math display">\[
+W = \int_C \vec F\cdot d\vec r= \int_a^b \vec F(\vec r(t))\cdot \frac{d\vec r}{dt}dt.
+\]</span> If we let <span class="math inline">\(\vec F = (M,N)\)</span> and we let <span class="math inline">\(\vec r(t)=(x,y)\)</span>, so that <span class="math inline">\(d\vec r = (dx,dy)\)</span>, then we can write work in the differential form <span class="math display">\[
+W = \int_C \vec F\cdot d\vec r= \int_C (M,N)\cdot (dx,dy) = \int_C Mdx+Ndy.
+\]</span></p>
+</div>
+<hr>
+<div class="given_example">
+<p><strong>Example 2.5</strong> Consider the curve <span class="math inline">\(y=3x^2-5x\)</span> for <span class="math inline">\(-2\leq x\leq 1\)</span>. Give a parametrization of this curve. See <a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a>.</p>
+</div>
+<hr>
+<div id="exr-" class="theorem exercise page-columns page-full">
+<p><span class="theorem-title"><strong>Problem 2.24</strong></span> Consider the parabolic curve <span class="math inline">\(y=4-x^2\)</span> for <span class="math inline">\(-1\leq x\leq 2\)</span>, and the vector field <span class="math inline">\(\vec F(x,y) = (2x+y,-x)\)</span>.</p>
+
+<div class="no-row-height column-margin column-container"><div class="">
+<p>Please use this <a href="https://byuimath.com/bmw/all/215/index.php?n=Sage.WorkCalculator">Sage link</a> to check your work.</p>
+</div></div><ol type="1">
+<li><p>Give a parametrization <span class="math inline">\(\vec r(t)\)</span> of the parabolic curve that starts at <span class="math inline">\((-1,3)\)</span> and ends at <span class="math inline">\((2,0)\)</span>. See the example problem above if you need a hint.</p></li>
+<li><p>Compute <span class="math inline">\(d\vec r\)</span> and state <span class="math inline">\(dx\)</span> and <span class="math inline">\(dy\)</span>. What are <span class="math inline">\(M\)</span> and <span class="math inline">\(N\)</span> in terms of <span class="math inline">\(t\)</span>?</p></li>
+<li><p>Compute the work done by <span class="math inline">\(\vec F\)</span> on an object that moves along the parabola from <span class="math inline">\((-1,3)\)</span> to <span class="math inline">\((2,0)\)</span> (i.e.&nbsp;compute <span class="math inline">\(\int _C Mdx+Ndy\)</span>).</p></li>
+</ol>
+
+<div class="no-row-height column-margin column-container"><div class="">
+<p>Click the link to check your answer with <a href="https://byuimath.com/bmw/all/215/index.php?n=Sage.WorkCalculator">Sage</a>.</p>
+</div></div><ol start="4" type="1">
+<li>How much work is done by <span class="math inline">\(\vec F\)</span> to move an object along the parabola from <span class="math inline">\((2,0)\)</span> to <span class="math inline">\((-1,3)\)</span>. In other words, if you traverse along a path backwards, how much work is done?</li>
+</ol>
+</div>
+<hr>
+<div id="exr-" class="theorem exercise page-columns page-full">
+<p><span class="theorem-title"><strong>Problem 2.25</strong></span> Again consider the vector field <span class="math inline">\(\vec F(x,y) = (2x+y,-x)\)</span>. In the previous problem we considered how much work was done by <span class="math inline">\(\vec F\)</span> as an object moved along the the parabolic curve <span class="math inline">\(y=4-x^2\)</span> for <span class="math inline">\(-1\leq x\leq 2\)</span>. We now want to know how much work is done to move an object along a straight line from <span class="math inline">\((-1,3)\)</span> to <span class="math inline">\((2,0)\)</span>.</p>
+<ol type="1">
+<li><p>Give a parametrization <span class="math inline">\(\vec r(t)\)</span> of the straight line curve that starts at <span class="math inline">\((-1,3)\)</span> and ends at <span class="math inline">\((2,0)\)</span>. Make sure you give bounds for <span class="math inline">\(t\)</span>.</p></li>
+<li><p>Compute <span class="math inline">\(d\vec r\)</span> and state <span class="math inline">\(dx\)</span> and <span class="math inline">\(dy\)</span>. What are <span class="math inline">\(M\)</span> and <span class="math inline">\(N\)</span> in terms of <span class="math inline">\(t\)</span>?</p></li>
+<li><p>Compute the work done by <span class="math inline">\(\vec F\)</span> to move an object along the straight line path from <span class="math inline">\((-1,3)\)</span> to <span class="math inline">\((2,0)\)</span>. Check your answer with <a href="https://byuimath.com/bmw/all/215/index.php?n=Sage.WorkCalculator">Sage</a>.</p></li>
+</ol>
+
+<div class="no-row-height column-margin column-container"><div class="">
+<p>When you enter your curve in Sage, remember to type the times symbol in “(3*t-1, …)”. Otherwise, you’ll get an error.</p>
+</div></div><ol start="4" type="1">
+<li>Optional (we’ll discuss this in class if you don’t have it). How much work does it take to go along the closed path that starts at <span class="math inline">\((2,0)\)</span>, follows the parabola <span class="math inline">\(y=4-x^2\)</span> to <span class="math inline">\((-1,3)\)</span>, and then returns to <span class="math inline">\((2,0)\)</span> along a straight line. Show that this total work is <span class="math inline">\(W=-9\)</span>.</li>
+</ol>
+</div>
+<hr>
+<p>Let’s finish this chapter with some examples that use integration along a parametrization to give us more than just arc length and work. We’ll first find the mass of a rod, whose density is not constant.</p>
+<p>Density is generally a mass per unit volume. However, when talking about a wire, it’s simpler to let density be the mass per unit length. We can make objects out of composite material, and the density is different at different places in the object. For example, we might have a straight wire where one end is copper and the other end is gold. In the middle, the wire slowly transitions from being all copper to all gold. Such composite materials are engineered all the time (though probably not our example wire). The density at point <span class="math inline">\((x,y,z)\)</span> is given by the quantity <span class="math inline">\(\delta (x,y,z)\)</span>.</p>
+<hr>
+<div id="exr-massOfCurve" class="theorem exercise page-columns page-full">
+<p><span class="theorem-title"><strong>Problem 2.26</strong></span> <strong>Mass</strong> Suppose a wire <span class="math inline">\(C\)</span> has the parameterization <span class="math inline">\(\vec r(t)\)</span> for <span class="math inline">\(t\in[a,b]\)</span>. Suppose the wire’s density (mass per unit length) at a point <span class="math inline">\((x,y,z)\)</span> on the wire is given by the function <span class="math inline">\(\delta(x,y,z)\)</span>. Since density is a mass per length, multiplying density by a small length <span class="math inline">\(ds\)</span> gives us the mass of a small portion of the curve. We represent this symbolically using <span class="math inline">\(dm=\delta(\vec r(t_0)) ds\)</span>.</p>
+
+<div class="no-row-height column-margin column-container"><div class="">
+<p><a href="http://www.youtube.com/watch?v=mz-Udq5TeS4&amp;list=PL04DF68E73B7ECD54&amp;index=6&amp;feature=plpp_video">Watch a YouTube video</a></p>
+</div></div><ol type="1">
+<li><p>Explain why the mass <span class="math inline">\(m\)</span> of the wire is given by the formulas below (explain why each equal sign is true): <span class="math display">\[
+m=\int_C dm = \int_C \delta ds = \int_a^b \delta(\vec r(t)) \left|\frac{d\vec r}{dt}\right|dt.
+\]</span></p></li>
+<li><p>Now suppose a wire lies along the straight segment from <span class="math inline">\((0,2,0)\)</span> to <span class="math inline">\((1,1,3)\)</span>. A parametrization of this line is <span class="math inline">\(\vec r(t) = (t,-t+2,3t)\)</span> for <span class="math inline">\(t\in[0,1]\)</span>. The wire’s density (mass per unit length) at a point <span class="math inline">\((x,y,z)\)</span> is <span class="math inline">\(\delta(x,y,z)=x+y+z\)</span>.</p>
+<ol type="1">
+<li><p>Is the wire heavier at <span class="math inline">\((0,2,0)\)</span> or at <span class="math inline">\((1,1,3)\)</span>?</p></li>
+<li><p>What is the total mass of the wire? [Replace <span class="math inline">\(x\)</span>, <span class="math inline">\(y\)</span>, <span class="math inline">\(z\)</span>, and <span class="math inline">\(ds\)</span> with what they equal in terms of <span class="math inline">\(t\)</span> and then integrate.]</p></li>
+</ol></li>
+</ol>
+</div>
+<hr>
+<p>This last problem comes from physics and asks you to find the total charge on a wire if you know the charge per length.</p>
+<hr>
+<div id="exr-" class="theorem exercise page-columns page-full">
+<p><span class="theorem-title"><strong>Problem 2.27</strong></span> A wire lies along the curve <span class="math inline">\(\vec r(t) = (7\cos t, 7\sin t)\)</span> for <span class="math inline">\(0\leq t\leq \pi\)</span>. The wire contains charged particles where the charge per unit length at location <span class="math inline">\((x,y)\)</span> is given by <span class="math inline">\(q(x,y)=y\)</span>. In this problem we’ll compute the total charge on the wire.</p>
+<ol type="1">
+<li>Draw the curve. Then at several points on the curve write the value of <span class="math inline">\(q(x,y)\)</span> at that point. (Optional: Should the total charge be positive or negative?)</li>
+</ol>
+
+<div class="no-row-height column-margin column-container"><div class="">
+<p>If the wire were a conductor, then the charged particles (electrons) would not stay put, but rather flow freely along the wire until the repulsive forces are minimized. This wire is an insulator.</p>
+</div></div><ol start="2" type="1">
+<li><p>Why is the little charge <span class="math inline">\(dQ\)</span> over a little distance <span class="math inline">\(ds\)</span> approximately given by <span class="math inline">\(dQ = q(x,y)ds\)</span>?</p></li>
+<li><p>The total charge is the sum of the charges over all the little pieces on the rod. This gives us the total charge as <span class="math display">\[
+Q_{\text{total}}=\int_CdQ=\int_C q(x,y)ds = \int_a^b y \sqrt{\left(\frac{dx}{dt}\right)^2+\left(\frac{dy}{dt}\right)^2}dt.
+\]</span> Replace <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> with what they are in terms of <span class="math inline">\(t\)</span> and then finish by computing the integral above.</p></li>
+</ol>
+</div>
+
+
+</section>
+</section>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p>The quantity <span class="math inline">\(dA=f(x)dx\)</span> is the area of a rectangle whose base is <span class="math inline">\(dx\)</span> wide and whose height is <span class="math inline">\(f(x)\)</span>. If <span class="math inline">\(dx\)</span> is really small, then the function <span class="math inline">\(f\)</span> is almost constant, so <span class="math inline">\(f(x)\)</span> and <span class="math inline">\(f(x+dx)\)</span> are really close. The little bit of area <span class="math inline">\(dA\)</span> is extremely close the actual area under <span class="math inline">\(f\)</span> that lies above the <span class="math inline">\(x\)</span> axis between <span class="math inline">\(x\)</span> and <span class="math inline">\(x+dx\)</span>, off by the small amount of the rectangle that lies above the curve as shown below. This extra area becomes negligible as <span class="math inline">\(dx\to 0\)</span>. <img src="support/section_two_arc_length.png" class="img-fluid" alt="Diagram"><a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>The displacement is <span class="math inline">\(B-A=(-6,3)\)</span>. The work is <span class="math inline">\(\vec F\cdot \vec d = (2,5)\cdot(-6,3) = -12+15=3\)</span>.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>Whenever you have a function of the form <span class="math inline">\(y=f(x)\)</span>, you can always use <span class="math inline">\(x=t\)</span> and <span class="math inline">\(y=f(t)\)</span> to parametrize the curve. So we can use <span class="math inline">\(\vec r(t) = (t, 3t^2-5t)\)</span> for <span class="math inline">\(-2\leq t\leq 1\)</span> as a parametrization.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./chapter1.html" class="pagination-link" aria-label="Vectors">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Vectors</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./chapter3.html" class="pagination-link" aria-label="New Coordinates">
+        <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">New Coordinates</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

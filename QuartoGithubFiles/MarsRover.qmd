@@ -4,7 +4,7 @@ Let's pretend we're the current operations team for the Mars rover
 Curiosity. We'll suppose the map below shows the general vicinity where
 Curiosity currently is.
 
-![RoverMap](support/roverMap.png)
+![RoverMap](support/RoverMap.png)
 
 The contours on the map represent a function $z=f(x,y)$, where $z$ is
 the elevation in meters, with contours drawn at 20 m increments. We've

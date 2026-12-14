@@ -1,5 +1,6 @@
 project:
   type: book
+  output-dir: docs
 
 book:
   title: "Multivariable Calculus"
@@ -20,6 +21,7 @@ book:
   page-navigation: true
   navbar:
     search: true
+  output-file: docs
 
 bibliography: references.bib
 
